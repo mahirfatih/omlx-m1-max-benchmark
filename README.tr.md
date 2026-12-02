@@ -242,6 +242,15 @@ yapılandırması [README'sinde](https://github.com/mahirfatih/context-shrink-mc
 profil düzeyindeki not [`docs/reference/PROFILES.md`](docs/reference/PROFILES.md#long-prompts--context-shrink)
 içinde.
 
+**Ölçülmüş uyarı (oMLX 0.8.2, 2026-12-03).** `max_context_window` yalnızca
+**prompt'u** sınırlar — prompt + completion bütçesi değildir. 65 000 prompt
+token'ı ve `max_tokens: 8192` (toplam 73 192) normal yanıtlanıyor; tavan yalnızca
+prompt'un kendisinde devreye giriyor. `output` için "yer açmak" amacıyla
+`limit.context`'i 65 536'nın altına **indirmeyin**: sessizce kullanılabilir
+pencere kaybettirir ve bu deponun kendi tavsiyesine karşı gerçekten yapılmış bir
+hatadır. Tersine, büyük bir `limit.output` `Prompt is too long` hatasına yol
+açamaz; oMLX `max_tokens`'ı hata vermeden kırpar.
+
 ---
 
 <a id="ajan-disiplini--plan-lock"></a>

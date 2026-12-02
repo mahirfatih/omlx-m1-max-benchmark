@@ -143,6 +143,21 @@ disagree:
   `"limit": { "context": 65536, "output": 4096 }` — equal to
   `max_context_window`, with `output` no larger than the profile's `max_tokens`.
 
+> **Measured, oMLX 0.8.2, 2026-12-03. Treat the two numbers as independent.**
+> `max_context_window` bounds the **prompt**, not the prompt plus the reply. A
+> request carrying 65 000 prompt tokens with `max_tokens: 8192` totals 73 192
+> and is still accepted; only the prompt itself is checked
+> (`Prompt is too long: 100012 tokens > 65536 maximum context length`).
+>
+> So **do not lower `limit.context` to reserve space for `output`** — that
+> throws away window for nothing. An earlier version of this note implied
+> `context + output` had to fit into `max_context_window`; setting
+> `context: 49152` "to leave room" for 8 192 was based on that and is wrong.
+> Likewise a large `limit.output` never triggers `Prompt is too long`; the server
+> clamps `max_tokens` silently. `output` should still not exceed the profile's
+> `max_tokens`, but only so OpenCode does not reserve a budget the server cannot
+> fill.
+
 The full OpenCode configuration (provider and MCP entries side by side) is in
 [Context Shrink's README](https://github.com/mahirfatih/context-shrink-mcp#a-real-setup-this-projects-development-machine).
 
