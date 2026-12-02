@@ -243,13 +243,26 @@ profil düzeyindeki not [`docs/reference/PROFILES.md`](docs/reference/PROFILES.m
 içinde.
 
 **Ölçülmüş uyarı (oMLX 0.8.2, 2026-12-03).** `max_context_window` yalnızca
-**prompt'u** sınırlar — prompt + completion bütçesi değildir. 65 000 prompt
-token'ı ve `max_tokens: 8192` (toplam 73 192) normal yanıtlanıyor; tavan yalnızca
-prompt'un kendisinde devreye giriyor. `output` için "yer açmak" amacıyla
-`limit.context`'i 65 536'nın altına **indirmeyin**: sessizce kullanılabilir
-pencere kaybettirir ve bu deponun kendi tavsiyesine karşı gerçekten yapılmış bir
-hatadır. Tersine, büyük bir `limit.output` `Prompt is too long` hatasına yol
-açamaz; oMLX `max_tokens`'ı hata vermeden kırpar.
+**prompt'u** sınırlar — prompt + completion bütçesi değildir. Sınır, canlı
+sunucuda prompt boyutu değiştirilerek ölçüldü:
+
+| Prompt token | `max_tokens` | Prompt + yanıt | Sonuç |
+| ---: | ---: | ---: | :--- |
+| 52 000 | 4096 | 56 096 | ✅ yanıtlandı |
+| 64 012 | 4096 | 68 096 | ✅ yanıtlandı |
+| 65 000 | 8192 | 73 192 | ✅ yanıtlandı |
+| 66 012 | 4096 | 70 108 | ❌ `Prompt is too long: 66012 > 65536` |
+| 100 012 | 4096 | 104 108 | ❌ `Prompt is too long: 100012 > 65536` |
+
+Kabul edilen her satırın toplamı 65 536'nın **üstünde** (73 192'ye kadar); yanıt
+tavana sayılsaydı bu satırlar düşerdi. Yalnızca prompt karşılaştırılıyor ve duvar
+tam 65 536'da: 64 K geçiyor, 66 K geçmiyor.
+
+`output` için "yer açmak" amacıyla `limit.context`'i 65 536'nın altına
+**indirmeyin**: sessizce kullanılabilir pencere kaybettirir ve bu deponun kendi
+tavsiyesine karşı gerçekten yapılmış bir hatadır. Tersine, büyük bir
+`limit.output` `Prompt is too long` hatasına yol açamaz; oMLX `max_tokens`'ı
+hata vermeden kırpar.
 
 ---
 
