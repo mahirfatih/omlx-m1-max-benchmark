@@ -362,6 +362,14 @@ matching `"limit": { "context": 65536, "output": 4096 }`. Details and the
 OpenCode configuration are in [its README](https://github.com/mahirfatih/context-shrink-mcp#readme);
 the profile-level note is in [`docs/reference/PROFILES.md`](docs/reference/PROFILES.md#long-prompts--context-shrink).
 
+**Measured caveat (oMLX 0.8.2, 2026-12-03).** `max_context_window` limits the
+**prompt only** — it is not a prompt + completion budget. 65 000 prompt tokens
+with `max_tokens: 8192` (73 192 total) is answered normally; the ceiling trips
+on the prompt alone. Do **not** shrink `limit.context` below 65 536 to "make
+room" for `output`: that silently costs usable window and was a real mistake
+made against this repository's own advice. Conversely, a large `limit.output`
+cannot cause `Prompt is too long`; oMLX clamps `max_tokens` without erroring.
+
 ---
 
 <a id="agent-discipline--plan-lock"></a>
