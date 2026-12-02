@@ -363,12 +363,25 @@ OpenCode configuration are in [its README](https://github.com/mahirfatih/context
 the profile-level note is in [`docs/reference/PROFILES.md`](docs/reference/PROFILES.md#long-prompts--context-shrink).
 
 **Measured caveat (oMLX 0.8.2, 2026-12-03).** `max_context_window` limits the
-**prompt only** — it is not a prompt + completion budget. 65 000 prompt tokens
-with `max_tokens: 8192` (73 192 total) is answered normally; the ceiling trips
-on the prompt alone. Do **not** shrink `limit.context` below 65 536 to "make
-room" for `output`: that silently costs usable window and was a real mistake
-made against this repository's own advice. Conversely, a large `limit.output`
-cannot cause `Prompt is too long`; oMLX clamps `max_tokens` without erroring.
+**prompt only** — it is not a prompt + completion budget. The boundary, measured
+on a live server by varying the prompt size:
+
+| Prompt tokens | `max_tokens` | Prompt + reply | Result |
+| ---: | ---: | ---: | :--- |
+| 52 000 | 4096 | 56 096 | ✅ answered |
+| 64 012 | 4096 | 68 096 | ✅ answered |
+| 65 000 | 8192 | 73 192 | ✅ answered |
+| 66 012 | 4096 | 70 108 | ❌ `Prompt is too long: 66012 > 65536` |
+| 100 012 | 4096 | 104 108 | ❌ `Prompt is too long: 100012 > 65536` |
+
+Every accepted row totals **above** 65 536 (up to 73 192); if the reply counted
+towards the ceiling, they would have failed. Only the prompt is compared, and
+the wall sits exactly at 65 536 — 64 K passes, 66 K does not.
+
+Do **not** shrink `limit.context` below 65 536 to "make room" for `output`:
+that silently costs usable window and was a real mistake made against this
+repository's own advice. Conversely, a large `limit.output` cannot cause
+`Prompt is too long`; oMLX clamps `max_tokens` without erroring.
 
 ---
 

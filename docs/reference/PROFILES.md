@@ -144,17 +144,30 @@ disagree:
   `max_context_window`, with `output` no larger than the profile's `max_tokens`.
 
 > **Measured, oMLX 0.8.2, 2026-12-03. Treat the two numbers as independent.**
-> `max_context_window` bounds the **prompt**, not the prompt plus the reply. A
-> request carrying 65 000 prompt tokens with `max_tokens: 8192` totals 73 192
-> and is still accepted; only the prompt itself is checked
-> (`Prompt is too long: 100012 tokens > 65536 maximum context length`).
+> `max_context_window` bounds the **prompt**, not the prompt plus the reply.
+> The boundary was found by varying the prompt size against a live server:
+>
+> | Prompt tokens | `max_tokens` | Prompt + reply | Result |
+> | ---: | ---: | ---: | :--- |
+> | 52 000 | 4096 | 56 096 | ✅ answered |
+> | 60 012 | 8192 | 68 204 | ✅ answered |
+> | 64 012 | 4096 | 68 096 | ✅ answered |
+> | 65 000 | 8192 | 73 192 | ✅ answered |
+> | 66 012 | 4096 | 70 108 | ❌ `Prompt is too long: 66012 > 65536` |
+> | 100 012 | 4096 | 104 108 | ❌ `Prompt is too long: 100012 > 65536` |
+>
+> The decisive detail is the third column: every accepted row has a prompt +
+> reply total **above** 65 536, the largest reaching 73 192. Had the reply counted
+> against the ceiling, those rows would have been rejected. Only the prompt is
+> compared, and the wall sits exactly at 65 536 — 64 K passes, 66 K does not.
 >
 > So **do not lower `limit.context` to reserve space for `output`** — that
 > throws away window for nothing. An earlier version of this note implied
 > `context + output` had to fit into `max_context_window`; setting
 > `context: 49152` "to leave room" for 8 192 was based on that and is wrong.
 > Likewise a large `limit.output` never triggers `Prompt is too long`; the server
-> clamps `max_tokens` silently. `output` should still not exceed the profile's
+> clamps `max_tokens` silently (`max_tokens: 999999` is accepted on a 13-token
+> prompt without error). `output` should still not exceed the profile's
 > `max_tokens`, but only so OpenCode does not reserve a budget the server cannot
 > fill.
 
