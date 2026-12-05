@@ -131,7 +131,8 @@ are never included**; the example uses the placeholder `REPLACE_WITH_YOUR_KEY`.
   64 GB machine instead of rejecting it.
 - **`trust_remote_code` is per model, and only Qwen4 sets it.** The switch lets
   the loaders execute Python that ships inside the model repository. Qwen4 needs it
-  for its tokenizer and chat rendering; the other ten models keep it off. The
+  for its tokenizer and chat rendering; the other ten models keep it off — Qwen4 is
+the only one of the eleven that needs it. The
   measured effect on cold load was zero (9.0 s with it off, 9.0 s with it on).
 - **`is_pinned = false` everywhere.** Pinning would load models at startup and
   spike RAM before any request arrives. Lazy loading plus a 180 s idle unload

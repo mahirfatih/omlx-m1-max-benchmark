@@ -19,10 +19,13 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
-# The report of the most recent campaign is the primary one; the earlier campaign
-# is kept verbatim and hashed as well, so neither can drift unnoticed.
+# Every campaign report is kept verbatim and hashed, so none of them can drift
+# unnoticed. `report` is the 2026-11-22 campaign and `archive_report` the 2026-11-11
+# one — the two keys earlier releases pinned — and `latest_report` carries whichever
+# campaign is newest, so adding a campaign does not renumber the older ones.
 REPORT = os.path.join(ROOT, "benchmarks", "2026-11-22-m1max.md")
 ARCHIVE_REPORT = os.path.join(ROOT, "benchmarks", "2026-11-11-m1max.md")
+LATEST_REPORT = os.path.join(ROOT, "benchmarks", "2026-12-05-m1max.md")
 RESULTS = os.path.join(ROOT, "reference", "results.json")
 MANIFEST = os.path.join(ROOT, "manifest.json")
 
@@ -44,6 +47,9 @@ def build():
         "report_sha256": sha256(REPORT),
         "archive_report": "benchmarks/2026-11-11-m1max.md",
         "archive_report_sha256": sha256(ARCHIVE_REPORT),
+        "latest_report": "benchmarks/2026-12-05-m1max.md",
+        "latest_report_bytes": os.path.getsize(LATEST_REPORT),
+        "latest_report_sha256": sha256(LATEST_REPORT),
         "results": "reference/results.json",
         "results_sha256": sha256(RESULTS),
         "generated": d["date"],
@@ -57,8 +63,9 @@ def main():
     ap.add_argument("--check", action="store_true", help="verify the committed manifest is current")
     args = ap.parse_args()
 
-    if not (os.path.exists(REPORT) and os.path.exists(ARCHIVE_REPORT) and os.path.exists(RESULTS)):
-        print("ERROR: report, archive report or results file missing", file=sys.stderr)
+    if not (os.path.exists(REPORT) and os.path.exists(ARCHIVE_REPORT)
+            and os.path.exists(LATEST_REPORT) and os.path.exists(RESULTS)):
+        print("ERROR: report, archive report, latest report or results file missing", file=sys.stderr)
         return 2
 
     current = build()

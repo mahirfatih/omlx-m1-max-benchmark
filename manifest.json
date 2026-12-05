@@ -5,10 +5,13 @@
   "report_sha256": "00cdff6ba8ef060d926f6eabd402a9231053d14424ee052faaa547a20193962d",
   "archive_report": "benchmarks/2026-11-11-m1max.md",
   "archive_report_sha256": "907e377bb75eedc0cc980c36b38155166cbf45731e80daa6409fe8d0140597c0",
+  "latest_report": "benchmarks/2026-12-05-m1max.md",
+  "latest_report_bytes": 9582,
+  "latest_report_sha256": "ae82a3d63d2b234479daf71cf48d3c0908a0c12e02852672835a45432bd788f4",
   "results": "reference/results.json",
   "results_sha256": "d094af91bd47f3c0a07a4e6aed8d5a75e71a97bc2903df6b50d812bca361d5ac",
   "generated": "2026-12-05",
   "models": 11,
   "challenges": 5,
-  "generated_unix": 1796499132
+  "generated_unix": 1796499370
 }
