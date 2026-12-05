@@ -304,8 +304,9 @@ re-enabled the block being paid for in tokens.
 - `README.md`, `docs/reference/{COMPARISON,PROFILES,MODELS,LICENSES}.md`,
   `docs/reference/README.md` and `scripts/measure/README.md` now point at the new
   repository instead of describing the layers; the image/video columns and test
-  rows were dropped. `test/test.sh` no longer runs the two moved selftests, so the
-  gate is now 15 steps.
+  rows were dropped. `test/test.sh` no longer runs the two moved selftests, which
+  took the gate from 17 to 15 steps at that point; it has grown since — the TTFT
+  selftest joined in 2026-12, so today it is 18.
 - The **grammar** and **red-team** prompts were also moved out of their harnesses
   into [`data/grammar-prompts.json`](data/grammar-prompts.json) and
   [`data/redteam-prompts.json`](data/redteam-prompts.json), so every prompt set is
