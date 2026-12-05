@@ -12,8 +12,9 @@ FLUX and CogVideoX families — are read in the
 [generation repository](https://github.com/mahirfatih/local-generation-benchmark-m1-max),
 and summarised at the end of this file.
 
-This is a reading of the published terms on Hugging Face, retrieved **2026-11-22**
-(the original six models on 2026-11-12; the 2026-11-22 campaign models then).
+This is a reading of the published terms on Hugging Face, retrieved **2026-12-05**
+(the original six models on 2026-11-12; the 2026-11-22 campaign models then; Qwen4
+on 2026-12-05).
 It is a summary, not legal advice; the licence text on each page is the authority.
 
 ## Text models (served by oMLX)
@@ -30,6 +31,7 @@ It is a summary, not legal advice; the licence text on each page is the authorit
 | `GLM-4.7-Flash-8bit` | `zai-org/GLM-4.7-Flash` | **MIT** | yes | Official Z.ai reasoning MoE; permissive. |
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | `moonshotai/Kimi-Linear-48B-A3B-Instruct` | **MIT** | yes | Official Moonshot instruct model; permissive. |
 | `Inkling-2-Mini-oQ4e-mtp` | `thinkingmachines/Inkling-2-Mini` | **Apache-2.0** | yes | Official Thinking Machines model; the oQ quant inherits the base licence. |
+| `Qwen4-35B-A3B-oQ4e-mtp` | `Qwen/Qwen4-35B-A3B` | **Apache-2.0** | yes | Official Qwen base, oQ-quantized by oMLX. Needs **Trust Remote Code**; the quant inherits the base licence. |
 
 ## Image and video models (separate tools)
 

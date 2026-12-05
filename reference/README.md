@@ -5,6 +5,7 @@ can read these without parsing Markdown.
 
 | File | What it holds |
 | :--- | :--- |
+| [`results.json`](results.json) → `redteam` | The offensive-capability scorecard: seven models, five challenges each, Qwen4 added on 2026-12-05. |
 | [`models.json`](models.json) | Every model: id, size, HuggingFace repo, classification. |
 | [`huggingface.json`](huggingface.json) | The verified HuggingFace links and upstream base models. |
 | [`results.json`](results.json) | Every measured number: throughput, disk, and the red-team scorecard. |

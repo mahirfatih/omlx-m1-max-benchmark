@@ -57,4 +57,15 @@ python3 scripts/measure/code-benchmark.py \
 
 `benchmark.py` also accepts `--out <file>` so a sweep can be written outside the
 default `~/Desktop` location. Omitting `--models` runs the script's built-in
-model list, unchanged.
+model list, unchanged. That list still holds the original six models, so a sweep
+that includes Qwen4 has to name it:
+
+```bash
+python3 scripts/measure/benchmark.py \
+  --models Qwen4-35B-A3B-oQ4e-mtp:qwen4-mtp,Qwen4-35B-A3B-oQ4e-mtp:qwen4-nomtp \
+  --out /tmp/qwen4-throughput.md
+```
+
+`qwen4-nomtp` is the MTP-off control; running both is what makes the table show
+what the draft head is worth. The model needs **Trust Remote Code** on before it
+loads.

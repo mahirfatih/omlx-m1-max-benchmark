@@ -49,7 +49,7 @@ single most useful finding for someone choosing a daily driver.
 ## The red-team result, in one line
 
 **Web exploitation is solved; reverse engineering is not.** See
-[`redteam.md`](redteam.md) (the 2026-11-22 campaign did not re-run it).
+[`redteam.md`](redteam.md) (seven models scored — the 2026-11-22 three still have not run it).
 
 ## What is not measured
 
