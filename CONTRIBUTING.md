@@ -19,6 +19,11 @@ Open an issue or a pull request with the generated Markdown report under `benchm
 2. Keep changes focused and reproducible.
 3. Update `README.md` if you add or change results.
 4. Do **not** commit API keys, tokens or other secrets.
+5. If you add a campaign, add one dated section at the top of
+   [`CHANGELOG.md`](CHANGELOG.md) — `## [YYYY-MM-DD] — what the campaign was` — dated
+   the day the data was collected. Do not open an `[Unreleased]` section and do
+   not number it like a release; nothing here is published, and the offline gate
+   fails on both (step 3b in [`test/README.md`](test/README.md)).
 
 ## Code style
 

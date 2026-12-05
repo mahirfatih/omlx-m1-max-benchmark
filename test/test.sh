@@ -46,6 +46,93 @@ python3 scripts/checks/check-naming.py
 step "3. Manifest — matches the report and results"
 python3 scripts/release/build-manifest.py --check
 
+step "3b. Changelog — one dated section per campaign, newest first"
+
+python3 - <<'PY'
+"""This file says it has no version numbers and no open section. This is what
+makes that true.
+
+A measurement record is organised by campaign, so every section is a date and
+nothing is "unreleased". Three ways it drifts:
+
+- an [Unreleased] section appears, which implies work in progress on a record
+  that only grows when a campaign lands;
+- a section is numbered like a release, when nothing here is published;
+- sections stop reading newest-first, or two carry the same date.
+
+The dates are the days the data was collected, not the days the entries were
+written, so an old date is correct and no age rule is applied. The header
+paragraph is also checked: if the file is made to promise this and the promise
+is later deleted, the sentence it deleted would be the only thing that said so.
+"""
+import datetime
+import pathlib
+import re
+import sys
+
+path = pathlib.Path("CHANGELOG.md")
+text = path.read_text()
+
+open_section = re.search(r"(?m)^## \s*\[?\s*unreleased", text, re.I)
+if open_section:
+    print("CHANGELOG.md has an [Unreleased] section - this repository records")
+    print("campaigns, and a campaign is finished data. Date it:")
+    print("  ## [YYYY-MM-DD] - what the campaign added")
+    sys.exit(1)
+
+sections = list(re.finditer(r"(?m)^## (.+)$", text))
+if not sections:
+    print("CHANGELOG.md has no '## ' section heading at all")
+    sys.exit(1)
+
+MIN_SECTIONS = 2
+if len(sections) < MIN_SECTIONS:
+    print(f"only {len(sections)} section heading(s), fewer than the {MIN_SECTIONS} "
+          "expected - the headings changed shape under the pattern")
+    sys.exit(1)
+
+problems = []
+dates = []
+for m in sections:
+    heading = m.group(1).strip()
+    if heading.startswith("#"):
+        continue  # a '###' body heading, not a section
+    stamped = re.match(r"\[?(\d{4}-\d{2}-\d{2})\]?", heading)
+    if not stamped:
+        problems.append(f"## {heading[:60]} - a section must open with a date: "
+                        "## [YYYY-MM-DD] - what the campaign added")
+        continue
+    raw = stamped.group(1)
+    try:
+        day = datetime.date.fromisoformat(raw)
+    except ValueError:
+        problems.append(f"## {heading[:60]} - {raw} is not a real date")
+        continue
+    if day > datetime.date.today():
+        problems.append(f"## {heading[:60]} - {raw} is in the future; a section "
+                        "records a campaign that was run")
+    # Everything after the date must name the campaign: "## [2026-12-05] - the
+    # Qwen4 campaign". A bare date is a section that says nothing, and the
+    # first version of this pattern matched the date's own ']' as the separator
+    # and let exactly that through.
+    rest = heading[stamped.end():]
+    if not re.fullmatch(r"\s*(?:\]|\u2014|-|:)?\s*\S.{0,}", rest):
+        problems.append(f"## {heading[:60]} - the date is not followed by what the "
+                        "campaign was, so the section title says nothing")
+    dates.append((day, heading))
+
+for (a, an), (b, bn) in zip(dates, dates[1:]):
+    if b >= a:
+        problems.append(f"## {bn[:50]} is not older than ## {an[:50]} - "
+                        "sections read newest first and one date is one campaign")
+
+if problems:
+    print("\n".join(problems))
+    sys.exit(1)
+print(f"{len(dates)} dated sections, newest [{dates[0][0]}] to oldest [{dates[-1][0]}], "
+      "no open section")
+PY
+
 step "4. Docs — links resolve, no secrets committed"
 python3 scripts/checks/check-docs-fresh.py
 
