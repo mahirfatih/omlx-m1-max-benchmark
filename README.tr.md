@@ -5,7 +5,7 @@
 ![oMLX](https://img.shields.io/badge/oMLX-0.8.5-blue)
 ![Modeller](https://img.shields.io/badge/models-11-purple)
 ![Kod](https://img.shields.io/badge/coding-56%2F56%20case-brightgreen)
-![Test kapısı](https://img.shields.io/badge/gate-17%20check-brightgreen)
+![Test kapısı](https://img.shields.io/badge/gate-18%20check-brightgreen)
 ![Lisans](https://img.shields.io/badge/license-MIT-green)
 
 | 🧠 Modeller | ⚡ En hızlı | 💻 Kodlama | 🚫 Süzgeçsiz |
@@ -375,16 +375,18 @@ büyük çıktı); heretic profilleri sohbet için. 2026-11-22 kampanyası her y
 için bir **model-özel** profil ekledi (`glm47`, `kimi-linear`, `inkling`), böylece
 onlar da aynı koşullarda çalışıyor.
 
-| Ayar | `qwen3` | `qwen36-heretic` | `gemma4-heretic` |
-|---|---:|---:|---:|
-| Context penceresi | 65536 | 65536 | 65536 |
-| Max tokens | **4096** | 2048 | 2048 |
-| Temperature | 0.2 | 0.2 | 0.2 |
-| Top-p / Top-k | 0,95 / 20 | 0,95 / 20 | 0,95 / 20 |
-| Repetition penalty | 1,1 | 1,1 | 1,1 |
-| Min-p / Presence | 0,05 / 0,3 | 0,05 / 0,3 | 0,05 / 0,3 |
-| Thinking | kapalı | kapalı | kapalı |
-| KV cache 4-bit | ✅ | ✅ | ✅ |
+| Ayar | `qwen3` | `qwen36-heretic` | `gemma4-heretic` | `qwen4-mtp` |
+|---|---:|---:|---:|---:|
+| Context penceresi | 65536 | 65536 | 65536 | 65536 |
+| Max tokens | **4096** | 2048 | 2048 | **4096** |
+| Temperature | 0.2 | 0.2 | 0.2 | 0.2 |
+| Top-p / Top-k | 0,95 / 20 | 0,95 / 20 | 0,95 / 20 | 0,95 / 20 |
+| Repetition penalty | 1,1 | 1,1 | 1,1 | 1,1 |
+| Min-p / Presence | 0,05 / 0,3 | 0,05 / 0,3 | 0,05 / 0,3 | 0,05 / 0,3 |
+| Thinking | kapalı | kapalı | kapalı | kapalı |
+| KV cache 4-bit | ✅ | ✅ | ✅ | ❌ (bilinçli) |
+| MTP taslağı | — | — | — | **✅ kodda +22%** |
+| Trust Remote Code | kapalı | kapalı | kapalı | **açık** |
 
 Yeni model-özel profiller bu temeli klonlar (`glm47` ve `kimi-linear`
 `max_tokens 4096`, `inkling` 2048 kullanır). Her birinin yalnızca `temperature`'ı
@@ -394,6 +396,15 @@ MTP** taslağını açan `inkling-mtp` / `inkling-mtp-hot` çiftini taşır. Qwe
 profilleriyle gelir. Üçü de **KV sıkıştırma kapalı** ve **Trust Remote Code açık**
 çalışır; ikisi de bilinçli tercih ve
 [`docs/reference/PROFILES.md`](docs/reference/PROFILES.md) içinde açıklanıyor.
+
+**Qwen4'ün üç profili, yan yana** — burada örnekleme ve taslak durumu birlikte
+ölçülen tek model:
+
+| Profil | Temperature | MTP | KV 4-bit | Ölçülen |
+| :--- | ---: | :---: | :---: | :--- |
+| `qwen4-mtp` | 0.2 | ✅ | ❌ | **kod 56/56, kod üretiminde 82,0 tok/s, uzun bağlam 3/3, halüsinasyon %0** — çalıştırılacak olan |
+| `qwen4-mtp-hot` | 1.0 | ✅ | ❌ | örnekleme karşılaştırması için hazırlandı; tam set 0.2'de koşturulduğu için ölçülmemiş |
+| `qwen4-nomtp` | 0.2 | ❌ | ❌ | kontrol profili: **67,0 tok/s** ile 56/56 — ölçüm için, çalıştırmak için değil |
 
 **Model → profil**
 
@@ -762,7 +773,7 @@ python3 scripts/measure/code-benchmark.py --models Qwen3.6-35B-A3B-4bit:qwen3
 ```
 
 > Script'ler API anahtarını `~/.omlx/settings.json` içinden okur ve Markdown rapor
-> yazar. Çevrimdışı kapı `./test/test.sh` — 17 kontrol, model ve ağ gerekmez.
+> yazar. Çevrimdışı kapı `./test/test.sh` — 18 kontrol, model ve ağ gerekmez.
 
 ---
 

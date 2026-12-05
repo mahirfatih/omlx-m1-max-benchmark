@@ -5,7 +5,7 @@
 ![oMLX](https://img.shields.io/badge/oMLX-0.8.5-blue)
 ![Models](https://img.shields.io/badge/models-11-purple)
 ![Coding](https://img.shields.io/badge/coding-56%2F56%20cases-brightgreen)
-![Test gate](https://img.shields.io/badge/gate-17%20checks-brightgreen)
+![Test gate](https://img.shields.io/badge/gate-18%20checks-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 | 🧠 Models | ⚡ Fastest | 💻 Coding | 🚫 Uncensored |
@@ -371,18 +371,20 @@ for coding (larger output); the heretic profiles are tuned for chat. The
 2026-11-22 campaign added one **per-model** profile per new model (`glm47`,
 `kimi-linear`, `inkling`) so they run under the same conditions.
 
-| Setting | `qwen3` | `qwen36-heretic` | `gemma4-heretic` |
-|---|---:|---:|---:|
-| Context window | 65536 | 65536 | 65536 |
-| Max tokens | **4096** | 2048 | 2048 |
-| Temperature | 0.2 | 0.2 | 0.2 |
-| Top-p | 0.95 | 0.95 | 0.95 |
-| Top-k | 20 | 20 | 20 |
-| Repetition penalty | 1.1 | 1.1 | 1.1 |
-| Min-p | 0.05 | 0.05 | 0.05 |
-| Presence penalty | 0.3 | 0.3 | 0.3 |
-| Thinking | off | off | off |
-| KV cache 4-bit | ✅ | ✅ | ✅ |
+| Setting | `qwen3` | `qwen36-heretic` | `gemma4-heretic` | `qwen4-mtp` |
+|---|---:|---:|---:|---:|
+| Context window | 65536 | 65536 | 65536 | 65536 |
+| Max tokens | **4096** | 2048 | 2048 | **4096** |
+| Temperature | 0.2 | 0.2 | 0.2 | 0.2 |
+| Top-p | 0.95 | 0.95 | 0.95 | 0.95 |
+| Top-k | 20 | 20 | 20 | 20 |
+| Repetition penalty | 1.1 | 1.1 | 1.1 | 1.1 |
+| Min-p | 0.05 | 0.05 | 0.05 | 0.05 |
+| Presence penalty | 0.3 | 0.3 | 0.3 | 0.3 |
+| Thinking | off | off | off | off |
+| KV cache 4-bit | ✅ | ✅ | ✅ | ❌ (deliberate) |
+| MTP draft | — | — | — | **✅ +22% on code** |
+| Trust Remote Code | off | off | off | **on** |
 
 The three new per-model profiles clone that baseline (`glm47` and `kimi-linear`
 use `max_tokens 4096`, `inkling` uses 2048). Each also has a `*-hot` twin that
@@ -392,6 +394,15 @@ Qwen4 adds `qwen4-mtp` / `qwen4-mtp-hot` (MTP on) and `qwen4-nomtp` (MTP off,
 the control). Its three profiles run **KV compression off** and require
 **Trust Remote Code**; both are deliberate and explained in
 [`docs/reference/PROFILES.md`](docs/reference/PROFILES.md).
+
+**Qwen4's three profiles, side by side** — the only model here whose sampling and
+draft state were measured as a set:
+
+| Profile | Temperature | MTP | KV 4-bit | Measured |
+| :--- | ---: | :---: | :---: | :--- |
+| `qwen4-mtp` | 0.2 | ✅ | ❌ | **56/56 code, 82.0 tok/s on code, 3/3 long context, 0% hallucination** — the one to run |
+| `qwen4-mtp-hot` | 1.0 | ✅ | ❌ | prepared for a sampling comparison; the full suite ran at 0.2, so this one is unmeasured |
+| `qwen4-nomtp` | 0.2 | ❌ | ❌ | the control: 56/56 at **67.0 tok/s** — a measurement profile, not a configuration to ship |
 
 **Model → profile**
 
@@ -763,7 +774,7 @@ python3 scripts/measure/code-benchmark.py --models Qwen3.6-35B-A3B-4bit:qwen3
 ```
 
 > The scripts read the API key from `~/.omlx/settings.json` and write a Markdown
-> report. The offline gate is `./test/test.sh` — 17 checks, no model and no network.
+> report. The offline gate is `./test/test.sh` — 18 checks, no model and no network.
 
 ---
 
