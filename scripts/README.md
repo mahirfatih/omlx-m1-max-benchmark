@@ -28,6 +28,7 @@ not in it — their outputs are committed under `benchmarks/` and
 | Script | What it does |
 | :--- | :--- |
 | [`benchmark.py`](measure/benchmark.py) | Decode throughput for every model: unloads all, warms up, asks an EN and a TR prompt twice each, writes a Markdown report. |
+| [`ttft-test.py`](measure/ttft-test.py) | Measures time to first token at 8k, 16k, 32k and 60k prompt lengths — the one metric the throughput sweep does not cover. |
 | [`code-matrix-test.py`](measure/code-matrix-test.py) | Asks four models by default (`--models` picks another set) for a small program in Python / Node / Bash / Swift and validates each with `py_compile` / `node --check` / `bash -n` / `swiftc -parse`. |
 | [`code-benchmark.py`](measure/code-benchmark.py) | Runs a model's solution to the problems in [`../problems/`](../problems/README.md) against hidden cases and scores correctness. `--selftest` runs the reference solutions with no model. |
 | [`grammar-test.py`](measure/grammar-test.py) | Format/grammar adherence: does the answer parse as a schema-valid JSON value? `--selftest` needs no model. |

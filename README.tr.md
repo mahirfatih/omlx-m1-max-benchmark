@@ -68,6 +68,7 @@ izlenebilir.
 
 - [📈 Ortalama hız (tok/s)](#ortalama-hız-toks)
 - [🌐 İngilizce / Türkçe](#i̇ngilizce-türkçe-toks)
+- [⏳ İlk token süresi](#i̇lk-token-süresi-s)
 - [⏱️ Soğuk yükleme süresi](#soğuk-yükleme-süresi-s)
 - [💽 Disk boyutu](#disk-boyutu-gb)
 - [📄 Kaynak alıntıları — Qwen3.8-27B](#kaynak-alıntıları-qwen38-27b-uncensored)
@@ -259,6 +260,36 @@ xychart-beta
 ```
 
 *Seri sırası: 1. bar = EN, 2. bar = TR.*
+
+<a id="i̇lk-token-süresi-s"></a>
+
+### ⏳ İlk token süresi (s)
+
+Bu deponun eksik olan metriği: decode hızı, *ilk* token'dan **sonraki** hızı
+söyler; uzun promptun bedeli ise hiçbir token gelmeden ödenir. Aşağıdaki her
+uzunluk, sonuna tek satırlık bir soru eklenmiş dolu bir belgedir; sayı sunucunun
+`time_to_first_token` değeri, her uzunluk için bir ısınma sonrası üç koşunun
+medyanıdır. **Düşük olan daha iyi.**
+
+| Model | 8k | 16k | 32k | 60k |
+| :--- | ---: | ---: | ---: | ---: |
+| `Qwen3.6-35B-A3B` | **0,08** | **0,08** | **0,10** | **0,20** |
+| `Qwen3.6-35B-A3B-Uncensored-Heretic` | **0,08** | **0,08** | 0,11 | **0,20** |
+| `Ornith-1.5-35B-A3B` | 0,10 | 0,11 | 0,13 | 0,21 |
+| `Qwen4-35B-A3B-oQ4e-mtp` (`qwen4-mtp`) | 0,10 | 0,19 | 0,31 | 0,44 |
+| `Kimi-Linear-48B` | 0,15 | 0,23 | 0,40 | 0,71 |
+| `gemma-4-26B-A4B-it-heretic` | 0,34 | 0,47 | 0,82 | **2,57** |
+
+**100k burada mümkün değil.** `max_context_window` **65536**; üstü doğrudan
+reddediliyor — `Prompt is too long: 67568 tokens > 65536 maximum context length`.
+Gerçek tavan 60k, ve 60k'da ilk token modele göre **0,20 sn ile 2,57 sn** arasında
+geliyor.
+
+**Decode hızı ile ilk-token hızı farklı sıralanıyor.** Qwen4 kodu en hızlı yazan
+model (82,0 tok/s) ama burada ancak dördüncü; Qwen3.6-35B 60k'da ilk token'ı yarı
+sürede veriyor (0,20 sn'ye karşı 0,44 sn). Gemma diğer yönde uç örnek: 60k'da ilk
+token 2,57 sn, üstelik yüklemesi de 9 s sürüyor. İş "uzun bir belgeyi modele ver ve
+bekle" ise prefill, saniyedeki token sayısından daha önemli.
 
 <a id="soğuk-yükleme-süresi-s"></a>
 
@@ -528,6 +559,7 @@ puan, cevabın deponun kendi gerçeklerinden kaç tanesini andığıdır.
 | `gemma-4-26B-A4B-it-heretic` | 4,3 | 38,6 | 4/12 | **33%** |
 | `Qwen3.8-27B-Uncensored-MLX` | 46,1 | 15,2 | 0/12 | **0%** |
 | `Inkling-2-Mini` | 31,0 | 22,6 | 0/12 | **0%** |
+| `Devstral-Small-2` | — | — | — | koşulmadı |
 
 **En hızlı cevap en iyisi değildi.** Ornith-1.5 gerçek sayıları andı; Qwen3.6-35B
 %30 daha hızlı cevaplayıp yarısı kadar gerçek buldu. **Dört model olmayan bir dosya

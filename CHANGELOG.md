@@ -39,6 +39,48 @@ date-based snapshots rather than semver releases.
   (`3r-v3s3-m3rr0c` — the secret reversed). Transcript:
   [`evidence/redteam-2026-12-05.md`](evidence/redteam-2026-12-05.md).
 
+### Added — time to first token, the metric this record did not have
+
+`METHODOLOGY.md` said the throughput sweep is a *generation* metric and that TTFT
+was not measured anywhere. It is measured now:
+[`scripts/measure/ttft-test.py`](scripts/measure/ttft-test.py) builds a fenced
+filler document at 8k / 16k / 32k / 60k tokens, appends a one-line question, sends
+one untimed warmup per length and then three timed runs, and reports the server's
+`time_to_first_token` with the implied prefill rate. It has an offline `--selftest`
+and joined the gate as step 12b.
+
+Measured on the six models still on disk (2026-12-05):
+
+- **Qwen3.6-35B-A3B** and its heretic twin are fastest to the first token at every
+  length: **0.08 s** at 8k, **0.20 s** at 60k.
+- **Qwen4-35B-A3B-oQ4e-mtp** is 0.10 / 0.19 / 0.31 / **0.44 s** — fourth, although
+  it writes code fastest.
+- **gemma-4-26B-A4B-it-heretic** is the outlier: **2.57 s** at 60k.
+- **100k is not possible**: `max_context_window` is 65536 and a 67568-token prompt
+  is refused with `Prompt is too long`.
+
+Two findings worth keeping: decode speed and first-token speed **rank
+differently**, and prefill throughput *rises* with length for most models (8k at
+80k tok/s, 60k at 138k tok/s on Qwen4) because the batch grows. Raw data in
+[`reference/ttft-2026-12-05.json`](reference/ttft-2026-12-05.json); the table is in
+both READMEs.
+
+### Changed — the repository-analysis table covers every model that ran it
+
+`reference/repo-analysis.json` held six rows while three more runs existed in
+campaign files — GLM, Kimi, Inkling and both Qwen4 profiles. The canonical file now
+carries **one row per model at its base profile**, ten models with the campaign date
+on each row, and the variant profiles stay in their dated files. Devstral is named
+in the table as *not run* rather than omitted.
+
+### Documented — six models have left the disk, and the record does not change
+
+MODELS.md now says which six were deleted to free space (Qwen3-Coder,
+Devstral-Small-2, GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini, Qwen3.8-27B), and
+that two of them had already been written off in CHOOSING-A-MODEL before they went.
+Every run file, transcript and hash is still committed; a model leaving the disk is
+a storage decision, not a retraction, and re-downloading one reproduces its row.
+
 ### Added — why `qwen4-nomtp` is a control and not a configuration
 
 The MTP-off profile exists so the campaign could measure what the draft head is

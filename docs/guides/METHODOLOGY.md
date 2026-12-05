@@ -17,8 +17,16 @@ loopback socket — negligible here, since the server is on the same machine.
 
 This is a **generation** metric. It is *not* time-to-first-token (prompt
 processing) and *not* total request latency. A model can be fast at decoding and
-slow to start; oMLX's headline claim is about TTFT, which this repository does
-not measure.
+slow to start.
+
+TTFT is measured separately, by
+[`scripts/measure/ttft-test.py`](../../scripts/measure/ttft-test.py): a fenced
+filler document of 8k / 16k / 32k / 60k tokens with a one-line question appended,
+one untimed warmup per length, then the server's `time_to_first_token` over three
+runs. The table is in the README, and **the two rankings do not agree** — the
+fastest code writer here is fourth on the 60k first-token column — which is the
+reason both are kept. `max_context_window` is 65536, so 60k is the practical
+ceiling; a 100k prompt is refused, not measured.
 
 ## The procedure, per model
 

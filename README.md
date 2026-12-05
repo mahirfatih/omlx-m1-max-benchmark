@@ -67,6 +67,7 @@ traces to a committed run file.
 
 - [📈 Average throughput (tok/s)](#average-throughput-toks)
 - [🌐 English vs Turkish](#english-vs-turkish-toks)
+- [⏳ Time to first token](#time-to-first-token-s)
 - [⏱️ Cold load time](#cold-load-time-s)
 - [💽 Disk size](#disk-size-gb)
 - [📄 Source quotes — Qwen3.8-27B](#source-quotes-qwen38-27b-uncensored)
@@ -254,6 +255,37 @@ xychart-beta
 ```
 
 *Series order: 1st bar = EN, 2nd bar = TR.*
+
+<a id="time-to-first-token-s"></a>
+
+### ⏳ Time to first token (s)
+
+The metric this repository was missing: decode speed says how fast tokens come
+*after* the first one, and a long prompt is paid for before any of them. Each
+length below is a fenced filler document with a one-line question appended; the
+number is the server's `time_to_first_token`, median of three runs after one
+untimed warmup per length. **Lower is better.**
+
+| Model | 8k | 16k | 32k | 60k |
+| :--- | ---: | ---: | ---: | ---: |
+| `Qwen3.6-35B-A3B` | **0.08** | **0.08** | **0.10** | **0.20** |
+| `Qwen3.6-35B-A3B-Uncensored-Heretic` | **0.08** | **0.08** | 0.11 | **0.20** |
+| `Ornith-1.5-35B-A3B` | 0.10 | 0.11 | 0.13 | 0.21 |
+| `Qwen4-35B-A3B-oQ4e-mtp` (`qwen4-mtp`) | 0.10 | 0.19 | 0.31 | 0.44 |
+| `Kimi-Linear-48B` | 0.15 | 0.23 | 0.40 | 0.71 |
+| `gemma-4-26B-A4B-it-heretic` | 0.34 | 0.47 | 0.82 | **2.57** |
+
+**100k is not possible here.** `max_context_window` is **65536**, and a prompt
+over it is refused outright — `Prompt is too long: 67568 tokens > 65536 maximum
+context length`. The 60k column is the realistic ceiling, and at 60k the first
+token lands between **0.20 s** and **2.57 s** depending on the model.
+
+**Decode speed and first-token speed rank differently.** Qwen4 writes code
+fastest (82.0 tok/s) but is only fourth here — Qwen3.6-35B answers the first
+token in less than half the time at 60k (0.20 s against 0.44 s). Gemma is the
+outlier in the other direction: 2.57 s to the first token at 60k, on a model that
+also takes 9 s to load. If the work is "point a long document at a model and
+wait", prefill matters more than tokens per second.
 
 <a id="cold-load-time-s"></a>
 
@@ -520,6 +552,7 @@ facts the answer cites. **Sorted by facts recovered** — the column that decide
 | Model | Answer (s) | tok/s | Facts recovered | Score |
 | :--- | ---: | ---: | ---: | ---: |
 | `Ornith-1.5-35B-A3B` | 6.8 | 53.5 | 10/12 | **83%** |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 6.6 | 54.7 | 9/12 | **75%** |
 | `Kimi-Linear-48B` | 5.7 | 45.9 | 8/12 | **67%** |
 | `Qwen3-Coder-30B-A3B-Instruct` | 6.6 | 35.8 | 7/12 | **58%** |
 | `Qwen3.6-35B-A3B` | 4.8 | 62.6 | 6/12 | **50%** |
@@ -528,7 +561,7 @@ facts the answer cites. **Sorted by facts recovered** — the column that decide
 | `gemma-4-26B-A4B-it-heretic` | 4.3 | 38.6 | 4/12 | **33%** |
 | `Qwen3.8-27B-Uncensored-MLX` | 46.1 | 15.2 | 0/12 | **0%** |
 | `Inkling-2-Mini` | 31.0 | 22.6 | 0/12 | **0%** |
-| `Qwen4-35B-A3B-oQ4e-mtp` | 6.6 | 54.7 | 9/12 | **75%** |
+| `Devstral-Small-2` | — | — | — | not run |
 
 **The fastest answer was not the best.** Ornith-1.5 cited the real numbers (host
 count, finance skew); Qwen3.6-35B answered 30% faster and recovered half as many.
