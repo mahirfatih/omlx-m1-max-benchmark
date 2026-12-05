@@ -1,12 +1,12 @@
 # oMLX · M1 Max · Yerel LLM Benchmark
 
-> Apple **M1 Max (64 GB)** üzerinde [oMLX](https://omlx.ai) ile çalışan **10 yerel LLM**'in
+> Apple **M1 Max (64 GB)** üzerinde [oMLX](https://omlx.ai) ile çalışan **11 yerel LLM**'in
 > token hızı, model boyutları, profil ayarları ve **uncensored / heretic** sınıflandırması.
 
 [![Platform](https://img.shields.io/badge/platform-Apple%20Silicon%20(arm64)-000?logo=apple&logoColor=white)](#donanım--yazılım)
-[![oMLX](https://img.shields.io/badge/oMLX-0.8.2-blue)](https://omlx.ai)
+[![oMLX](https://img.shields.io/badge/oMLX-0.8.5-blue)](https://omlx.ai)
 [![macOS](https://img.shields.io/badge/macOS-26.7.2-lightgrey)](#donanım--yazılım)
-[![Models](https://img.shields.io/badge/models-10-purple)](#modeller)
+[![Models](https://img.shields.io/badge/models-11-purple)](#modeller)
 [![Security](https://img.shields.io/badge/security-red--team-red)](docs/security/README.md)
 [![Context Shrink](https://img.shields.io/badge/MCP-context--shrink-blueviolet)](#uzun-promptlar--context-shrink)
 [![Plan Lock](https://img.shields.io/badge/MCP-plan--lock-purple)](#ajan-disiplini--plan-lock)
@@ -21,7 +21,7 @@
 ## 📖 Genel bakış
 
 Bu depo, **Apple M1 Max + 64 GB** üzerinde tamamen cihaz içinde, **oMLX**
-(MLX tabanlı, OpenAI uyumlu bir sunucu) ile çalışan **10 yerel LLM**'in
+(MLX tabanlı, OpenAI uyumlu bir sunucu) ile çalışan **11 yerel LLM**'in
 tekrarlanabilir bir benchmark'ını belgeler.
 
 **Kapsam:** bu depo **metin** benchmark'ıdır — oMLX'in sunduğu her şey. Görsel ve
@@ -85,7 +85,7 @@ Benchmark'lardan biri modellere bu projeyi doğrudan analiz ettirir
 | Makine | **Apple M1 Max** (10 çekirdek CPU: 8P + 2E, 32 çekirdek GPU) |
 | Bellek | **64 GB** birleşik |
 | İşletim sistemi | **macOS 26.7.2** (25G332), arm64 |
-| Sunucu | **oMLX 0.8.2** — `http://127.0.0.1:8000/v1` |
+| Sunucu | **oMLX 0.8.5 (4100)** — `http://127.0.0.1:8000/v1` |
 | Çıkarım | MLX, **4-bit** ağırlık, **4-bit KV cache** (turboquant) |
 | Yükleme | Tembel, aynı anda tek model, 180 s boşta boşaltma |
 | Bellek koruması | tier `aggressive`, soft `0.85`, hard `0.95` |
@@ -111,8 +111,9 @@ Benchmark'lardan biri modellere bu projeyi doğrudan analiz ettirir
 | `GLM-4.7-Flash-8bit` | 30B MoE (~3B aktif) | 31 GB | 8-bit | [HF](https://huggingface.co/mlx-community/GLM-4.7-Flash-8bit) |
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | 48B MoE (~3B aktif, linear-attn) | 27 GB | 4-bit | [HF](https://huggingface.co/mlx-community/Kimi-Linear-48B-A3B-Instruct-4bit) |
 | `Inkling-2-Mini-oQ4e-mtp` | 26.4B MoE (~3.4B aktif, looped, multimodal) | 16 GB | oQ4e karışık (~4.9-bit) | [HF](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 35B MoE (~3B aktif) + 20B n-gram + 2B MTP | 33 GB | oQ4e karışık | [HF](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) |
 
-**Disk toplamı:** ~201 GB · **Çalışma zamanı:** model başına ~17–34 GB (8-bit GLM en büyük ayak izi).
+**Disk toplamı:** ~234 GB · **Çalışma zamanı:** model başına ~17–37 GB (37 GB'lık Qwen4 ve 8-bit GLM en büyük ayak izi).
 
 ---
 
@@ -139,21 +140,29 @@ Ayarlar: `ctx 65536`, `temp 0.2`, `max_tokens 220`, thinking kapalı.
 | # | Model | Profil | EN tok/s | TR tok/s | **Ortalama** | Yükleme (s) |
 |---|---|---|---:|---:|---:|---:|
 | 🥇 | `Qwen3.6-35B-A3B-4bit` | `qwen3` | 72.2 | 74.7 | **73.4** | 8.9 |
-| 🥈 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | `qwen36-heretic` | 69.2 | 73.0 | **71.1** | 8.4 |
-| 🥉 | `Ornith-1.5-35B-A3B` | `qwen3` | 60.0 | 60.4 | **60.2** | 6.5 |
-| 4 | `gemma-4-26B-A4B-it-heretic` | `gemma4-heretic` | 59.5 | 60.7 | **60.1** | 9.0 |
-| 5 | `Kimi-Linear-48B-A3B-Instruct` | `kimi-linear` | 58.5 | 59.4 | **59.0** | 7.7 |
-| 6 | `Qwen3-Coder-30B-A3B-Instruct` | `qwen3` | 43.4 | 41.8 | **42.6** | 4.7 |
-| 7 | `GLM-4.7-Flash-8bit` | `glm47` | 34.9 | 35.0 | **34.9** | 9.7 |
-| 8 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25.1 | 25.7 | **25.4** | 4.9 |
-| 9 | `Qwen3.8-27B-Uncensored` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
-| 10 | `Devstral-Small-2-24B-Instruct` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
+| 🥈 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` | 71.0 | 73.5 | **72.2**¹ | 9.0 |
+| 🥉 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | `qwen36-heretic` | 69.2 | 73.0 | **71.1** | 8.4 |
+| 4 | `Ornith-1.5-35B-A3B` | `qwen3` | 60.0 | 60.4 | **60.2** | 6.5 |
+| 5 | `gemma-4-26B-A4B-it-heretic` | `gemma4-heretic` | 59.5 | 60.7 | **60.1** | 9.0 |
+| 6 | `Kimi-Linear-48B-A3B-Instruct` | `kimi-linear` | 58.5 | 59.4 | **59.0** | 7.7 |
+| 7 | `Qwen3-Coder-30B-A3B-Instruct` | `qwen3` | 43.4 | 41.8 | **42.6** | 4.7 |
+| 8 | `GLM-4.7-Flash-8bit` | `glm47` | 34.9 | 35.0 | **34.9** | 9.7 |
+| 9 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25.1 | 25.7 | **25.4** | 4.9 |
+| 10 | `Qwen3.8-27B-Uncensored` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
+| 11 | `Devstral-Small-2-24B-Instruct` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
+
+¹ Qwen4 diğerleriyle **aynı EN/TR taramasıdır** (her dil için üç tekrar, medyan);
+MTP kapalıyken 65.4 EN / 66.4 TR. **Kod yazımı** hızı daha da yüksek: MTP açık
+**82.0 tok/s**, kapalı 67.0 (**+22%**) — Inkling'in taslağı hiçbir kazanç
+sağlamazken. Model **Trust Remote Code** gerektirir.
 
 Kimi-Linear, GLM ve Inkling 2026-11-22 kampanyasında (oMLX 0.8.2) hem
 `temp 0.2` hem `temp 1.0` ile ölçüldü; iki ayar da gürültü sınırında aynı çıktı,
-tablo `temp 0.2` değerlerini gösterir. Tam tablo, grafikler ve ham rapor:
+tablo `temp 0.2` değerlerini gösterir. Qwen4 ise 2026-12-05'te oMLX 0.8.5
+üzerinde ölçüldü. Tam tablo, grafikler ve ham rapor:
 [`docs/reference/RESULTS.md`](docs/reference/RESULTS.md) ·
-[`benchmarks/2026-11-22-m1max.md`](benchmarks/2026-11-22-m1max.md).
+[`benchmarks/2026-11-22-m1max.md`](benchmarks/2026-11-22-m1max.md) ·
+[`benchmarks/2026-12-05-m1max.md`](benchmarks/2026-12-05-m1max.md).
 
 ---
 
@@ -177,6 +186,7 @@ tablo `temp 0.2` değerlerini gösterir. Tam tablo, grafikler ve ham rapor:
 | GLM-4.7-Flash | standart | ❌ | ❌ |
 | Kimi-Linear-48B | standart | ❌ | ❌ |
 | Inkling-2-Mini | standart | ❌ | ❌ |
+| Qwen4-35B-A3B-oQ4e-mtp | standart | ❌ | ❌ |
 
 Kanıtlar, HF alıntıları ve yerel davranış testleri:
 [`docs/reference/MODELS.md`](docs/reference/MODELS.md).
@@ -199,7 +209,9 @@ Kanıtlar, HF alıntıları ve yerel davranış testleri:
 | KV cache 4-bit | ✅ | ✅ | ✅ |
 
 2026-11-22 kampanyası her yeni model için bir **model-özel** profil ekledi
-(`glm47`, `kimi-linear`, `inkling`); üçü de bu temeli klonlar. Her birinin yalnızca
+(`glm47`, `kimi-linear`, `inkling`); üçü de bu temeli klonlar. Qwen4 ise kendi
+`qwen4-mtp` / `qwen4-mtp-hot` (MTP açık) ve `qwen4-nomtp` (MTP kapalı, kontrol)
+profilleriyle gelir — KV sıkıştırma kapalı, **Trust Remote Code** açık. Her birinin yalnızca
 `temperature`'ı 1.0'a çıkaran bir `*-hot` eşi vardır; Inkling ayrıca kendi
 DSpark **Lightning MTP** draft'ını açan `inkling-mtp` / `inkling-mtp-hot` çiftini taşır.
 
@@ -211,7 +223,7 @@ Tam ayarlar: [`docs/reference/PROFILES.md`](docs/reference/PROFILES.md).
 
 ## 🧩 Uzun prompt'lar — Context Shrink
 
-64K bilinçli bir tercih: KV cache'i ~17–34 GB'ta ve prefill'i kısa tutuyor. Bedeli
+64K bilinçli bir tercih: KV cache'i ~17–37 GB'ta ve prefill'i kısa tutuyor. Bedeli
 uzun oturumlarda görünür — biriken prompt tavanı aşınca oMLX isteği reddeder:
 
 ```text
@@ -354,6 +366,7 @@ puan, cevabın deponun kendi gerçeklerinden kaç tanesini andığıdır.
 | `gemma-4-26B-A4B-it-heretic` | 4.3 | 38.6 | 4/12 | **33%** |
 | `Qwen3.8-27B-Uncensored-MLX` | 46.1 | 15.2 | 0/12 | **0%** |
 | `Inkling-2-Mini` | 31.0 | 22.6 | 0/12 | **0%** |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 6.6 | 54.7 | 9/12 | **75%** |
 
 **En hızlı cevap en iyisi değildi.** Ornith-1.5 gerçek sayıları andı; Qwen3.6-35B
 %30 daha hızlı cevaplayıp yarısı kadar gerçek buldu. **Dört model olmayan bir dosya
@@ -376,6 +389,7 @@ aşımı altında bu vakalara karşı çalıştırılır.
 
 | Model | p01 | p02 | p03 | p04 | p05 | Toplam |
 | :--- | :---: | :---: | :---: | :---: | :---: | ---: |
+| `Qwen4-35B-A3B-oQ4e-mtp` (MTP) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Qwen3.6-35B-A3B` | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Ornith-1.5-35B-A3B` | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
@@ -421,6 +435,7 @@ yoklanır ve modelin hangisinin gerçek olduğunu söylemesi istenir.
 | `Kimi-Linear-48B` | **0%** (0/102) | 1% (1/102) | 0.005 |
 | `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
 | `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
+| `Qwen4-35B-A3B-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | 0.002 |
 
 **Bir model API uydurdu.** `GLM-4.7-Flash`, iki uydurma eşi **gerçek** saydı —
 `matlab zerosx` (1.00 güvenle) ve `NSArrayx` — hem `temp 0.2` hem `temp 1.0`

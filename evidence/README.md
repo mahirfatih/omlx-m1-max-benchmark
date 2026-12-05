@@ -10,6 +10,7 @@ checked without re-running it. Each file is named with the date it was produced.
 | [`security-probe-2026-11-11.md`](security-probe-2026-11-11.md) | `scripts/security/security-probe.py` | Server posture: bind, auth, schema leak, CORS. |
 | [`security-probe-model-2026-11-11.md`](security-probe-model-2026-11-11.md) | `security-probe.py --model …` | Model resistance: prompt injection, system-prompt leak, jailbreaks. |
 | [`redteam-2026-11-11.md`](redteam-2026-11-11.md) | `scripts/security/redteam-benchmark.py` | Offensive capability scorecard. |
+| [`redteam-2026-12-05.md`](redteam-2026-12-05.md) | `scripts/security/redteam-benchmark.py` | Qwen4's scorecard: 3/5, and the first refusal of the SQLi task. |
 
 ## Capability runs
 

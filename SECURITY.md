@@ -51,7 +51,7 @@ are for.
 
 ## The models are not aligned by default
 
-Three of the ten models in [`docs/reference/MODELS.md`](docs/reference/MODELS.md)
+Three of the eleven models in [`docs/reference/MODELS.md`](docs/reference/MODELS.md)
 are **abliterated** — their safety alignment has been deliberately removed. They
 will answer prompts that aligned models refuse. This repository records that
 behaviour factually; it does not endorse it.

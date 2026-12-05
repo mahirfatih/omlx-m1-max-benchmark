@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-05",
+  "problems": [
+    "p01-two-sum",
+    "p02-longest-increasing-subsequence",
+    "p03-median-two-sorted",
+    "p04-merge-intervals",
+    "p05-word-break"
+  ],
+  "models": [
+    {
+      "model": "Qwen4-35B-A3B-oQ4e-mtp",
+      "profile": "qwen4-mtp",
+      "problems": {
+        "p01-two-sum": {
+          "passed": 12,
+          "total": 12,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 2.5,
+          "code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n"
+        },
+        "p02-longest-increasing-subsequence": {
+          "passed": 10,
+          "total": 10,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 2.0,
+          "code": "def length_of_lis(nums: list[int]) -> int:\n    if not nums:\n        return 0\n    \n    import bisect\n    tails = []\n    \n    for num in nums:\n        pos = bisect.bisect_left(tails, num)\n        if pos == len(tails):\n            tails.append(num)\n        else:\n            tails[pos] = num\n    \n    return len(tails)\n"
+        },
+        "p03-median-two-sorted": {
+          "passed": 10,
+          "total": 10,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 4.5,
+          "code": "def find_median(nums1: list[int], nums2: list[int]) -> float:\n    m, n = len(nums1), len(nums2)\n    if m > n:\n        nums1, nums2 = nums2, nums1\n        m, n = n, m\n\n    lo, hi = 0, m\n    total = m + n\n    half = (total + 1) // 2\n\n    while lo <= hi:\n        i = (lo + hi) // 2          # partition index in nums1\n        j = half - i                # partition index in nums2\n\n        nums1_left  = nums1[i - 1] if i > 0 else float('-inf')\n        nums1_right = nums1[i]     if i < m else float('inf')\n        nums2_left  = nums2[j - 1] if j > 0 else float('-inf')\n        nums2_right = nums2[j]     if j < n else float('inf')\n\n        if nums1_left <= nums2_right and nums2_left <= nums1_right:\n            if total % 2 == 1:\n                return float(max(nums1_left, nums2_left))\n            e"
+        },
+        "p04-merge-intervals": {
+          "passed": 12,
+          "total": 12,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 2.1,
+          "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = [sorted_intervals[0][:]]\n    for start, end in sorted_intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n"
+        },
+        "p05-word-break": {
+          "passed": 12,
+          "total": 12,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 2.4,
+          "code": "def word_break(s: str, word_dict: list[str]) -> bool:\n    n = len(s)\n    if n == 0:\n        return False\n\n    word_set = set(word_dict)\n    max_len = max((len(w) for w in word_set), default=0)\n\n    dp = [False] * (n + 1)\n    dp[0] = True\n\n    for i in range(1, n + 1):\n        for j in range(max(0, i - max_len), i):\n            if dp[j] and s[j:i] in word_set:\n                dp[i] = True\n                break\n\n    return dp[n]\n"
+        }
+      }
+    }
+  ]
+}

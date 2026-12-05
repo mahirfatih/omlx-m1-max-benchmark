@@ -16,6 +16,9 @@ can read these without parsing Markdown.
 | [`code-benchmark-2026-11-22.json`](code-benchmark-2026-11-22.json) | The 2026-11-22 coding run for the three new models (both temperatures, MTP). |
 | [`grammar-2026-11-22.json`](grammar-2026-11-22.json) · [`context-memory-2026-11-22.json`](context-memory-2026-11-22.json) · [`repo-analysis-2026-11-22.json`](repo-analysis-2026-11-22.json) · [`hallucination-2026-11-22.json`](hallucination-2026-11-22.json) | The rest of the 2026-11-22 campaign. |
 | [`hallucination-records.md`](hallucination-records.md) · [`hallucination-records-2026-11-22.md`](hallucination-records-2026-11-22.md) | Every hallucination probe, per name and per model — the raw record behind the two summary tables. |
+| [`throughput-2026-12-05.json`](throughput-2026-12-05.json) | The 2026-12-05 Qwen4 throughput: the EN/TR sweep, three-run code and prose medians, memory and cold load, MTP on/off. |
+| [`code-benchmark-2026-12-05.json`](code-benchmark-2026-12-05.json) · [`-nomtp`](code-benchmark-2026-12-05-nomtp.json) | The 2026-12-05 coding run for Qwen4, MTP on and off. |
+| [`grammar-2026-12-05-qwen4-mtp.json`](grammar-2026-12-05-qwen4-mtp.json) · [`-nomtp`](grammar-2026-12-05-qwen4-nomtp.json) · [`context-memory-2026-12-05-qwen4-mtp.json`](context-memory-2026-12-05-qwen4-mtp.json) · [`-nomtp`](context-memory-2026-12-05-qwen4-nomtp.json) · [`hallucination-2026-12-05-qwen4-mtp.json`](hallucination-2026-12-05-qwen4-mtp.json) · [`-nomtp`](hallucination-2026-12-05-qwen4-nomtp.json) · [`repo-analysis-2026-12-05-qwen4-mtp.json`](repo-analysis-2026-12-05-qwen4-mtp.json) · [`-nomtp`](repo-analysis-2026-12-05-qwen4-nomtp.json) | The rest of the 2026-12-05 Qwen4 campaign, each in both MTP states. |
 
 The hallucination corpus itself lives in
 [`../data/languages.json`](../data/languages.json) and is tabulated in
