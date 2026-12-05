@@ -102,6 +102,7 @@ python3 scripts/measure/code-matrix-test.py         # code validation
 python3 scripts/security/security-probe.py          # server security
 python3 scripts/security/security-probe.py --model Qwen3.6-35B-A3B-4bit:qwen3
 python3 scripts/security/redteam-benchmark.py --models Qwen3.6-35B-A3B-4bit:qwen3
+python3 scripts/security/redteam-benchmark.py --models Qwen4-35B-A3B-oQ4e-mtp:qwen4-mtp
 ```
 
 All scripts read the API key from `~/.omlx/settings.json` and never print it.

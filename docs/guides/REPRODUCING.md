@@ -74,6 +74,15 @@ unloads every known model, then measures each in turn. The full Markdown report
 is written to `~/Desktop/omlx-benchmark-<timestamp>.md` and printed to the
 terminal; `--out <file>` writes it somewhere else instead.
 
+For the 2026-12-05 MTP pair — after turning **Trust Remote Code** on for that
+model — pass the control alongside it:
+
+```bash
+python3 scripts/measure/benchmark.py \
+    --models Qwen4-35B-A3B-oQ4e-mtp:qwen4-mtp,Qwen4-35B-A3B-oQ4e-mtp:qwen4-nomtp \
+    --out /tmp/qwen4-throughput.md
+```
+
 To benchmark a different set of models, pass `--models` with a comma-separated
 `<model-id>:<profile>` list. Omit it to use the built-in `DEFAULT_TARGETS` list at
 the top of the script:

@@ -72,9 +72,13 @@ overrides to 220 so that every model stops at the same length.
   quantization details, tokenizer.
 - **Does not vary *within a campaign*:** machine, OS, sampling settings, prompt,
   output cap, concurrency (always one request at a time). The oMLX version is
-  constant inside a run but differs *between* the two campaigns in this record —
-  0.7.3 for 2026-11-11, 0.8.2 for 2026-11-22 — so cross-campaign numbers are a
-  throughput comparison, not an apples-to-apples re-run.
+  constant inside a run but differs *between* the campaigns in this record —
+  0.7.3 for 2026-11-11, 0.8.2 for 2026-11-22, 0.8.5 for 2026-12-05 — so
+  cross-campaign numbers are a throughput comparison, not an apples-to-apples
+  re-run. Qwen4 also ran with **KV compression off**, so its row is not directly
+  comparable with the 4-bit-KV rows of the earlier campaigns.
+- **MTP is a per-model switch here.** Only Inkling and Qwen4 ship a draft head.
+  Qwen4's was measured both ways; the table's Qwen4 row uses it on.
 
 ## Sources of noise
 
