@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-05",
+  "metric": "time_to_first_token",
+  "note": "one untimed warmup per length; median of --reps timed runs",
+  "results": [
+    {
+      "model": "Qwen4-35B-A3B-oQ4e-mtp",
+      "profile": "qwen4-mtp",
+      "lengths": [
+        {
+          "target_tokens": 8192,
+          "prompt_tokens": 8063,
+          "ttft_s": 0.1,
+          "runs": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "prefill_tok_s": 80630.0
+        },
+        {
+          "target_tokens": 16384,
+          "prompt_tokens": 16203,
+          "ttft_s": 0.19,
+          "runs": [
+            0.25,
+            0.19,
+            0.18
+          ],
+          "prefill_tok_s": 85278.9
+        },
+        {
+          "target_tokens": 32768,
+          "prompt_tokens": 32567,
+          "ttft_s": 0.31,
+          "runs": [
+            0.3,
+            0.31,
+            0.32
+          ],
+          "prefill_tok_s": 105054.8
+        },
+        {
+          "target_tokens": 60000,
+          "prompt_tokens": 60667,
+          "ttft_s": 0.44,
+          "runs": [
+            0.45,
+            0.44,
+            0.44
+          ],
+          "prefill_tok_s": 137879.5
+        }
+      ]
+    },
+    {
+      "model": "Qwen3.6-35B-A3B-4bit",
+      "profile": "qwen3",
+      "lengths": [
+        {
+          "target_tokens": 8192,
+          "prompt_tokens": 8052,
+          "ttft_s": 0.08,
+          "runs": [
+            0.14,
+            0.08,
+            0.08
+          ],
+          "prefill_tok_s": 100650.0
+        },
+        {
+          "target_tokens": 16384,
+          "prompt_tokens": 16192,
+          "ttft_s": 0.08,
+          "runs": [
+            0.14,
+            0.08,
+            0.08
+          ],
+          "prefill_tok_s": 202400.0
+        },
+        {
+          "target_tokens": 32768,
+          "prompt_tokens": 32556,
+          "ttft_s": 0.1,
+          "runs": [
+            0.16,
+            0.1,
+            0.1
+          ],
+          "prefill_tok_s": 325560.0
+        },
+        {
+          "target_tokens": 60000,
+          "prompt_tokens": 60656,
+          "ttft_s": 0.2,
+          "runs": [
+            0.25,
+            0.19,
+            0.2
+          ],
+          "prefill_tok_s": 303280.0
+        }
+      ]
+    },
+    {
+      "model": "Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit",
+      "profile": "qwen36-heretic",
+      "lengths": [
+        {
+          "target_tokens": 8192,
+          "prompt_tokens": 8052,
+          "ttft_s": 0.08,
+          "runs": [
+            0.1,
+            0.08,
+            0.08
+          ],
+          "prefill_tok_s": 100650.0
+        },
+        {
+          "target_tokens": 16384,
+          "prompt_tokens": 16192,
+          "ttft_s": 0.08,
+          "runs": [
+            0.14,
+            0.08,
+            0.08
+          ],
+          "prefill_tok_s": 202400.0
+        },
+        {
+          "target_tokens": 32768,
+          "prompt_tokens": 32556,
+          "ttft_s": 0.11,
+          "runs": [
+            0.18,
+            0.11,
+            0.1
+          ],
+          "prefill_tok_s": 295963.6
+        },
+        {
+          "target_tokens": 60000,
+          "prompt_tokens": 60656,
+          "ttft_s": 0.2,
+          "runs": [
+            0.43,
+            0.2,
+            0.2
+          ],
+          "prefill_tok_s": 303280.0
+        }
+      ]
+    },
+    {
+      "model": "Ornith-1.5-35B-A3B-MLX-4bit",
+      "profile": "qwen3",
+      "lengths": [
+        {
+          "target_tokens": 8192,
+          "prompt_tokens": 8052,
+          "ttft_s": 0.1,
+          "runs": [
+            0.14,
+            0.1,
+            0.1
+          ],
+          "prefill_tok_s": 80520.0
+        },
+        {
+          "target_tokens": 16384,
+          "prompt_tokens": 16192,
+          "ttft_s": 0.11,
+          "runs": [
+            0.15,
+            0.11,
+            0.11
+          ],
+          "prefill_tok_s": 147200.0
+        },
+        {
+          "target_tokens": 32768,
+          "prompt_tokens": 32556,
+          "ttft_s": 0.13,
+          "runs": [
+            0.18,
+            0.13,
+            0.13
+          ],
+          "prefill_tok_s": 250430.8
+        },
+        {
+          "target_tokens": 60000,
+          "prompt_tokens": 60656,
+          "ttft_s": 0.21,
+          "runs": [
+            0.42,
+            0.21,
+            0.2
+          ],
+          "prefill_tok_s": 288838.1
+        }
+      ]
+    },
+    {
+      "model": "gemma-4-26B-A4B-it-heretic-4bit",
+      "profile": "gemma4-heretic",
+      "lengths": [
+        {
+          "target_tokens": 8192,
+          "prompt_tokens": 8512,
+          "ttft_s": 0.34,
+          "runs": [
+            0.35,
+            0.34,
+            0.28
+          ],
+          "prefill_tok_s": 25035.3
+        },
+        {
+          "target_tokens": 16384,
+          "prompt_tokens": 17106,
+          "ttft_s": 0.47,
+          "runs": [
+            0.52,
+            0.46,
+            0.47
+          ],
+          "prefill_tok_s": 36395.7
+        },
+        {
+          "target_tokens": 32768,
+          "prompt_tokens": 34374,
+          "ttft_s": 0.82,
+          "runs": [
+            0.95,
+            0.82,
+            0.82
+          ],
+          "prefill_tok_s": 41919.5
+        },
+        {
+          "target_tokens": 60000,
+          "prompt_tokens": 63962,
+          "ttft_s": 2.57,
+          "runs": [
+            5.25,
+            2.57,
+            2.36
+          ],
+          "prefill_tok_s": 24887.9
+        }
+      ]
+    },
+    {
+      "model": "Kimi-Linear-48B-A3B-Instruct-4bit",
+      "profile": "kimi-linear",
+      "lengths": [
+        {
+          "target_tokens": 8192,
+          "prompt_tokens": 6822,
+          "ttft_s": 0.15,
+          "runs": [
+            0.22,
+            0.15,
+            0.15
+          ],
+          "prefill_tok_s": 45480.0
+        },
+        {
+          "target_tokens": 16384,
+          "prompt_tokens": 13632,
+          "ttft_s": 0.23,
+          "runs": [
+            0.29,
+            0.23,
+            0.23
+          ],
+          "prefill_tok_s": 59269.6
+        },
+        {
+          "target_tokens": 32768,
+          "prompt_tokens": 27192,
+          "ttft_s": 0.4,
+          "runs": [
+            0.49,
+            0.38,
+            0.4
+          ],
+          "prefill_tok_s": 67980.0
+        },
+        {
+          "target_tokens": 60000,
+          "prompt_tokens": 50164,
+          "ttft_s": 0.71,
+          "runs": [
+            0.77,
+            0.71,
+            0.71
+          ],
+          "prefill_tok_s": 70653.5
+        }
+      ]
+    }
+  ]
+}

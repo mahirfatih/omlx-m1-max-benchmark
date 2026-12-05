@@ -66,6 +66,22 @@ so the oMLX per-model **Trust Remote Code** switch has to be on.
   keeps the n-gram table on SSD (model card: 35.2 → 22.4 GB weights). Neither was
   needed at this size — the model loads at 37 GB against a 53 GB ceiling.
 
+**Six of the eleven are no longer on this machine.** They were deleted once their
+campaigns were recorded, to free disk: Qwen3-Coder-30B, Devstral-Small-2,
+GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini and Qwen3.8-27B.
+
+Two of them had already been written off here before they went. GLM-4.7-Flash is
+the weakest coder in the record (21/46 at best) and the only model that called a
+fabricated API real; Qwen3.8-27B is 4× slower than the MoE models and scored 0/3
+on long context; Inkling-2-Mini scored 0/3 there too and cannot suppress its
+reasoning trace. The others were simply redundant beside the models now kept.
+
+What is **not** deleted is the record: every run file, transcript and hash is
+still committed and still verifiable, and each number says which campaign and
+which machine state produced it. A model leaving the disk is a storage decision,
+not a retraction of its measurements — and re-downloading one reproduces its row,
+since the prompts and profiles are in the repository.
+
 The **Licence** column is a summary only. "Downloadable" is not "commercially
 usable": one model here declares no licence, and another is tagged Apache-2.0 but
 links to the Gemma terms. The full reading is in
