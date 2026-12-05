@@ -111,6 +111,15 @@ never defined `find_median` or `word_break` at all. **Inkling never defines
 `find_median`** either, which is why it is 46/46 rather than 56/56 — the same
 failure, for the same reason.
 
+**MTP changes the ranking, so do not leave it off.** Qwen4 with its draft head
+disabled writes code at **67.0 tok/s** — slower than Qwen3.6-35B's **73.4** — and
+that is the one comparison where the older model wins. With the head on it reaches
+**82.0 tok/s** and becomes the fastest code writer measured here, at the same
+56/56. The gap is **+22%**, not a matter of a few tokens, and the loaded memory is
+identical either way (37.0 GB), so there is no trade to weigh: a Qwen4 profile with
+`mtp_enabled: false` is a control for this measurement, never a configuration to
+ship.
+
 **Kimi-Linear is the new code champion at `temp 1.0`.** It reached 56/56, joining
 the four 35B-class models, and it did it at 59 tok/s. At `temp 0.2` it drops five
 `p03` edge cases for 51/56, so its score is temperature-sensitive in a way the

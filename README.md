@@ -25,8 +25,12 @@ traces to a committed run file.
 > [mahirfatih/local-generation-benchmark-m1-max](https://github.com/mahirfatih/local-generation-benchmark-m1-max).
 >
 > **Qwen4 needs Trust Remote Code.** Its tokenizer and chat rendering are Python
-> shipped in the model repository, so the per-model switch must be on. It is the only
-> model here that needs it, and cold load measured the same either way (9.0 s).
+> shipped in the model repository, so the per-model switch must be on — it runs that
+> code with the server's own rights, so enable it only for a repository whose source
+> you trust (here: `mlx-community` on an official `Qwen/Qwen4-35B-A3B` base). It is
+> the only model here that needs it, cold load measured the same either way (9.0 s),
+> and [PROFILES.md](docs/reference/PROFILES.md#trust-remote-code--what-the-switch-actually-does)
+> says what to check before turning it on.
 >
 > **Not every model is still on disk.** The benchmark is a record: six of the eleven
 > were measured in earlier campaigns and have since been deleted to free space. The
