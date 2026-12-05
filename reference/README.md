@@ -9,7 +9,7 @@ can read these without parsing Markdown.
 | [`models.json`](models.json) | Every model: id, size, HuggingFace repo, classification. |
 | [`huggingface.json`](huggingface.json) | The verified HuggingFace links and upstream base models. |
 | [`results.json`](results.json) | Every measured number: throughput, disk, and the red-team scorecard. |
-| [`repo-analysis.json`](repo-analysis.json) | The repository-analysis run: per-model answer time, decode speed and fact recall on [`net-traffic-control-catalog`](https://github.com/mahirfatih/net-traffic-control-catalog). |
+| [`repo-analysis.json`](repo-analysis.json) | The repository-analysis run: per-model answer time, decode speed and fact recall on [`net-traffic-control-catalog`](https://github.com/mahirfatih/net-traffic-control-catalog). **One row per model at its base profile**, ten models, each row carrying the campaign date it came from; the `*-hot` and MTP variant runs stay in their dated files beside it. Devstral has no row because it was never run on this task. |
 | [`code-benchmark.json`](code-benchmark.json) | The coding-correctness run: per-model, per-problem pass counts and the code that produced them. |
 | [`grammar.json`](grammar.json) | The format/grammar run: per-model, per-schema validity. |
 | [`context-memory.json`](context-memory.json) | The long-context memory run: retrieval, conflict and aggregate answers. |
