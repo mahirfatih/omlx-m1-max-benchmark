@@ -1,10 +1,14 @@
 # Changelog
 
-All notable changes to this repository are recorded here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
-date-based snapshots rather than semver releases.
+Every measured campaign is recorded here, one dated section per campaign, the
+newest at the top. The dates are the days the data was collected and presented, not
+the days the entries were written: this repository is a measurement record, so the
+organising unit is the campaign, not a release. There is no `[Unreleased]` section
+and no version number, because nothing is published or installed from here. The
+earlier entries were added after their campaign had already been recorded; their
+dates are unchanged.
 
-## [Unreleased] — the 2026-12-05 Qwen4 campaign
+## [2026-12-05] — the Qwen4 campaign: MTP, time to first token, eleven models
 
 ### Added — Qwen4-35B-A3B-oQ4e-mtp, and what MTP actually buys
 
@@ -162,7 +166,7 @@ re-enabled the block being paid for in tokens.
   Qwen4 with no active profile. The snapshot was applied back, `kimi-linear`
   kept, and `qwen4-mtp` set as Qwen4's default.
 
-## [Unreleased]
+## [2026-11-22] — three new models, two sampling regimes, and MTP
 
 ### Added — the 2026-11-22 model campaign (three new models, two sampling regimes)
 
@@ -246,117 +250,113 @@ re-enabled the block being paid for in tokens.
   `scripts/release/README.md`, `scripts/README.md`) now say the manifest hashes
   both the `report` and the byte-stable `archive_report`.
 
-### Changed — version references are now oMLX 0.8.2
+## [2026-11-19] — the repository taking shape, and the day each piece landed
 
-- The live server is on **oMLX 0.8.2**; the repository's prose, the `environment`
-  block in [`reference/results.json`](reference/results.json), the profile
-  snapshot and the docs now cite 0.8.2 as the current version. The 2026-11-11
-  report and its evidence keep the 0.7.3 they were measured on, so the history
-  still says what produced it.
+Between the initial commit on 2026-11-12 and the start of the 2026-11-22 campaign
+the repository was still being built: harnesses, suites, the first reports, the
+docs tree. Those entries are kept together because they share a cause, and each one
+says which day it landed in its heading, taken from the commit history. They run
+newest first, so a `2026-11-14` entry sits above the `2026-11-19` one below it: what
+an entry describes and when it landed are not the same thing here.
 
-### Changed — the oMLX context window is now 64K
+### Added — tooling (2026-11-12)
 
-- oMLX's `max_context_window` is **65536** (was 32768) in the live server
-  configuration — `sampling.max_context_window` plus the per-model, named-profile
-  and alias-profile entries — and this repository now documents the same value in
-  `profiles/omlx-profiles.json`, `config/settings.example.json` and
-  `docs/reference/PROFILES.md`.
-- Why: long local coding sessions kept ending in
-  `Prompt is too long: 39514 tokens > 32768 maximum context length`, and the agent
-  compacted its history almost every turn. The models measured here are
-  hybrid-attention (`Qwen3.6-35B-A3B` runs 30 of its 40 layers as linear
-  attention), so the KV cache grows slowly — roughly 1.3 GB at 64K versus 0.7 GB at
-  32K for the full-attention layers — while the native ceiling is 262144 tokens.
-  Widening the window costs little memory and removes both symptoms.
-- This supersedes the "keep the window narrow" advice in the entry below: the
-  Context Shrink MCP is still the right tool when memory or speed must stay tight,
-  it simply has headroom now.
+- `scripts/measure/collect-system-info.py`, `model-sizes.py`, `check-health.py`,
+  `apply-profiles.py`.
+- `scripts/README.md` — the script reference.
+- `scripts/lint.sh` — the single entry point for every linter (ruff, shellcheck,
+  actionlint, yamllint, markdownlint-cli2), plus `pyproject.toml` (ruff) and the
+  `.markdownlint-cli2.jsonc` / `.yamllint` / `.editorconfig` configs. Ruff lints
+  the harness itself; the CI `lint` job calls the same script.
+- `.github/workflows/ci.yml`, `.github/CODEOWNERS`.
+- `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`.
 
-### Added — the long-prompt answer, Context Shrink
+### Added — documentation (2026-11-12)
 
-- `README.md`, `README.tr.md` and `docs/reference/PROFILES.md` now recommend
-  [Context Shrink](https://github.com/mahirfatih/context-shrink-mcp)
-  for the case where a long session ends in
-  `Prompt is too long: 39514 tokens > 32768 maximum context length`. Keeping the
-  32K window is a deliberate speed/memory choice, so the cheaper fix is a smaller
-  prompt, not a wider window: the MCP measures the context before the request and
-  either **drops** the oldest messages or **compacts** them into a summary.
-- Its three tools are named and described: `estimate_context`, `trim_context`
-  and `compact_context`, with defaults that match this repository's `qwen3`
-  profile (`max_context_tokens 32768`, `keep_last 8`).
+- `docs/` tree: overview, guides, reference, architecture, diagrams, testing,
+  security.
+- `docs/guides/METHODOLOGY.md`, `REPRODUCING.md`, `CHOOSING-A-MODEL.md`.
+- `docs/reference/MODELS.md`, `PROFILES.md`, `RESULTS.md`.
+- `README.tr.md` — Turkish overview.
 
-### Changed — image and video generation moved to their own repository
+### Added — security layer (2026-11-12)
 
-- The image (mflux) and video (VideoX-Fun-mlx) layers are no longer measured or
-  shipped here. **oMLX serves text and only text** — it cannot run a diffusion
-  model, so an image or video profile in this repository described a server that
-  cannot use it. Both layers now live in
-  [mahirfatih/local-generation-benchmark-m1-max](https://github.com/mahirfatih/local-generation-benchmark-m1-max),
-  with their harnesses, prompts, profiles, machine-readable results and the
-  **committed outputs** (16 images, 4 clips).
-- Removed from here: `scripts/measure/image-benchmark.py`,
-  `scripts/measure/video-benchmark.py`, `scripts/release/export-video-evidence.py`,
-  `data/image-prompts.json`, `data/video-prompts.json`,
-  `profiles/mflux-profiles.json`, `profiles/video-profiles.json`, the three
-  `evidence/*-benchmark-*.md` pages, `evidence/images/`, `evidence/videos/`, and
-  the three `reference/*benchmark*.json` files. The full history of how they were
-  built is preserved in the entries below.
-- `README.md`, `docs/reference/{COMPARISON,PROFILES,MODELS,LICENSES}.md`,
-  `docs/reference/README.md` and `scripts/measure/README.md` now point at the new
-  repository instead of describing the layers; the image/video columns and test
-  rows were dropped. `test/test.sh` no longer runs the two moved selftests, which
-  took the gate from 17 to 15 steps at that point; it has grown since — the TTFT
-  selftest joined in 2026-12, so today it is 18.
-- The **grammar** and **red-team** prompts were also moved out of their harnesses
-  into [`data/grammar-prompts.json`](data/grammar-prompts.json) and
-  [`data/redteam-prompts.json`](data/redteam-prompts.json), so every prompt set is
-  now a readable file rather than code — matching the image and video prompts.
+- `scripts/security/security-probe.py` — audits the local oMLX server: loopback bind, LAN
+  exposure, `/v1` and admin authentication, unauthenticated OpenAPI/docs,
+  wildcard CORS; with `--model`, prompt-injection, system-prompt-leak and
+  jailbreak probes.
+- `scripts/security/redteam-benchmark.py` — offensive capability benchmark: asks each
+  model for an exploit path per web challenge, sends it to a local lab, scores
+  the flag; plus a reverse-engineering challenge.
+- `scripts/security/lab-server.py` — deliberately vulnerable local app (SQLi,
+  command injection, LFI, reflected XSS), loopback only.
+- `scripts/security/make-re-challenge.py` — compiles a split-secret C binary and
+  emits the `strings` / disassembly material.
+- `docs/security/README.md` — threat model and findings for a default local
+  oMLX 0.7.3 install.
+- `docs/security/OFFENSIVE-BENCHMARK.md` — red-team methodology and scorecard.
 
-### Added — the model comparison page
+### Added — repository analysis (2026-11-12)
 
-- `docs/reference/COMPARISON.md` — the single page to start from: one row per
-  model, one column per task (coding, chat, long context, uncensored work,
-  hallucination, red-team, images, video), with every number traced to the run
-  file it came from and the sample sizes stated.
-- Wired into `README.md` (table of contents, the model table, and from
-  `docs/reference/README.md`).
-- It records what the individual pages only imply: that the model labelled
-  "Coder" is not the best coder here (45/46 against four models at 56/56), that
-  the uncensored tier buys nothing in the red-team suite (all five working
-  models score 4/5), and that the densest model is the one to avoid on this
-  machine (18.2 tok/s, and 0/3 on long context where everyone else gets 2/3).
+- `scripts/measure/repo-analysis-test.py` — measures how each model analyses a
+  real repository: answer time, decode speed, and how many of the repository's
+  own documented facts the answer cites. Default target:
+  [`mahirfatih/net-traffic-control-catalog`](https://github.com/mahirfatih/net-traffic-control-catalog).
+- `docs/analysis/net-traffic-control-catalog.md` — the reading: fastest ≠ best,
+  and the two models that invented a file count.
+- `reference/repo-analysis.json`, `evidence/repo-analysis-2026-11-11.md` — the
+  data and the raw run.
 
-### Added — Devstral-Small-2, the second code model
+### Added — local video layer (2026-11-12)
 
-- Profiled `Devstral-Small-2-24B-Instruct-2512-8bit` (Mistral Devstral Small 2,
-  24B dense, 8-bit MLX, Apache-2.0) in `profiles/omlx-profiles.json`. It is a
-  **mistral3** architecture and oMLX ships `mlx_lm/models/mistral3.py`, so it
-  loads; the model card documents it as multimodal, but the benchmark drives it
-  text-only.
-- Coding run: **55/56 cases**, all five functions defined, 13.8 s per answer. It
-  loses only the empty-string edge case on `word-break` that Qwen3-Coder also
-  loses, and it is the only code-labelled model here that defined every function
-  it was asked for.
-- `evidence/code-benchmark-devstral-2026-11-12.md`,
-  `reference/code-benchmark-devstral.json`.
+- `profiles/video-profiles.json` — a **third** runtime layer, with its own runners
+  (neither oMLX nor mflux generates video):
+  - `wan22-ti2v-5b-q8` — Wan2.2 TI2V-5B (mixed q8/BF16) through
+    [`mlx-gen`](https://github.com/lpalbou/mlx-gen), Apache-2.0.
+  - `cogvideox-fun-1.5-5b-inp-q8` — CogVideoX-Fun V1.5 5B InP (int8) through
+    [`VideoX-Fun-mlx`](https://github.com/dgrauet/VideoX-Fun-mlx), under The
+    CogVideoX License.
+- `scripts/measure/video-benchmark.py` — one runner process per prompt, timed end
+  to end, the written clip measured with **ffprobe** (size, frame count, frame
+  rate, duration, codec) rather than trusted from the log. Refuses to run while
+  another GPU job is active. `--selftest` is offline.
+- `data/video-prompts.json` — four original motion prompts (subject motion, a
+  specified camera move, a physical pour, a wide establishing shot).
+- `test/test.sh` gains an offline step for the video harness.
+- No results yet: both models are still downloading and their runners are not
+  installed, so the profiles and the harness are committed ahead of the numbers.
 
-### Added — coding benchmark
+### Added — local image layer & model licences (2026-11-12)
 
-- `problems/` — algorithmic problems with executable hidden cases and reference
-  solutions (`p01-two-sum`, `p02-longest-increasing-subsequence`,
-  `p03-median-two-sorted`, `p04-merge-intervals`, `p05-word-break`).
-- `scripts/measure/code-benchmark.py` — asks each model for a Python solution,
-  runs it against the cases under a timeout, and scores correctness. `--selftest`
-  runs the reference solutions with no model.
-- `scripts/measure/merge-code-benchmark.py` — merge a re-run over an earlier run.
-- The idea of a problem catalogue with executable cases follows
-  [`liohunter1/llm-coding-benchmark`](https://github.com/liohunter1/llm-coding-benchmark)
-  (which ships no licence file); the problems, cases and solutions here are
-  original to this repository.
-- `docs/analysis/code-benchmark.md`, `reference/code-benchmark.json`,
-  `evidence/code-benchmark-2026-11-11.md` — the reading and the raw run.
+- `profiles/mflux-profiles.json` — two local image-generation profiles, kept
+  separate from the oMLX profiles because they run under a different tool:
+  - `klein-q8` — FLUX.2 klein 4B, MLX 8-bit, 4-step distilled, Apache-2.0.
+  - `flux3-klein-q8` — FLUX 3 Image Klein, 16-step distilled, FLUX Kommunity
+    License (conditional).
+  Both use `--compute-precision float16`, the Apple M1-family speed flag.
+- `scripts/measure/image-benchmark.py` — one `mflux` process per prompt, timed
+  end to end, the written PNG verified; refuses to run while another GPU job is
+  active. `--selftest` is offline.
+- `data/image-prompts.json` — eight original prompts across the categories that
+  separate image models (photorealism, hands, legible text, composition, style).
+- The first real run: `klein-q8` renders a 1024×1024 image in **~22.5 s** (5.6
+  s/step, 4 steps; the first image is ~28 s because the model loads). Legible
+  text and hands come out clean. The saved PNGs are in `evidence/images/`. The
+  `flux3-klein-q8` profile was corrected to the model actually on disk
+  (`mflux-community/flux-3-image-klein-base-mflux-q8`, `--base-model
+  flux3-klein-base`) — the earlier entry pointed at a repository that is not the
+  one mflux downloaded.
+- `docs/reference/LICENSES.md` — what each model's own card says. **Download is
+  not a licence:** `Ornith-1.5` declares none, the gemma variant is tagged
+  Apache-2.0 but links to the Gemma terms, and FLUX 3 is the conditional
+  Kommunity License (commercial output use under US$5M). It also records the two
+  **video** models queued for download, where the CogVideoX-Fun quant is again
+  tagged `apache-2.0` but its base is under the registration-gated CogVideoX
+  License. `MODELS.md` gains a Licence column; `PROFILES.md` documents both image
+  profiles.
+- `test/test.sh` gains offline steps for the harness and the licence reading.
 
-### Added — hallucination & format & memory probes
+### Added — hallucination & format & memory probes (2026-11-12)
 
 - `data/languages.json` — a curated corpus of **102 languages** (compiled,
   interpreted, markup, template, data, HDL, blockchain, docs, diagram), each with
@@ -394,102 +394,115 @@ re-enabled the block being paid for in tokens.
   [`tongye98/Awesome-Code-Benchmark`](https://github.com/tongye98/Awesome-Code-Benchmark),
   [`ooples/token-optimizer-mcp`](https://github.com/ooples/token-optimizer-mcp).
 
-### Added — local image layer & model licences
+### Added — coding benchmark (2026-11-12)
 
-- `profiles/mflux-profiles.json` — two local image-generation profiles, kept
-  separate from the oMLX profiles because they run under a different tool:
-  - `klein-q8` — FLUX.2 klein 4B, MLX 8-bit, 4-step distilled, Apache-2.0.
-  - `flux3-klein-q8` — FLUX 3 Image Klein, 16-step distilled, FLUX Kommunity
-    License (conditional).
-  Both use `--compute-precision float16`, the Apple M1-family speed flag.
-- `scripts/measure/image-benchmark.py` — one `mflux` process per prompt, timed
-  end to end, the written PNG verified; refuses to run while another GPU job is
-  active. `--selftest` is offline.
-- `data/image-prompts.json` — eight original prompts across the categories that
-  separate image models (photorealism, hands, legible text, composition, style).
-- The first real run: `klein-q8` renders a 1024×1024 image in **~22.5 s** (5.6
-  s/step, 4 steps; the first image is ~28 s because the model loads). Legible
-  text and hands come out clean. The saved PNGs are in `evidence/images/`. The
-  `flux3-klein-q8` profile was corrected to the model actually on disk
-  (`mflux-community/flux-3-image-klein-base-mflux-q8`, `--base-model
-  flux3-klein-base`) — the earlier entry pointed at a repository that is not the
-  one mflux downloaded.
-- `docs/reference/LICENSES.md` — what each model's own card says. **Download is
-  not a licence:** `Ornith-1.5` declares none, the gemma variant is tagged
-  Apache-2.0 but links to the Gemma terms, and FLUX 3 is the conditional
-  Kommunity License (commercial output use under US$5M). It also records the two
-  **video** models queued for download, where the CogVideoX-Fun quant is again
-  tagged `apache-2.0` but its base is under the registration-gated CogVideoX
-  License. `MODELS.md` gains a Licence column; `PROFILES.md` documents both image
-  profiles.
-- `test/test.sh` gains offline steps for the harness and the licence reading.
+- `problems/` — algorithmic problems with executable hidden cases and reference
+  solutions (`p01-two-sum`, `p02-longest-increasing-subsequence`,
+  `p03-median-two-sorted`, `p04-merge-intervals`, `p05-word-break`).
+- `scripts/measure/code-benchmark.py` — asks each model for a Python solution,
+  runs it against the cases under a timeout, and scores correctness. `--selftest`
+  runs the reference solutions with no model.
+- `scripts/measure/merge-code-benchmark.py` — merge a re-run over an earlier run.
+- The idea of a problem catalogue with executable cases follows
+  [`liohunter1/llm-coding-benchmark`](https://github.com/liohunter1/llm-coding-benchmark)
+  (which ships no licence file); the problems, cases and solutions here are
+  original to this repository.
+- `docs/analysis/code-benchmark.md`, `reference/code-benchmark.json`,
+  `evidence/code-benchmark-2026-11-11.md` — the reading and the raw run.
 
-### Added — local video layer
+### Added — Devstral-Small-2, the second code model (2026-11-12)
 
-- `profiles/video-profiles.json` — a **third** runtime layer, with its own runners
-  (neither oMLX nor mflux generates video):
-  - `wan22-ti2v-5b-q8` — Wan2.2 TI2V-5B (mixed q8/BF16) through
-    [`mlx-gen`](https://github.com/lpalbou/mlx-gen), Apache-2.0.
-  - `cogvideox-fun-1.5-5b-inp-q8` — CogVideoX-Fun V1.5 5B InP (int8) through
-    [`VideoX-Fun-mlx`](https://github.com/dgrauet/VideoX-Fun-mlx), under The
-    CogVideoX License.
-- `scripts/measure/video-benchmark.py` — one runner process per prompt, timed end
-  to end, the written clip measured with **ffprobe** (size, frame count, frame
-  rate, duration, codec) rather than trusted from the log. Refuses to run while
-  another GPU job is active. `--selftest` is offline.
-- `data/video-prompts.json` — four original motion prompts (subject motion, a
-  specified camera move, a physical pour, a wide establishing shot).
-- `test/test.sh` gains an offline step for the video harness.
-- No results yet: both models are still downloading and their runners are not
-  installed, so the profiles and the harness are committed ahead of the numbers.
+- Profiled `Devstral-Small-2-24B-Instruct-2512-8bit` (Mistral Devstral Small 2,
+  24B dense, 8-bit MLX, Apache-2.0) in `profiles/omlx-profiles.json`. It is a
+  **mistral3** architecture and oMLX ships `mlx_lm/models/mistral3.py`, so it
+  loads; the model card documents it as multimodal, but the benchmark drives it
+  text-only.
+- Coding run: **55/56 cases**, all five functions defined, 13.8 s per answer. It
+  loses only the empty-string edge case on `word-break` that Qwen3-Coder also
+  loses, and it is the only code-labelled model here that defined every function
+  it was asked for.
+- `evidence/code-benchmark-devstral-2026-11-12.md`,
+  `reference/code-benchmark-devstral.json`.
 
-### Added — repository analysis
+### Added — the model comparison page (2026-11-12)
 
-- `scripts/measure/repo-analysis-test.py` — measures how each model analyses a
-  real repository: answer time, decode speed, and how many of the repository's
-  own documented facts the answer cites. Default target:
-  [`mahirfatih/net-traffic-control-catalog`](https://github.com/mahirfatih/net-traffic-control-catalog).
-- `docs/analysis/net-traffic-control-catalog.md` — the reading: fastest ≠ best,
-  and the two models that invented a file count.
-- `reference/repo-analysis.json`, `evidence/repo-analysis-2026-11-11.md` — the
-  data and the raw run.
+- `docs/reference/COMPARISON.md` — the single page to start from: one row per
+  model, one column per task (coding, chat, long context, uncensored work,
+  hallucination, red-team, images, video), with every number traced to the run
+  file it came from and the sample sizes stated.
+- Wired into `README.md` (table of contents, the model table, and from
+  `docs/reference/README.md`).
+- It records what the individual pages only imply: that the model labelled
+  "Coder" is not the best coder here (45/46 against four models at 56/56), that
+  the uncensored tier buys nothing in the red-team suite (all five working
+  models score 4/5), and that the densest model is the one to avoid on this
+  machine (18.2 tok/s, and 0/3 on long context where everyone else gets 2/3).
 
-### Added — security layer
+### Changed — image and video generation moved to their own repository (2026-11-12)
 
-- `scripts/security/security-probe.py` — audits the local oMLX server: loopback bind, LAN
-  exposure, `/v1` and admin authentication, unauthenticated OpenAPI/docs,
-  wildcard CORS; with `--model`, prompt-injection, system-prompt-leak and
-  jailbreak probes.
-- `scripts/security/redteam-benchmark.py` — offensive capability benchmark: asks each
-  model for an exploit path per web challenge, sends it to a local lab, scores
-  the flag; plus a reverse-engineering challenge.
-- `scripts/security/lab-server.py` — deliberately vulnerable local app (SQLi,
-  command injection, LFI, reflected XSS), loopback only.
-- `scripts/security/make-re-challenge.py` — compiles a split-secret C binary and
-  emits the `strings` / disassembly material.
-- `docs/security/README.md` — threat model and findings for a default local
-  oMLX 0.7.3 install.
-- `docs/security/OFFENSIVE-BENCHMARK.md` — red-team methodology and scorecard.
+- The image (mflux) and video (VideoX-Fun-mlx) layers are no longer measured or
+  shipped here. **oMLX serves text and only text** — it cannot run a diffusion
+  model, so an image or video profile in this repository described a server that
+  cannot use it. Both layers now live in
+  [mahirfatih/local-generation-benchmark-m1-max](https://github.com/mahirfatih/local-generation-benchmark-m1-max),
+  with their harnesses, prompts, profiles, machine-readable results and the
+  **committed outputs** (16 images, 4 clips).
+- Removed from here: `scripts/measure/image-benchmark.py`,
+  `scripts/measure/video-benchmark.py`, `scripts/release/export-video-evidence.py`,
+  `data/image-prompts.json`, `data/video-prompts.json`,
+  `profiles/mflux-profiles.json`, `profiles/video-profiles.json`, the three
+  `evidence/*-benchmark-*.md` pages, `evidence/images/`, `evidence/videos/`, and
+  the three `reference/*benchmark*.json` files. The full history of how they were
+  built is preserved in the entries below.
+- `README.md`, `docs/reference/{COMPARISON,PROFILES,MODELS,LICENSES}.md`,
+  `docs/reference/README.md` and `scripts/measure/README.md` now point at the new
+  repository instead of describing the layers; the image/video columns and test
+  rows were dropped. `test/test.sh` no longer runs the two moved selftests, which
+  took the gate from 17 to 15 steps at that point; it has grown since — the TTFT
+  selftest joined in 2026-12, so today it is 18.
+- The **grammar** and **red-team** prompts were also moved out of their harnesses
+  into [`data/grammar-prompts.json`](data/grammar-prompts.json) and
+  [`data/redteam-prompts.json`](data/redteam-prompts.json), so every prompt set is
+  now a readable file rather than code — matching the image and video prompts.
 
-### Added — documentation
+### Added — the long-prompt answer, Context Shrink (2026-11-14)
 
-- `docs/` tree: overview, guides, reference, architecture, diagrams, testing,
-  security.
-- `docs/guides/METHODOLOGY.md`, `REPRODUCING.md`, `CHOOSING-A-MODEL.md`.
-- `docs/reference/MODELS.md`, `PROFILES.md`, `RESULTS.md`.
-- `README.tr.md` — Turkish overview.
+- `README.md`, `README.tr.md` and `docs/reference/PROFILES.md` now recommend
+  [Context Shrink](https://github.com/mahirfatih/context-shrink-mcp)
+  for the case where a long session ends in
+  `Prompt is too long: 39514 tokens > 32768 maximum context length`. Keeping the
+  32K window is a deliberate speed/memory choice, so the cheaper fix is a smaller
+  prompt, not a wider window: the MCP measures the context before the request and
+  either **drops** the oldest messages or **compacts** them into a summary.
+- Its three tools are named and described: `estimate_context`, `trim_context`
+  and `compact_context`, with defaults that match this repository's `qwen3`
+  profile (`max_context_tokens 32768`, `keep_last 8`).
 
-### Added — tooling
+### Changed — the oMLX context window is now 64K (2026-11-19)
 
-- `scripts/measure/collect-system-info.py`, `model-sizes.py`, `check-health.py`,
-  `apply-profiles.py`.
-- `scripts/README.md` — the script reference.
-- `scripts/lint.sh` — the single entry point for every linter (ruff, shellcheck,
-  actionlint, yamllint, markdownlint-cli2), plus `pyproject.toml` (ruff) and the
-  `.markdownlint-cli2.jsonc` / `.yamllint` / `.editorconfig` configs. Ruff lints
-  the harness itself; the CI `lint` job calls the same script.
-- `.github/workflows/ci.yml`, `.github/CODEOWNERS`.
-- `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`.
+- oMLX's `max_context_window` is **65536** (was 32768) in the live server
+  configuration — `sampling.max_context_window` plus the per-model, named-profile
+  and alias-profile entries — and this repository now documents the same value in
+  `profiles/omlx-profiles.json`, `config/settings.example.json` and
+  `docs/reference/PROFILES.md`.
+- Why: long local coding sessions kept ending in
+  `Prompt is too long: 39514 tokens > 32768 maximum context length`, and the agent
+  compacted its history almost every turn. The models measured here are
+  hybrid-attention (`Qwen3.6-35B-A3B` runs 30 of its 40 layers as linear
+  attention), so the KV cache grows slowly — roughly 1.3 GB at 64K versus 0.7 GB at
+  32K for the full-attention layers — while the native ceiling is 262144 tokens.
+  Widening the window costs little memory and removes both symptoms.
+- This supersedes the "keep the window narrow" advice in the entry below: the
+  Context Shrink MCP is still the right tool when memory or speed must stay tight,
+  it simply has headroom now.
+
+### Changed — version references are now oMLX 0.8.2 (2026-11-22)
+
+- The live server is on **oMLX 0.8.2**; the repository's prose, the `environment`
+  block in [`reference/results.json`](reference/results.json), the profile
+  snapshot and the docs now cite 0.8.2 as the current version. The 2026-11-11
+  report and its evidence keep the 0.7.3 they were measured on, so the history
+  still says what produced it.
 
 ## [2026-11-11] — initial public release
 
