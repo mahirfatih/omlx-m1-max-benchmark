@@ -6,7 +6,7 @@
     "chip": "Apple M1 Max",
     "cpu_cores": 10,
     "ram_gb": 64,
-    "os": "macOS 26.7.2 (25G332)",
+    "os": "macOS 27.2.1 (26B131)",
     "arch": "arm64",
     "inference": "MLX 4-bit/8-bit/oQ weights, 4-bit KV cache (turboquant)",
     "residency": "lazy, one model, 180s idle unload",

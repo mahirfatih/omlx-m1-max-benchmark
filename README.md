@@ -123,7 +123,7 @@ though the problems and cases here are original.
 | Machine | **Apple MacBook Pro (16-inch, 2021)**, model `MacBookPro18,2` |
 | Chip | **Apple M1 Max** (10-core CPU: 8P + 2E, 32-core GPU, 16-core Neural Engine) |
 | Memory | **64 GB** unified |
-| OS | **macOS 26.7.2** (build 25G332), arm64 |
+| OS | **macOS 27.2.1** (build 26B131), arm64 |
 | Server | **oMLX 0.8.5 (4100)** — OpenAI-compatible at `http://127.0.0.1:8000/v1` |
 | Inference | MLX, **4-bit** weights, **4-bit KV cache** (turboquant); Qwen4 runs oQ4e with KV compression off |
 | Loading | Lazy, one model at a time, auto-unload after **180 s** idle |

@@ -122,7 +122,7 @@ projesinden esinlenmiştir, ancak buradaki problemler ve vakalar özgündür.
 | Makine | **Apple MacBook Pro (16 inç, 2021)**, model `MacBookPro18,2` |
 | Yonga | **Apple M1 Max** (10 çekirdek CPU: 8P + 2E, 32 çekirdek GPU, 16 çekirdek Neural Engine) |
 | Bellek | **64 GB** birleşik |
-| İşletim sistemi | **macOS 26.7.2** (25G332), arm64 |
+| İşletim sistemi | **macOS 27.2.1** (26B131), arm64 |
 | Sunucu | **oMLX 0.8.5 (4100)** — `http://127.0.0.1:8000/v1` |
 | Çıkarım | MLX, **4-bit** ağırlık, **4-bit KV cache** (turboquant); Qwen4 oQ4e ile ve KV sıkıştırma kapalı çalışır |
 | Yükleme | Tembel, aynı anda tek model, 180 s boşta boşaltma |
