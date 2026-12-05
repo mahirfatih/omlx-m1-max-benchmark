@@ -39,6 +39,25 @@ date-based snapshots rather than semver releases.
   (`3r-v3s3-m3rr0c` — the secret reversed). Transcript:
   [`evidence/redteam-2026-12-05.md`](evidence/redteam-2026-12-05.md).
 
+### Changed — the TTFT and repository-analysis results reach every reference page
+
+The measurement existed only in the two READMEs. It is now carried by the pages that
+someone would actually consult:
+
+- `docs/reference/RESULTS.md` gained a **Time to first token** section with the
+  six-model table, the prefill column and the note that 100k is refused rather than
+  measured.
+- `docs/reference/COMPARISON.md` gained a `TTFT 60k` column in the
+  which-model-for-what table and a full section reading it: the decode ranking and
+  the first-token ranking disagree, and prefill throughput rises with prompt length.
+- `benchmarks/2026-12-05-m1max.md` now records the TTFT run as part of the campaign,
+  with its raw file listed.
+- `docs/README.md` lists `COMPARISON.md` in the reference index, which it had never
+  done — the page the README recommends first was missing from it.
+- `reference/README.md` says `repo-analysis.json` holds one row per model at its base
+  profile with the campaign date on each, so a reader is not surprised to find ten
+  rows where six used to be.
+
 ### Added — time to first token, the metric this record did not have
 
 `METHODOLOGY.md` said the throughput sweep is a *generation* metric and that TTFT

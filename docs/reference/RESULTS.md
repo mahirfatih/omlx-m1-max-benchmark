@@ -82,6 +82,42 @@ speed difference: Kimi, GLM and Inkling were each swept at `temp 0.2` and
 `temp 1.0` and agree to within noise. Inkling's bundled **MTP** draft gave no
 measurable gain either (26.2 vs 25.4 tok/s).
 
+## Time to first token
+
+The throughput above is decode speed: tokens per second _after_ the first one. A
+long prompt is paid for before any of them, and that cost is separate. Each cell
+is the server's `time_to_first_token` at that prompt length, median of three runs
+after one untimed warmup, measured by
+[`../../scripts/measure/ttft-test.py`](../../scripts/measure/ttft-test.py).
+**Lower is better.** Raw data:
+[`../../reference/ttft-2026-12-05.json`](../../reference/ttft-2026-12-05.json).
+
+| Model | 8k (s) | 16k (s) | 32k (s) | 60k (s) | Prefill at 60k |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `Qwen3.6-35B-A3B-4bit` | **0.08** | **0.08** | **0.10** | **0.20** | 303,280 tok/s |
+| `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | **0.08** | **0.08** | 0.11 | **0.20** | 303,280 tok/s |
+| `Ornith-1.5-35B-A3B-MLX-4bit` | 0.10 | 0.11 | 0.13 | 0.21 | 288,838 tok/s |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 0.10 | 0.19 | 0.31 | 0.44 | 137,880 tok/s |
+| `Kimi-Linear-48B-A3B-Instruct-4bit` | 0.15 | 0.23 | 0.40 | 0.71 | 70,654 tok/s |
+| `gemma-4-26B-A4B-it-heretic-4bit` | 0.34 | 0.47 | 0.82 | **2.57** | 24,888 tok/s |
+
+**The decode ranking is not the prefill ranking.** Qwen4 writes code fastest
+(82.0 tok/s) and is fourth here; **Qwen3.6-35B reaches the first token in less than
+half the time** (0.20 s against 0.44 s at 60k). Gemma is the outlier the other way —
+2.57 s to the first token, on a model that also takes 9 s to load.
+
+**Prefill throughput rises with length** for every model measured: Qwen4 goes from
+80,630 tok/s at 8k to 137,880 at 60k, and Qwen3.6 from 100,650 to 303,280. Chunked
+prefill processes more tokens per batch as the prompt grows, so the marginal cost of
+a longer prompt is lower than the first 8k suggests.
+
+**100k is not measurable here.** `max_context_window` is 65536 and a longer prompt
+is refused outright (`Prompt is too long: 67568 tokens > 65536 maximum context
+length`), so 60k is the ceiling this record can report.
+
+The remaining five models were not measured: they were deleted from the machine
+before this test existed.
+
 ## Disk
 
 | Model | Parameters | Disk | Quant |

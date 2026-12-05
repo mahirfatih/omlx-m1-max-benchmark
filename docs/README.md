@@ -49,7 +49,8 @@ documents explain what they measured.
 
 - [`reference/MODELS.md`](reference/MODELS.md) — all eleven models, sizes, sources, and the uncensored/heretic classification.
 - [`reference/PROFILES.md`](reference/PROFILES.md) — every oMLX profile and setting, with the reasoning, plus the separate `mflux` image profiles and the `mlx-gen` / `VideoX-Fun-mlx` video profiles.
-- [`reference/RESULTS.md`](reference/RESULTS.md) — the measured throughput table, charts, and the raw report location.
+- [`reference/COMPARISON.md`](reference/COMPARISON.md) — every model against every task on one page: speed, time to first token, coding, format, context, red team, hallucination.
+- [`reference/RESULTS.md`](reference/RESULTS.md) — the measured throughput and time-to-first-token tables, charts, and the raw report location.
 - [`reference/LANGUAGES.md`](reference/LANGUAGES.md) — the 102-language corpus probed by the hallucination test.
 - [`reference/LICENSES.md`](reference/LICENSES.md) — what each model's own card says: which are Apache-2.0, which is conditional, and which declares no licence at all.
 

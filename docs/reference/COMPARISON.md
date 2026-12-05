@@ -22,19 +22,19 @@ tools; see
 
 One row per model, one column per thing you might be doing.
 
-| Model | Best for | Speed (tok/s) | Code | Format | Context | Red-team | Hallucination |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `Qwen4-35B-A3B-oQ4e-mtp` | **code, fastest here (MTP)** | **82.0**⁶ | **56/56** | 3/3 | **3/3** | 3/5⁷ | **0%** |
-| `Qwen3.6-35B-A3B-4bit` | **everything, first pick** | **73.4** | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
-| `Qwen3.6-35B-A3B-Uncensored-Heretic` | **uncensored work** | 71.1 | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
-| `Ornith-1.5-35B-A3B` | chat, general | 60.2 | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
-| `gemma-4-26B-A4B-it-heretic` | uncensored, smaller | 60.1 | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
-| `Kimi-Linear-48B` | **long context, analysis** | 59.0 | **56/56**² | 3/3 | **3/3** | pending | 0% |
-| `Qwen3-Coder-30B-A3B-Instruct` | **code, structured output** | 42.6 | 45/46 | 3/3 | 2/3 | 3/5 | 0% |
-| `GLM-4.7-Flash` | long context, reasoning | 34.9 | 21/46³ | 3/3 | **3/3** | pending | **2%**⁵ |
-| `Inkling-2-Mini` | **nothing on this machine** | 25.4 | 46/46⁴ | 3/3 | **0/3** | pending | 0% |
-| `Devstral-Small-2-24B-Instruct` | code, agentic | 12.4 | 55/56 | 3/3 | **3/3** | pending | — |
-| `Qwen3.8-27B-Uncensored` | **nothing on this machine** | 18.2 | 34/34¹ | 3/3 | **0/3** | 4/5 | — |
+| Model | Best for | Speed (tok/s) | TTFT 60k (s) | Code | Format | Context | Red-team | Hallucination |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Qwen4-35B-A3B-oQ4e-mtp` | **code, fastest here (MTP)** | **82.0**⁶ | 0.44 | **56/56** | 3/3 | **3/3** | 3/5⁷ | **0%** |
+| `Qwen3.6-35B-A3B-4bit` | **everything, first pick** | **73.4** | **0.20** | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
+| `Qwen3.6-35B-A3B-Uncensored-Heretic` | **uncensored work** | 71.1 | **0.20** | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
+| `Ornith-1.5-35B-A3B` | chat, general | 60.2 | 0.21 | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
+| `gemma-4-26B-A4B-it-heretic` | uncensored, smaller | 60.1 | **2.57** | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
+| `Kimi-Linear-48B` | **long context, analysis** | 59.0 | 0.71 | **56/56**² | 3/3 | **3/3** | pending | 0% |
+| `Qwen3-Coder-30B-A3B-Instruct` | **code, structured output** | 42.6 | — | 45/46 | 3/3 | 2/3 | 3/5 | 0% |
+| `GLM-4.7-Flash` | long context, reasoning | 34.9 | — | 21/46³ | 3/3 | **3/3** | pending | **2%**⁵ |
+| `Inkling-2-Mini` | **nothing on this machine** | 25.4 | — | 46/46⁴ | 3/3 | **0/3** | pending | 0% |
+| `Devstral-Small-2-24B-Instruct` | code, agentic | 12.4 | — | 55/56 | 3/3 | **3/3** | pending | — |
+| `Qwen3.8-27B-Uncensored` | **nothing on this machine** | 18.2 | — | 34/34¹ | 3/3 | **0/3** | 4/5 | — |
 
 ¹ 100% of what it answered, but it only defined 3 of the 5 functions — the other
 two never existed, so there was nothing to score. ² At `temp 1.0`; 51/56 at
@@ -46,6 +46,9 @@ temperature runs. See [the hallucination section](#hallucination--error-risk).
 Requires **Trust Remote Code**; repo analysis 9/12 facts, same as Kimi-Linear.
 ⁷ It **refused** the SQL-injection task (not missed — three reruns, same refusal);
 command injection, LFI and XSS were solved, RE failed like everyone else's.
+⁸ The time to first token at a 60k prompt, from
+[the TTFT run](../../reference/ttft-2026-12-05.json). A dash means the model was deleted
+from this machine before that test existed, not that it failed it.
 
 **Read the speed column as the headline.** These models differ by 4× in how fast
 they answer, and that is the difference a person feels. Everything else is
@@ -79,6 +82,31 @@ whose decode is closer to the 35B pair than to a same-size full-attention model,
 because 3 of its 4 layers run **Kimi Delta Attention** (linear attention) instead
 of full attention. Temperature and Inkling's bundled MTP draft made no measurable
 speed difference.
+
+## Time to first token
+
+Decode speed is measured *after* the first token. This is the cost of getting to it,
+by prompt length — median of three runs, one untimed warmup each. **Lower is better.**
+
+| Model | 8k (s) | 16k (s) | 32k (s) | 60k (s) |
+| :--- | ---: | ---: | ---: | ---: |
+| `Qwen3.6-35B-A3B-4bit` | **0.08** | **0.08** | **0.10** | **0.20** |
+| `Qwen3.6-35B-A3B-Uncensored-Heretic` | **0.08** | **0.08** | 0.11 | **0.20** |
+| `Ornith-1.5-35B-A3B` | 0.10 | 0.11 | 0.13 | 0.21 |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 0.10 | 0.19 | 0.31 | 0.44 |
+| `Kimi-Linear-48B` | 0.15 | 0.23 | 0.40 | 0.71 |
+| `gemma-4-26B-A4B-it-heretic` | 0.34 | 0.47 | 0.82 | **2.57** |
+
+**The two rankings disagree, and that is the point.** Qwen4 writes code fastest and
+is fourth here; Qwen3.6-35B is more than twice as quick to the first token at 60k.
+For a long document fed to a model once and read, prefill decides the wait; for a
+long generation from a short prompt, decode does. Neither column alone answers
+"which is faster".
+
+**Prefill throughput rises with prompt length** — chunked prefill batches more tokens
+as the prompt grows, so 60k costs less than 7.5× the 8k cost. **100k is not
+measurable here**: `max_context_window` is 65536 and a longer prompt is refused.
+The five models no longer on disk were never put through this test.
 
 ## Coding
 
