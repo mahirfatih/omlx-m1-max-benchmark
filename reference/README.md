@@ -16,6 +16,7 @@ can read these without parsing Markdown.
 | [`throughput-2026-11-22.json`](throughput-2026-11-22.json) | The 2026-11-22 throughput sweep (8 profiles, both temperatures, Inkling MTP on/off). |
 | [`code-benchmark-2026-11-22.json`](code-benchmark-2026-11-22.json) | The 2026-11-22 coding run for the three new models (both temperatures, MTP). |
 | [`grammar-2026-11-22.json`](grammar-2026-11-22.json) · [`context-memory-2026-11-22.json`](context-memory-2026-11-22.json) · [`repo-analysis-2026-11-22.json`](repo-analysis-2026-11-22.json) · [`hallucination-2026-11-22.json`](hallucination-2026-11-22.json) | The rest of the 2026-11-22 campaign. |
+| [`grammar-devstral.json`](grammar-devstral.json) · [`context-memory-devstral.json`](context-memory-devstral.json) | Devstral's format-adherence and long-context runs, recorded on its own pass. |
 | [`hallucination-records.md`](hallucination-records.md) · [`hallucination-records-2026-11-22.md`](hallucination-records-2026-11-22.md) | Every hallucination probe, per name and per model — the raw record behind the two summary tables. |
 | [`throughput-2026-12-05.json`](throughput-2026-12-05.json) | The 2026-12-05 Qwen4 throughput: the EN/TR sweep, three-run code and prose medians, memory and cold load, MTP on/off. |
 | [`code-benchmark-2026-12-05.json`](code-benchmark-2026-12-05.json) · [`-nomtp`](code-benchmark-2026-12-05-nomtp.json) | The 2026-12-05 coding run for Qwen4, MTP on and off. |

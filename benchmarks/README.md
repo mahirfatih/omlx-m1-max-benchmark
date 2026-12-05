@@ -11,10 +11,11 @@ in [`../docs/reference/RESULTS.md`](../docs/reference/RESULTS.md) and
 | [`2026-12-05-m1max.md`](2026-12-05-m1max.md) | `scripts/measure/benchmark.py` and direct three-run timing | Qwen4-35B-A3B-oQ4e-mtp with MTP on and off: why its short sweep is noise, the three-run code-generation medians (+22% with MTP), memory, Trust Remote Code, and the full capability set |
 
 > **Note — which report is current.** Each file is dated history, kept as it was
-> written. `manifest.json` hashes `2026-11-22-m1max.md` in `report` and
-> `2026-11-11-m1max.md` in `archive_report`, byte-for-byte, so neither can drift
-> unnoticed; `2026-12-05-m1max.md` is the newest campaign and is hashed in
-> `latest_report`.
+> written. `manifest.json` hashes all three byte-for-byte: `2026-11-22-m1max.md`
+> under `report` and `2026-11-11-m1max.md` under `archive_report` — the two keys
+> earlier releases pinned — and the newest campaign, `2026-12-05-m1max.md`, under
+> `latest_report`, so adding a campaign never renumbers the older keys and no
+> report can drift unnoticed.
 
 ## Regenerating
 
