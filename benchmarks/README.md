@@ -8,12 +8,13 @@ in [`../docs/reference/RESULTS.md`](../docs/reference/RESULTS.md) and
 | :--- | :--- | :--- |
 | [`2026-11-11-m1max.md`](2026-11-11-m1max.md) | `scripts/measure/benchmark.py` | Decode throughput (tok/s) in EN and TR, two reps per language, with load time |
 | [`2026-11-22-m1max.md`](2026-11-22-m1max.md) | `scripts/measure/benchmark.py` | The three-model campaign (Kimi-Linear, GLM, Inkling) at two temperatures with Inkling MTP on/off, plus its code, grammar, long-context, repository-analysis and hallucination results |
+| [`2026-12-05-m1max.md`](2026-12-05-m1max.md) | `scripts/measure/benchmark.py` and direct three-run timing | Qwen4-35B-A3B-oQ4e-mtp with MTP on and off: why its short sweep is noise, the three-run code-generation medians (+22% with MTP), memory, Trust Remote Code, and the full capability set |
 
-> **Note — which report is current.** Both files are the raw throughput sweep as
-> it printed. `2026-11-22-m1max.md` is the current one (and what
-> [`manifest.json`](../manifest.json) hashes as `report`); `2026-11-11-m1max.md`
-> is kept byte-for-byte as its predecessor and is hashed too, as
-> `archive_report`, so neither can drift unnoticed.
+> **Note — which report is current.** Each file is dated history, kept as it was
+> written. `manifest.json` hashes `2026-11-22-m1max.md` in `report` and
+> `2026-11-11-m1max.md` in `archive_report`, byte-for-byte, so neither can drift
+> unnoticed; `2026-12-05-m1max.md` is the newest campaign and is hashed in
+> `latest_report`.
 
 ## Regenerating
 

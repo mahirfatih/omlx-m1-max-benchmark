@@ -100,7 +100,17 @@
       "uncensored": false,
       "heretic": false,
       "hf": "https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp"
+    },
+    {
+      "id": "Qwen4-35B-A3B-oQ4e-mtp",
+      "parameters": "35B MoE (~3B active) + 20B n-gram + 2B MTP",
+      "disk_gb": 33,
+      "quant": "oQ4e mixed",
+      "type": "standard",
+      "uncensored": false,
+      "heretic": false,
+      "hf": "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp"
     }
   ],
-  "total_disk_gb": 201
+  "total_disk_gb": 234
 }

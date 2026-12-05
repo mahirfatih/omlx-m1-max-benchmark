@@ -6,13 +6,15 @@ are preserved verbatim (Turkish, with the full settings dump) in
 [`../../benchmarks/2026-11-11-m1max.md`](../../benchmarks/2026-11-11-m1max.md)
 (the original six models, oMLX 0.7.3) and
 [`../../benchmarks/2026-11-22-m1max.md`](../../benchmarks/2026-11-22-m1max.md)
-(the three-model campaign, both temperatures, Inkling MTP on/off, oMLX 0.8.2).
+(the three-model campaign, both temperatures, Inkling MTP on/off, oMLX 0.8.2) and
+[`../../benchmarks/2026-12-05-m1max.md`](../../benchmarks/2026-12-05-m1max.md)
+(Qwen4-35B-A3B-oQ4e-mtp, MTP on/off, oMLX 0.8.5).
 
 ## Environment
 
 | Item | Value |
 | :--- | :--- |
-| Server | oMLX `0.8.2`, OpenAI-compatible API (the 2026-11-11 rows ran on `0.7.3`) |
+| Server | oMLX `0.8.5 (4100)`, OpenAI-compatible API (the 2026-11-22 rows ran on `0.8.2`, the 2026-11-11 rows on `0.7.3`) |
 | Endpoint | `http://127.0.0.1:8000/v1` (loopback only) |
 | Chip | Apple M1 Max (10 cores: 8P + 2E) |
 | Memory | 64 GB unified |
@@ -23,14 +25,17 @@ are preserved verbatim (Turkish, with the full settings dump) in
 
 ## Throughput
 
-Measured 2026-11-11 (the original six), 2026-11-12 (Devstral) and 2026-11-22 (the
-three new models and their `*-hot`/MTP variants). Method: unload all models, load
+Measured 2026-11-11 (the original six), 2026-11-12 (Devstral), 2026-11-22 (the
+three new models and their `*-hot`/MTP variants) and 2026-12-05 (Qwen4, measured
+with a three-run code-generation median because its short sweep is noise — see
+its campaign report). Method: unload all models, load
 one, warm up, then one EN and one TR prompt **twice each**; speed =
 `completion_tokens / elapsed`.
 
 | # | Model | Profile | EN tok/s | TR tok/s | Average | Load (s) |
 |---|---|---|---:|---:|---:|---:|
 | 1 | `Qwen3.6-35B-A3B-4bit` | `qwen3` | 72.2 | 74.7 | **73.4** | 8.9 |
+| 2 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` | 71.0 | 73.5 | **72.2**¹ | 9.0 |
 | 2 | `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | `qwen36-heretic` | 69.2 | 73.0 | **71.1** | 8.4 |
 | 3 | `Ornith-1.5-35B-A3B-MLX-4bit` | `qwen3` | 60.0 | 60.4 | **60.2** | 6.5 |
 | 4 | `gemma-4-26B-A4B-it-heretic-4bit` | `gemma4-heretic` | 59.5 | 60.7 | **60.1** | 9.0 |
@@ -41,27 +46,31 @@ one, warm up, then one EN and one TR prompt **twice each**; speed =
 | 9 | `Qwen3.8-27B-Uncensored-MLX` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
 | 10 | `Devstral-Small-2-24B-Instruct-2512-8bit` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
 
+¹ Qwen4 uses the same EN/TR sweep (three reps per language, median); MTP off is
+65.4 EN / 66.4 TR. Its **code-generation** throughput is higher — 82.0 tok/s with
+MTP on against 67.0 with it off.
+
 ```mermaid
 xychart-beta horizontal
     title "Average decode throughput (tok/s)"
-    x-axis ["Qwen3.6-35B", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
-    y-axis "tok/s" 0 --> 80
-    bar [73.4, 71.1, 60.2, 60.1, 59.0, 42.6, 34.9, 25.4, 18.2, 12.4]
+    x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
+    y-axis "tok/s" 0 --> 100
+    bar [73.4, 72.2, 71.1, 60.2, 60.1, 59.0, 42.6, 34.9, 25.4, 18.2, 12.4]
 ```
 
 ```mermaid
 %%{init: {"xyChart": {"xAxis": {"labelRotation": -45, "labelFontSize": 12}}}}%%
 xychart-beta
     title "EN vs TR throughput (tok/s)"
-    x-axis ["Qwen3.6-35B", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
-    y-axis "tok/s" 0 --> 80
-    bar [72.2, 69.2, 60.0, 59.5, 58.5, 43.4, 34.9, 25.1, 18.3, 12.3]
-    bar [74.7, 73.0, 60.4, 60.7, 59.4, 41.8, 35.0, 25.7, 18.1, 12.6]
+    x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
+    y-axis "tok/s" 0 --> 100
+    bar [72.2, 71.0, 69.2, 60.0, 59.5, 58.5, 43.4, 34.9, 25.1, 18.3, 12.3]
+    bar [74.7, 73.5, 73.0, 60.4, 60.7, 59.4, 41.8, 35.0, 25.7, 18.1, 12.6]
 ```
 
 _Series order: 1st bar = EN, 2nd = TR._
 
-**What the ranking shows.** Eight of ten models are MoE — they read only ~3–4B
+**What the ranking shows.** Nine of eleven models are MoE — they read only ~3–4B
 active parameters per token — and land in the tens of tokens per second.
 `Qwen3.8-27B` and `Devstral-Small-2` are dense, read all their weights, and are
 last by a wide margin. The two 35B MoE models (Qwen3.6 and its heretic build) are
@@ -88,7 +97,7 @@ measurable gain either (26.2 vs 25.4 tok/s).
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | 48B MoE | 27 GB | 4-bit |
 | `Inkling-2-Mini-oQ4e-mtp` | 26.4B MoE | 16 GB | oQ4e mixed (~4.9-bit) |
 
-Total: **~201 GB**. Runtime memory is ~17–34 GB per loaded model (the 8-bit GLM
+Total: **~234 GB**. Runtime memory is ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
 is the largest single footprint).
 
 ## Red-team scorecard

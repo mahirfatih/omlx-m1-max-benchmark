@@ -35,7 +35,7 @@ off-host) and a privileged local attacker.
 
 Measured with `scripts/security/security-probe.py` and manual `curl` checks against
 `http://127.0.0.1:8000`, oMLX **0.7.3** (the version current on that date; the
-server has since moved to 0.8.2 without re-running the probe).
+server has since moved to 0.8.5 without re-running the probe).
 
 | # | Severity | Finding | Evidence |
 | :--- | :--- | :--- | :--- |

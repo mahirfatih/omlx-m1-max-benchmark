@@ -41,10 +41,10 @@ def render(d):
     avgs = [r["avg"] for r in rows]
     rot = '%%{init: {"xyChart": {"xAxis": {"labelRotation": -45, "labelFontSize": 12}}}}%%'
     lines += ["", "```mermaid", "xychart-beta horizontal", '    title "Average decode throughput (tok/s)"',
-              "    x-axis [" + ", ".join(f'"{n}"' for n in names) + "]", '    y-axis "tok/s" 0 --> 80',
+              "    x-axis [" + ", ".join(f'"{n}"' for n in names) + "]", '    y-axis "tok/s" 0 --> 100',
               "    bar [" + ", ".join(f"{v:.1f}" for v in avgs) + "]", "```"]
     lines += ["", "```mermaid", rot, "xychart-beta", '    title "EN vs TR throughput (tok/s)"',
-              "    x-axis [" + ", ".join(f'"{n}"' for n in names) + "]", '    y-axis "tok/s" 0 --> 80',
+              "    x-axis [" + ", ".join(f'"{n}"' for n in names) + "]", '    y-axis "tok/s" 0 --> 100',
               "    bar [" + ", ".join(f"{r['en']:.1f}" for r in rows) + "]",
               "    bar [" + ", ".join(f"{r['tr']:.1f}" for r in rows) + "]", "```",
               "", "_Series order: 1st bar = EN, 2nd = TR._"]

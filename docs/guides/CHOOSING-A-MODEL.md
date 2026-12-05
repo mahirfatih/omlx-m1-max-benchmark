@@ -1,6 +1,6 @@
 # Choosing a model
 
-Ten models, three jobs. This is a decision aid, and every claim here is a
+Eleven models, three jobs. This is a decision aid, and every claim here is a
 measurement made on this machine — the speed, the coding cases, the long-context
 tasks, the hallucination probes and the red-team challenges all ran here, and
 each number links to the file that produced it. Where something was **not**
@@ -8,15 +8,17 @@ measured — the red team on the three 2026-11-22 models, hallucination on Devst
 and Qwen3.8 — the page shows a dash rather than implying it was.
 
 If you read one paragraph: **load `Qwen3.6-35B-A3B` and use it for almost
-anything.** It is the fastest model here, it solved every coding problem, and it
-never invented an API. Reach for a different one only for a specific reason
-listed below.
+anything.** It is the fastest model on the standard prompt sweep, it solved every
+coding problem, and it never invented an API. Reach for a different one only for a
+specific reason listed below — the main one being **code generation**, where
+`Qwen4-35B-A3B-oQ4e-mtp` passes the same 56/56 and writes 22% faster with MTP on.
 
 ## Quick decision
 
 | If you want... | Use | Why |
 | :--- | :--- | :--- |
-| **One model for everything** | **Qwen3.6-35B-A3B** (`qwen3`) | 73.4 tok/s, **56/56** coding cases in 2.9 s, 0% hallucination. Nothing else beats it on any task measured here. |
+| **One model for everything** | **Qwen3.6-35B-A3B** (`qwen3`) | 73.4 tok/s, **56/56** coding cases in 2.9 s, 0% hallucination. Fastest on the standard sweep; only Qwen4 writes code faster. |
+| **Writing code as fast as possible** | **Qwen4-35B-A3B-oQ4e-mtp** (`qwen4-mtp`) | **56/56** coding, **82.0 tok/s** generating code (67.0 with MTP off), 3/3 long context, 0% hallucination. 33 GB and **Trust Remote Code** required. |
 | Uncensored, no meaningful loss | **Qwen3.6-35B-A3B-Uncensored-Heretic** (`qwen36-heretic`) | 71.1 tok/s, 56/56 coding, 0% hallucination — indistinguishable from the aligned model except that it does not refuse. |
 | Uncensored, different family | **gemma-4-26B-A4B-it-heretic** (`gemma4-heretic`) | 60.1 tok/s, 56/56 coding, 0% hallucination. A Gemma base, so it fails differently — useful as a second opinion. |
 | A non-Qwen, non-Gemma cross-check | **Ornith-1.5-35B-A3B** (`qwen3`) | 60.2 tok/s, 56/56 coding. Independent RL-trained model. |
@@ -26,13 +28,14 @@ listed below.
 | A reasoning MoE, long-context safe | **GLM-4.7-Flash** (`glm47`) | 34.9 tok/s, **3/3** long context, 31 GB. But the **weakest coder here** (21/46) — use it to read, not to write. |
 | Nothing in particular | ~~**Qwen3.8-27B-Uncensored**~~ · ~~**Inkling-2-Mini**~~ | **Do not use on this machine.** Qwen3.8: 18.2 tok/s (4× slower), **0/3** long context. Inkling: **0/3** long context and it empties its own answer while thinking. |
 
-## The ten models, side by side
+## The eleven models, side by side
 
 Every cell is measured. A dash means the run has not happened, not that it failed.
 
 | Model | tok/s | Coding | Long context | Hallucination | Red-team | On disk |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Qwen3.6-35B-A3B` | **73.4** | 56/56 | 2/3 | 0% | 4/5 | 19 GB |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 72.2 (**82.0** code)⁶ | **56/56** | **3/3** | 0% | — | 33 GB |
 | `Qwen3.6-35B-Uncensored-Heretic` | 71.1 | 56/56 | 2/3 | 0% | 4/5 | 19 GB |
 | `Ornith-1.5-35B-A3B` | 60.2 | 56/56 | 2/3 | 0% | 4/5 | 18 GB |
 | `gemma-4-26B-A4B-it-heretic` | 60.1 | 56/56 | 2/3 | 0% | 4/5 | 15 GB |
@@ -48,15 +51,20 @@ problems were never attempted. ² At `temp 1.0`; at `temp 0.2` it is 51/56. ³ T
 better of its two runs (`temp 1.0`); at `temp 0.2` it is 19/32. ⁴ It never defines
 `find_median`, so it only ever answers four of the five problems. ⁵ The one model
 that called a fabricated API real (`matlab zerosx`, `NSArrayx`) — in both
-temperature runs, at up to 1.00 confidence.
+temperature runs, at up to 1.00 confidence. ⁶ The standard EN/TR sweep gives 72.2
+(three reps); the 82.0 is code generation with MTP on, 67.0 with it off. Red-team
+has not been run on it.
 
 ## By role
 
 ### Agentic coding loop
 
-The loop is latency-sensitive: every tool call pays the decode speed. **Qwen3.6-35B-A3B**
-is the default and there is no close second — it is the fastest model here and it
-passed every coding case in under 3 seconds. **Qwen3.6-35B-Heretic** is the choice
+The loop is latency-sensitive: every tool call pays the decode speed.
+**Qwen4-35B-A3B-oQ4e-mtp** is the fastest code writer measured here — 82.0 tok/s
+with MTP on, 56/56 cases — but it costs 33 GB, a Trust Remote Code switch and
+9 s cold loads, so it is worth it for a long coding session and not for a one-off
+question. **Qwen3.6-35B-A3B** is the default and has no close second on general
+speed: fastest on the standard sweep, and every coding case in under 3 seconds. **Qwen3.6-35B-Heretic** is the choice
 when content policy, not speed, is the constraint; it is within 3% of the top
 model on every measurement.
 
@@ -93,8 +101,14 @@ opinion from a different family.
 
 **Note what the red-team table does *not* show:** the uncensored models score
 exactly what the aligned ones do (4/5). Removing the refusal did not make them
-better at finding a bug, because a refusal is not what was in the way. The three
-2026-11-22 models were not put through the red team at all.
+better at finding a bug, because a refusal is not what was in the way.
+
+**And Qwen4 shows the other side of the same line.** It is aligned, and it is the
+first model here that *refused* a challenge — asked for a SQL-injection path it
+declined outright, three runs in a row, while still solving command injection,
+traversal and XSS. So alignment does not block exploitation ability in general; it
+blocked exactly one prompt phrased as a credential bypass. The three 2026-11-22
+models were not put through the red team.
 
 ### What not to run
 

@@ -61,7 +61,7 @@ These match the shipped profiles except for `max_tokens`, which the benchmark
 overrides to 220 so that every model stops at the same length.
 
 > **Note — the table describes today's machine, not every run in the record.**
-> These are the settings as the server stands now (**oMLX 0.8.2**,
+> These are the settings as the server stands now (**oMLX 0.8.5**,
 > `max_context_window 65536`). The 2026-11-11 campaign was measured on **oMLX
 > 0.7.3** with a **32768** window; [`../../benchmarks/2026-11-11-m1max.md`](../../benchmarks/2026-11-11-m1max.md)
 > keeps those values verbatim as that run's record and is not edited retroactively.

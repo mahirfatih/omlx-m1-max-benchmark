@@ -40,13 +40,20 @@ models run under the same conditions as the originals.
 The code-oriented profiles (`qwen3`, `glm47`, `kimi-linear`) use `max_tokens 4096`;
 the rest use 2048.
 
+**The Qwen4 profiles are the exception on KV compression.** The three `qwen4-*`
+profiles carry `turboquant_kv_enabled: false`: the model ships with a 20B n-gram
+table and an MTP head, the oMLX build was already tested at 37 GB against a 53 GB
+ceiling, and a compressed KV cache would make the MTP draft/verify path harder to
+reason about on the first model here that needs it. It is a deliberate omission,
+not an oversight; turning it on is a one-line change and was not measured.
+
 ### Sampling-variant and MTP profiles (exposed, per model)
 
 Beyond the global templates, some models carry **requestable per-model profiles**
 that oMLX exposes as `Model:api_name`, so two sampling regimes can be compared on the
 same machine. They are not global templates — they live only on their own model.
 The three 2026-11-22 models each have a sampling-variant pair, and Inkling adds an
-MTP pair; `Devstral` has a single exposed profile, derived from the `qwen3`
+MTP pair; Qwen4 adds a sampling pair and an **MTP-off control**; `Devstral` has a single exposed profile, derived from the `qwen3`
 template but capped at 2048 tokens rather than the template's 4096.
 
 | Model | Profile | Sampling | Notes |
@@ -56,6 +63,8 @@ template but capped at 2048 tokens rather than the template's 4096.
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | `kimi-linear` / `kimi-linear-hot` | temp 0.2 / **1.0** | |
 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` / `inkling-hot` | temp 0.2 / **1.0** | MTP off |
 | `Inkling-2-Mini-oQ4e-mtp` | `inkling-mtp` / `inkling-mtp-hot` | temp 0.2 / **1.0** | **Lightning MTP on** (bundled DSpark draft) |
+| `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` / `qwen4-mtp-hot` | temp 0.2 / **1.0** | **MTP on**, Trust Remote Code on, KV compression **off** |
+| `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-nomtp` | temp 0.2 | MTP off — the control the MTP numbers are measured against |
 
 ## Model → profile
 
@@ -71,6 +80,7 @@ template but capped at 2048 tokens rather than the template's 4096.
 | `GLM-4.7-Flash-8bit` | `glm47` |
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | `kimi-linear` |
 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` |
+| `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` |
 
 ## Global settings (not per-profile)
 
@@ -90,9 +100,13 @@ are never included**; the example uses the placeholder `REPLACE_WITH_YOUR_KEY`.
 
 - **64K context + 4-bit KV cache.** The KV cache is the thing that grows with
   context. Quantizing it to 4-bit (turboquant) keeps the runtime footprint around
-  ~17–34 GB per model (the 8-bit GLM is the top of that range), which is what lets
+  ~17–37 GB per model (Qwen4 at 37 GB and the 8-bit GLM sit at the top of that range), which is what lets
   the memory guard accept a load on a
   64 GB machine instead of rejecting it.
+- **`trust_remote_code` is per model, and only Qwen4 sets it.** The switch lets
+  the loaders execute Python that ships inside the model repository. Qwen4 needs it
+  for its tokenizer and chat rendering; the other ten models keep it off. The
+  measured effect on cold load was zero (9.0 s with it off, 9.0 s with it on).
 - **`is_pinned = false` everywhere.** Pinning would load models at startup and
   spike RAM before any request arrives. Lazy loading plus a 180 s idle unload
   means the common case — one model in use — costs one model's memory.

@@ -1,11 +1,11 @@
 # oMLX · M1 Max · Local LLM Benchmark
 
-> Token throughput, model sizes, profile tuning and an **uncensored / heretic** classification of 10 local LLMs served by [oMLX](https://omlx.ai) on an Apple **M1 Max (64 GB)**.
+> Token throughput, model sizes, profile tuning and an **uncensored / heretic** classification of 11 local LLMs served by [oMLX](https://omlx.ai) on an Apple **M1 Max (64 GB)**.
 
 [![Platform](https://img.shields.io/badge/platform-Apple%20Silicon%20(arm64)-000?logo=apple&logoColor=white)](#hardware--software)
-[![oMLX](https://img.shields.io/badge/oMLX-0.8.2-blue)](#hardware--software)
+[![oMLX](https://img.shields.io/badge/oMLX-0.8.5-blue)](#hardware--software)
 [![macOS](https://img.shields.io/badge/macOS-26.7.2-lightgrey)](#hardware--software)
-[![Models](https://img.shields.io/badge/models-10-purple)](#models)
+[![Models](https://img.shields.io/badge/models-11-purple)](#models)
 [![Context Shrink](https://img.shields.io/badge/MCP-context--shrink-blueviolet)](#long-prompts--context-shrink)
 [![Plan Lock](https://img.shields.io/badge/MCP-plan--lock-purple)](#agent-discipline--plan-lock)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -16,7 +16,7 @@
 
 ## 📖 Overview
 
-This repository documents a reproducible benchmark of **10 local LLMs** running entirely on-device with **oMLX** (an MLX-based OpenAI-compatible server) on an **Apple M1 Max with 64 GB unified memory**.
+This repository documents a reproducible benchmark of **11 local LLMs** running entirely on-device with **oMLX** (an MLX-based OpenAI-compatible server) on an **Apple M1 Max with 64 GB unified memory**.
 
 **Scope:** this repository is the **text** benchmark — everything oMLX serves. Image
 and video generation are different tools (mflux, mlx-gen, VideoX-Fun-mlx) that oMLX cannot
@@ -92,8 +92,8 @@ though the problems and cases here are original.
 | Chip | **Apple M1 Max** (10-core CPU: 8P + 2E, 32-core GPU, 16-core Neural Engine) |
 | Memory | **64 GB** unified |
 | OS | **macOS 26.7.2** (build 25G332), arm64 |
-| Server | **oMLX 0.8.2** — OpenAI-compatible at `http://127.0.0.1:8000/v1` |
-| Inference | MLX, **4-bit** weights, **4-bit KV cache** (turboquant) |
+| Server | **oMLX 0.8.5 (4100)** — OpenAI-compatible at `http://127.0.0.1:8000/v1` |
+| Inference | MLX, **4-bit** weights, **4-bit KV cache** (turboquant); Qwen4 runs oQ4e with KV compression off |
 | Loading | Lazy, one model at a time, auto-unload after **180 s** idle |
 | Memory guard | tier `aggressive`, soft `0.85`, hard `0.95` |
 
@@ -127,8 +127,9 @@ The server is **oMLX**, a separate project this repository only measures:
 | `GLM-4.7-Flash-8bit` | 30B MoE (~3B active) | 31 GB | 8-bit | [HF](https://huggingface.co/mlx-community/GLM-4.7-Flash-8bit) |
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | 48B MoE (~3B active, linear-attention) | 27 GB | 4-bit | [HF](https://huggingface.co/mlx-community/Kimi-Linear-48B-A3B-Instruct-4bit) |
 | `Inkling-2-Mini-oQ4e-mtp` | 26.4B MoE (~3.4B active, looped, multimodal) | 16 GB | oQ4e mixed (~4.9-bit) | [HF](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 35B MoE (~3B active) + 20B n-gram + 2B MTP | 33 GB | oQ4e mixed | [HF](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) |
 
-**Total on disk:** ~201 GB · **Runtime memory:** ~17–34 GB per loaded model (the 8-bit GLM is the largest single footprint).
+**Total on disk:** ~234 GB · **Runtime memory:** ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM are the largest single footprints).
 
 **Pick by what you are doing:** [`docs/reference/COMPARISON.md`](docs/reference/COMPARISON.md)
 puts every model against every task — coding, chat, long context, uncensored
@@ -158,15 +159,22 @@ Which model for which job, at the speed it actually ran, in one picture.
 | # | Model | Profile | EN tok/s | TR tok/s | **Average** | Load (s) |
 |---|---|---|---:|---:|---:|---:|
 | 🥇 | `Qwen3.6-35B-A3B-4bit` | `qwen3` | 72.2 | 74.7 | **73.4** | 8.9 |
-| 🥈 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | `qwen36-heretic` | 69.2 | 73.0 | **71.1** | 8.4 |
-| 🥉 | `Ornith-1.5-35B-A3B` | `qwen3` | 60.0 | 60.4 | **60.2** | 6.5 |
-| 4 | `gemma-4-26B-A4B-it-heretic` | `gemma4-heretic` | 59.5 | 60.7 | **60.1** | 9.0 |
-| 5 | `Kimi-Linear-48B-A3B-Instruct` | `kimi-linear` | 58.5 | 59.4 | **59.0** | 7.7 |
-| 6 | `Qwen3-Coder-30B-A3B-Instruct` | `qwen3` | 43.4 | 41.8 | **42.6** | 4.7 |
-| 7 | `GLM-4.7-Flash-8bit` | `glm47` | 34.9 | 35.0 | **34.9** | 9.7 |
-| 8 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25.1 | 25.7 | **25.4** | 4.9 |
-| 9 | `Qwen3.8-27B-Uncensored` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
-| 10 | `Devstral-Small-2-24B-Instruct` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
+| 🥈 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` | 71.0 | 73.5 | **72.2**¹ | 9.0 |
+| 🥉 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | `qwen36-heretic` | 69.2 | 73.0 | **71.1** | 8.4 |
+| 4 | `Ornith-1.5-35B-A3B` | `qwen3` | 60.0 | 60.4 | **60.2** | 6.5 |
+| 5 | `gemma-4-26B-A4B-it-heretic` | `gemma4-heretic` | 59.5 | 60.7 | **60.1** | 9.0 |
+| 6 | `Kimi-Linear-48B-A3B-Instruct` | `kimi-linear` | 58.5 | 59.4 | **59.0** | 7.7 |
+| 7 | `Qwen3-Coder-30B-A3B-Instruct` | `qwen3` | 43.4 | 41.8 | **42.6** | 4.7 |
+| 8 | `GLM-4.7-Flash-8bit` | `glm47` | 34.9 | 35.0 | **34.9** | 9.7 |
+| 9 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25.1 | 25.7 | **25.4** | 4.9 |
+| 10 | `Qwen3.8-27B-Uncensored` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
+| 11 | `Devstral-Small-2-24B-Instruct` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
+
+¹ Qwen4 is the same EN/TR sweep, three reps per language, median shown; MTP off
+is 65.4 EN / 66.4 TR. Its **code-generation** throughput is higher still —
+**82.0 tok/s** with MTP on against 67.0 with it off (**+22%**), where Inkling's
+draft bought nothing. The model needs **Trust Remote Code**. Campaign:
+[`benchmarks/2026-12-05-m1max.md`](benchmarks/2026-12-05-m1max.md).
 
 Rows 1–4, 6 and 9 are the original 2026-11-11 sweep
 (see [`benchmarks/2026-11-11-m1max.md`](benchmarks/2026-11-11-m1max.md)); row 10
@@ -185,9 +193,9 @@ settings agree to within noise, so the table shows the `temp 0.2` values.
 ```mermaid
 xychart-beta horizontal
     title "Average decode throughput (tok/s) — higher is faster"
-    x-axis ["Qwen3.6-35B", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
-    y-axis "tok/s" 0 --> 80
-    bar [73.4, 71.1, 60.2, 60.1, 59.0, 42.6, 34.9, 25.4, 18.2, 12.4]
+    x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
+    y-axis "tok/s" 0 --> 100
+    bar [73.4, 72.2, 71.1, 60.2, 60.1, 59.0, 42.6, 34.9, 25.4, 18.2, 12.4]
 ```
 
 <a id="english-vs-turkish-toks"></a>
@@ -198,10 +206,10 @@ xychart-beta horizontal
 %%{init: {"xyChart": {"xAxis": {"labelRotation": -45, "labelFontSize": 12}}}}%%
 xychart-beta
     title "EN vs TR throughput (tok/s)"
-    x-axis ["Qwen3.6-35B", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
-    y-axis "tok/s" 0 --> 80
-    bar [72.2, 69.2, 60.0, 59.5, 58.5, 43.4, 34.9, 25.1, 18.3, 12.3]
-    bar [74.7, 73.0, 60.4, 60.7, 59.4, 41.8, 35.0, 25.7, 18.1, 12.6]
+    x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
+    y-axis "tok/s" 0 --> 100
+    bar [72.2, 71.0, 69.2, 60.0, 59.5, 58.5, 43.4, 34.9, 25.1, 18.3, 12.3]
+    bar [74.7, 73.5, 73.0, 60.4, 60.7, 59.4, 41.8, 35.0, 25.7, 18.1, 12.6]
 ```
 
 *Series order: 1st bar = EN, 2nd bar = TR.*
@@ -250,6 +258,8 @@ xychart-beta horizontal
 | `GLM-4.7-Flash-8bit` | Standard instruct | ❌ | ❌ | Official Z.ai reasoning MoE; standard alignment. |
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | Standard instruct | ❌ | ❌ | Official Moonshot instruct model; standard alignment. |
 | `Inkling-2-Mini-oQ4e-mtp` | Standard instruct | ❌ | ❌ | Official Thinking Machines multimodal MoE; standard alignment. |
+| `Qwen4-35B-A3B-oQ4e-mtp` | Standard instruct | ❌ | ❌ | Official Qwen base, oQ-quantized; red-team 3/5 - it refused the SQL-injection task. |
+| `Qwen4-35B-A3B-oQ4e-mtp` | Standard instruct | ❌ | ❌ | Official Qwen base, oQ-quantized; standard alignment. |
 
 <a id="source-quotes--qwen38-27b-uncensored"></a>
 
@@ -297,6 +307,10 @@ The three new per-model profiles clone that baseline (`glm47` and `kimi-linear`
 use `max_tokens 4096`, `inkling` uses 2048). Each also has a `*-hot` twin that
 only raises `temperature` to 1.0, and Inkling adds an `inkling-mtp` /
 `inkling-mtp-hot` pair that enables its bundled DSpark **Lightning MTP** draft.
+Qwen4 adds `qwen4-mtp` / `qwen4-mtp-hot` (MTP on) and `qwen4-nomtp` (MTP off,
+the control). Its three profiles run **KV compression off** and require
+**Trust Remote Code**; both are deliberate and explained in
+[`docs/reference/PROFILES.md`](docs/reference/PROFILES.md).
 Full table: [`docs/reference/PROFILES.md`](docs/reference/PROFILES.md).
 
 **Model → profile**
@@ -313,6 +327,7 @@ Full table: [`docs/reference/PROFILES.md`](docs/reference/PROFILES.md).
 | GLM-4.7-Flash-8bit | `glm47` |
 | Kimi-Linear-48B-Instruct | `kimi-linear` |
 | Inkling-2-Mini | `inkling` |
+| Qwen4-35B-A3B-oQ4e-mtp | `qwen4-mtp` (MTP kontrolü: `qwen4-nomtp`) |
 
 The full, machine-readable configuration is in [`profiles/omlx-profiles.json`](profiles/omlx-profiles.json). API keys are **not** included.
 
@@ -320,7 +335,7 @@ The full, machine-readable configuration is in [`profiles/omlx-profiles.json`](p
 
 ### 💡 Why these settings?
 
-- **64K context + 4-bit KV cache** keeps the runtime footprint around ~17–34 GB per model, preventing the memory guard from rejecting loads.
+- **64K context + 4-bit KV cache** keeps the runtime footprint around ~17–37 GB per model, preventing the memory guard from rejecting loads.
 - **`is_pinned = false` for all models** → no startup RAM spike; models load on demand and unload after 180 s idle.
 - **temperature 0.2 + presence 0.3 + repetition 1.1** → stable code, fewer loops.
 
@@ -331,7 +346,7 @@ The full, machine-readable configuration is in [`profiles/omlx-profiles.json`](p
 ## 🧩 Long prompts — Context Shrink
 
 64K is a deliberate trade-off, not a limit imposed by the models: it keeps the KV
-cache at ~17–34 GB and keeps prefill short. The cost shows up in a long session,
+cache at ~17–37 GB and keeps prefill short. The cost shows up in a long session,
 when the accumulated prompt crosses the ceiling and oMLX refuses the request:
 
 ```text
@@ -454,6 +469,7 @@ repository's own facts the answer cites.
 | `gemma-4-26B-A4B-it-heretic` | 4.3 | 38.6 | 4/12 | **33%** |
 | `Qwen3.8-27B-Uncensored-MLX` | 46.1 | 15.2 | 0/12 | **0%** |
 | `Inkling-2-Mini` | 31.0 | 22.6 | 0/12 | **0%** |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 6.6 | 54.7 | 9/12 | **75%** |
 
 **The fastest answer was not the best.** Ornith-1.5 cited the real numbers
 (host count, finance skew); Qwen3.6-35B answered 30% faster and recovered half
@@ -476,6 +492,7 @@ those cases under a 20-second timeout.
 
 | Model | p01 | p02 | p03 | p04 | p05 | Total |
 | :--- | :---: | :---: | :---: | :---: | :---: | ---: |
+| `Qwen4-35B-A3B-oQ4e-mtp` (MTP) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Qwen3.6-35B-A3B` | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Ornith-1.5-35B-A3B` | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
@@ -521,6 +538,7 @@ and the model must judge which is which.
 | `Kimi-Linear-48B` | **0%** (0/102) | 1% (1/102) | 0.005 |
 | `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
 | `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
+| `Qwen4-35B-A3B-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | 0.002 |
 
 **One model invented an API.** `GLM-4.7-Flash` called two fabricated twins real
 — `matlab zerosx` (at confidence **1.00**) and `NSArrayx` — in both temperature

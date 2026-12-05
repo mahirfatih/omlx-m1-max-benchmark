@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-05",
+  "note": "Qwen4-35B-A3B-oQ4e-mtp, MTP on vs off, with a dedicated three-run code-generation measurement. Medians; raw runs in the campaign report.",
+  "model": "Qwen4-35B-A3B-oQ4e-mtp",
+  "server": "oMLX 0.8.5 (4100)",
+  "context": 65536,
+  "thinking": false,
+  "turboquant_kv": false,
+  "sweep": [
+    {
+      "profile": "qwen4-mtp",
+      "mtp": true,
+      "en": 71.0,
+      "tr": 73.5,
+      "avg": 72.2,
+      "load_s": 9.0,
+      "en_runs": [
+        71.0,
+        70.6,
+        75.1
+      ],
+      "tr_runs": [
+        71.4,
+        74.4,
+        73.5
+      ],
+      "reps": 3,
+      "method": "standard EN/TR sweep, three reps each, median"
+    },
+    {
+      "profile": "qwen4-nomtp",
+      "mtp": false,
+      "en": 65.4,
+      "tr": 66.4,
+      "avg": 65.9,
+      "load_s": 8.9,
+      "en_runs": [
+        65.4,
+        65.4,
+        65.7
+      ],
+      "tr_runs": [
+        66.5,
+        66.4,
+        66.4
+      ],
+      "reps": 3,
+      "method": "standard EN/TR sweep, three reps each, median"
+    }
+  ],
+  "sweep_note": "The first pass used the script default of two reps and was noisy (66.3 vs 76.3, reversed order); the table values are the three-rep medians, which agree with the code and prose medians.",
+  "code_generation": [
+    {
+      "profile": "qwen4-mtp",
+      "mtp": true,
+      "runs": [
+        81.1,
+        82.0,
+        84.2
+      ],
+      "median": 82.0
+    },
+    {
+      "profile": "qwen4-nomtp",
+      "mtp": false,
+      "runs": [
+        66.9,
+        67.1,
+        67.0
+      ],
+      "median": 67.0
+    }
+  ],
+  "plain_text": [
+    {
+      "profile": "qwen4-mtp",
+      "mtp": true,
+      "runs": [
+        67.6,
+        74.6,
+        72.1
+      ],
+      "median": 72.1
+    },
+    {
+      "profile": "qwen4-nomtp",
+      "mtp": false,
+      "runs": [
+        65.2,
+        66.6,
+        65.8
+      ],
+      "median": 65.8
+    }
+  ],
+  "delta": {
+    "code_generation_pct": 22.4,
+    "plain_text_pct": 9.6
+  },
+  "memory_gb": {
+    "qwen4-mtp": 37.0,
+    "qwen4-nomtp": 37.0
+  },
+  "cold_load_s": {
+    "qwen4-mtp": 9.0,
+    "qwen4-nomtp": 8.9
+  },
+  "sweep_first_pass": [
+    {
+      "profile": "qwen4-nomtp",
+      "en": 79.0,
+      "tr": 73.6,
+      "avg": 76.3,
+      "reps": 2
+    },
+    {
+      "profile": "qwen4-mtp",
+      "en": 62.6,
+      "tr": 70.1,
+      "avg": 66.3,
+      "reps": 2
+    }
+  ]
+}

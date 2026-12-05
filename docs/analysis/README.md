@@ -13,7 +13,7 @@ What the measurements mean, beyond the table.
 
 The ranking (73 → 12 tok/s) tracks two properties, not model "size":
 
-1. **Active parameters per token.** Eight of ten models are MoE; they read only
+1. **Active parameters per token.** Nine of eleven models are MoE; they read only
    ~3–4B parameters to produce a token. Qwen3.8-27B and Devstral-Small-2 are
    **dense** — they read all 27B/24B — and are last by a wide margin.
 2. **Memory bandwidth per byte read.** On a bandwidth-bound machine, decode speed
