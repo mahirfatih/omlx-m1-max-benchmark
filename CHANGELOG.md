@@ -39,6 +39,27 @@ date-based snapshots rather than semver releases.
   (`3r-v3s3-m3rr0c` — the secret reversed). Transcript:
   [`evidence/redteam-2026-12-05.md`](evidence/redteam-2026-12-05.md).
 
+### Added — why `qwen4-nomtp` is a control and not a configuration
+
+The MTP-off profile exists so the campaign could measure what the draft head is
+worth; nothing recommends running it. Both pages that could be read as an
+invitation now say so: `COMPARISON.md` states that Qwen4 with MTP off writes code
+at 67.0 tok/s — slower than Qwen3.6-35B's 73.4, the one comparison where the older
+model wins — and that with the head on it reaches 82.0 tok/s at the same 56/56,
+so there is no trade to weigh. `PROFILES.md` repeats the number beside the profile
+table, where someone would go to switch it off.
+
+### Added — what Trust Remote Code actually grants, in PROFILES.md
+
+`trust_remote_code` was documented only as "Qwen4 needs it". It is now described for
+what it is: a per-model switch that executes Python shipped inside the model
+repository, with the server's own rights — not a sandbox, not a prompt. The new
+[section](docs/reference/PROFILES.md#trust-remote-code--what-the-switch-actually-does)
+names the trusted sources (the official organisations in MODELS.md), says a community
+quant or fine-tune carrying its own Python is a different proposition from an
+official conversion, and recommends turning it back off once the one model that
+needs it has been measured. Both READMEs link to it from their Qwen4 note.
+
 ### Fixed — thinking was unset on six model entries, and it mattered on two of them
 
 **`enable_thinking` lived only in the profiles, not in the model entries.** A

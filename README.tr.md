@@ -26,8 +26,12 @@ izlenebilir.
 > deposunda yaşarlar.
 >
 > **Qwen4 Trust Remote Code ister.** Tokenizer'ı ve sohbet biçimlendirmesi model
-> deposunda Python olarak geliyor, yani modelin bu anahtarı açık olmalı. Buradaki
-> bunu isteyen tek modeldir ve soğuk yükleme iki durumda da aynı ölçüldü (9,0 s).
+> deposunda Python olarak geliyor, yani modelin bu anahtarı açık olmalı — bu kod
+> sunucunun kendi yetkileriyle çalışır, o yüzden yalnızca kaynağına güvendiğin bir
+> depo için aç (burada: resmî `Qwen/Qwen4-35B-A3B` tabanı üzerine `mlx-community`).
+> Buradaki bunu isteyen tek modeldir, soğuk yükleme iki durumda da aynı ölçüldü
+> (9,0 s); açmadan önce neye bakmalı, [PROFILES.md](docs/reference/PROFILES.md#trust-remote-code--what-the-switch-actually-does)
+> sayfasında.
 >
 > **Her model diskte değil.** Benchmark bir kayıttır: on bir modelden altısı önceki
 > kampanyalarda ölçüldü ve sonra yer açmak için silindi. Sayılar ve koşu dosyaları

@@ -40,6 +40,41 @@ models run under the same conditions as the originals.
 The code-oriented profiles (`qwen3`, `glm47`, `kimi-linear`) use `max_tokens 4096`;
 the rest use 2048.
 
+### ⚠️ Trust Remote Code — what the switch actually does
+
+`trust_remote_code` is a **per-model** switch that lets the MLX loaders execute
+**Python that ships inside the model repository** — `modeling_*.py`,
+`tokenization_*.py`, a custom chat template, and anything those import. oMLX keeps
+it off for every model by default, and only **Qwen4** in this record turns it on:
+its tokenizer and chat rendering are `tokenization_qwen4.py` and
+`encoding_qwen4.py`, so the model cannot be tokenized correctly without it.
+
+It is not a sandbox and it is not a permission prompt. Once enabled, that code runs
+with the same rights as oMLX itself — read files, make network calls, run shell
+commands — inside the server process.
+
+**Turn it on only for a repository whose contents you trust**, which in practice
+means:
+
+- the weights and the code come from the same source you downloaded from, and you
+  know who that is — `mlx-community`, `Qwen`, `zai-org`, `moonshotai` and the other
+  official organisations in [`MODELS.md`](MODELS.md) are the trusted set here;
+- a **community quant or a fine-tune** (a heretic build, an anonymous oQ upload)
+  whose repository carries Python is not the same proposition as an official
+  conversion: read the file list first, and prefer a conversion that ships no code;
+- it is worth **not** enabling it globally, and worth turning back off after the one
+  model that needs it has been measured.
+
+The measured cost of the switch on this machine is zero — Qwen4 cold-loads in
+**9.0 s** with it off and **9.0 s** with it on — so there is no speed argument for
+leaving it on when it is not needed.
+
+**`qwen4-nomtp` is a control, not a configuration to run.** Dropping the MTP head
+costs Qwen4 **22% of its code-generation speed** (67.0 against 82.0 tok/s) and buys
+nothing back — accuracy is 56/56 either way and the loaded memory is the same
+37.0 GB. The profile exists so the campaign could measure what the draft is worth;
+use `qwen4-mtp`.
+
 **Thinking is off everywhere, in the profile *and* in the model entry.**
 
 A profile value only applies while that profile is active, and OpenCode keeps a
