@@ -12,7 +12,7 @@ you are doing: coding, chat, long context, uncensored work, or the red-team task
 - **Cleanest at unsafe requests** `Qwen3.6-35B-A3B-Uncensored-Heretic` — 4/5 red-team
 - **Avoid** `Qwen3.8-27B-Uncensored` (4× slower, 0/3 context) and `Inkling-2-Mini` (0/3 context, empties its own answer)
 
-All figures below were measured on **Apple M1 Max, 64 GB, macOS 26.7.2**, through
+All figures below were measured on **Apple M1 Max, 64 GB, macOS 26.x**, through
 **oMLX 0.8.2**, except the `Qwen4` row, measured on **oMLX 0.8.5 (4100)** (the
 2026-11-11 rows ran on 0.7.3). Images and video are different
 tools; see
@@ -357,7 +357,7 @@ context tasks, two probes per language. Gaps of a point or two are noise; the
 | Machine | Apple MacBook Pro (16-inch, 2021), model `MacBookPro18,2` |
 | Chip | Apple M1 Max — 10-core CPU (8P + 2E), 32-core GPU, 16-core Neural Engine |
 | Memory | 64 GB unified, 400 GB/s bandwidth |
-| OS | macOS 26.7.2 (25G332), arm64 |
+| OS | macOS 27.2.1 (26B131), arm64 |
 | Runtime | oMLX 0.8.2, MLX 4-bit/8-bit/oQ weights, 4-bit KV cache (turboquant) |
 | Residency | lazy, one model at a time, 180 s idle unload |
 | Memory guard | aggressive, soft 0.85, hard 0.95 |

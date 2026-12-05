@@ -18,7 +18,7 @@ are preserved verbatim (Turkish, with the full settings dump) in
 | Endpoint | `http://127.0.0.1:8000/v1` (loopback only) |
 | Chip | Apple M1 Max (10 cores: 8P + 2E) |
 | Memory | 64 GB unified |
-| OS | macOS 26.7.2 (25G332), arm64 |
+| OS | macOS 27.2.1 (26B131), arm64 |
 | Inference | MLX, 4-bit / 8-bit / oQ weights, 4-bit KV cache (turboquant) |
 | Residency | one model, lazy load, 180 s idle unload |
 | Sampling | ctx 65536, temp 0.2, top_p 0.95, top_k 20, rep 1.1, min_p 0.05, presence 0.3, thinking off |
