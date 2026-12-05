@@ -40,6 +40,32 @@ models run under the same conditions as the originals.
 The code-oriented profiles (`qwen3`, `glm47`, `kimi-linear`) use `max_tokens 4096`;
 the rest use 2048.
 
+**Thinking is off everywhere, in the profile *and* in the model entry.**
+
+A profile value only applies while that profile is active, and OpenCode keeps a
+model's own entry as the fallback. Six models had `enable_thinking` unset on the
+model entry while their profile carried `false` — fine in the picker, but the
+moment a profile is cleared or the entry is saved from the UI, the model falls
+back to its own default. For **GLM-4.7-Flash that default is *thinking on***, and
+Inkling is the model here that cannot suppress its reasoning trace at all, so the
+gap was a real risk on exactly the two models where it cost the most.
+
+Both layers now say the same thing:
+
+- `model_settings.json` carries `enable_thinking: false` and
+  `thinking_budget_enabled: false` on all eleven models, including Devstral,
+  GLM, Inkling, Qwen3-Coder and Qwen3.8, which were missing it.
+- All eighteen profiles carry `enable_thinking: false`; the eight that lacked
+  `thinking_budget_enabled` (`glm47`, `glm47-hot`, `kimi-linear`,
+  `kimi-linear-hot`, `inkling`, `inkling-hot`, `inkling-mtp`,
+  `inkling-mtp-hot`) now carry it too.
+
+Verified on the live server: three code requests to `qwen4-mtp` return
+`reasoning_tokens = 0` every time, 165 tokens in 2.0 s warm — 82 tok/s, the same
+rate as the campaign table. The GLM and Inkling entries were corrected too, but
+those two weights are no longer on this machine, so the setting is what gets
+tested when they are downloaded again.
+
 **The Qwen4 profiles are the exception on KV compression.** The three `qwen4-*`
 profiles carry `turboquant_kv_enabled: false`: the model ships with a 20B n-gram
 table and an MTP head, the oMLX build was already tested at 37 GB against a 53 GB

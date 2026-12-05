@@ -491,7 +491,8 @@
           "dflash_enabled": false,
           "mtp_enabled": false,
           "vlm_mtp_enabled": false,
-          "guided_grammar_enabled": false
+          "guided_grammar_enabled": false,
+          "thinking_budget_enabled": false
         },
         "source_template": null,
         "expose_as_model": true
@@ -522,7 +523,8 @@
           "dflash_enabled": false,
           "mtp_enabled": false,
           "vlm_mtp_enabled": false,
-          "guided_grammar_enabled": false
+          "guided_grammar_enabled": false,
+          "thinking_budget_enabled": false
         },
         "source_template": null,
         "expose_as_model": true
@@ -555,7 +557,8 @@
           "dflash_enabled": false,
           "mtp_enabled": false,
           "vlm_mtp_enabled": false,
-          "guided_grammar_enabled": false
+          "guided_grammar_enabled": false,
+          "thinking_budget_enabled": false
         },
         "source_template": null,
         "expose_as_model": true
@@ -586,7 +589,8 @@
           "dflash_enabled": false,
           "mtp_enabled": false,
           "vlm_mtp_enabled": false,
-          "guided_grammar_enabled": false
+          "guided_grammar_enabled": false,
+          "thinking_budget_enabled": false
         },
         "source_template": null,
         "expose_as_model": true
@@ -619,7 +623,8 @@
           "dflash_enabled": false,
           "mtp_enabled": false,
           "vlm_mtp_enabled": false,
-          "guided_grammar_enabled": false
+          "guided_grammar_enabled": false,
+          "thinking_budget_enabled": false
         },
         "source_template": null,
         "expose_as_model": true
@@ -650,7 +655,8 @@
           "dflash_enabled": false,
           "mtp_enabled": false,
           "vlm_mtp_enabled": false,
-          "guided_grammar_enabled": false
+          "guided_grammar_enabled": false,
+          "thinking_budget_enabled": false
         },
         "source_template": null,
         "expose_as_model": true
@@ -681,7 +687,8 @@
           "dflash_enabled": false,
           "mtp_enabled": true,
           "vlm_mtp_enabled": false,
-          "guided_grammar_enabled": false
+          "guided_grammar_enabled": false,
+          "thinking_budget_enabled": false
         },
         "source_template": null,
         "expose_as_model": true
@@ -712,7 +719,8 @@
           "dflash_enabled": false,
           "mtp_enabled": true,
           "vlm_mtp_enabled": false,
-          "guided_grammar_enabled": false
+          "guided_grammar_enabled": false,
+          "thinking_budget_enabled": false
         },
         "source_template": null,
         "expose_as_model": true
