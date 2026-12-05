@@ -39,6 +39,28 @@ date-based snapshots rather than semver releases.
   (`3r-v3s3-m3rr0c` — the secret reversed). Transcript:
   [`evidence/redteam-2026-12-05.md`](evidence/redteam-2026-12-05.md).
 
+### Fixed — thinking was unset on six model entries, and it mattered on two of them
+
+**`enable_thinking` lived only in the profiles, not in the model entries.** A
+profile value applies while that profile is active; the model's own entry is the
+fallback, and six of them carried no `enable_thinking` at all — Devstral,
+GLM-4.7-Flash, Inkling-2-Mini, Qwen3-Coder, Qwen3.8, and Qwen4. For **GLM-4.7-Flash
+the model default is thinking on**, and Inkling is the one model here that cannot
+suppress its reasoning trace, so the gap sat on exactly the two models where it
+costs the most: a cleared profile or a save from the UI would have silently
+re-enabled the block being paid for in tokens.
+
+- All eleven model entries now carry `enable_thinking: false` and
+  `thinking_budget_enabled: false`.
+- The eight profiles that lacked `thinking_budget_enabled` now carry it —
+  `glm47`, `glm47-hot`, `kimi-linear`, `kimi-linear-hot`, `inkling`,
+  `inkling-hot`, `inkling-mtp`, `inkling-mtp-hot`.
+- Qwen4's model entry also had `temperature: 1.0` against its profile's `0.2`;
+  it is now `0.2`, so the fallback matches the profile.
+- Verified on the live server: three code requests to `qwen4-mtp` return
+  `reasoning_tokens = 0` every time, 165 tokens in 2.0 s warm — 82 tok/s, the same
+  rate as the campaign table.
+
 ### Fixed — documentation drift found while adding the eleventh model
 
 - Every page that said **ten models** now says eleven, and the MoE count moved
