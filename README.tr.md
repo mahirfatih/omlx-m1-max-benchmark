@@ -294,8 +294,9 @@ söyler; uzun promptun bedeli ise hiçbir token gelmeden ödenir. Aşağıdaki h
 uzunluk, sonuna tek satırlık bir soru eklenmiş dolu bir belgedir; sayı sunucunun
 `time_to_first_token` değeri, her uzunluk için bir ısınma sonrası üç koşunun
 medyanıdır. **Düşük olan daha iyi.** Qwen4 satırı 2026-12-09'da yeniden ölçüldü
-ve değişmedi (0,10 / 0,20 / 0,30 / 0,44): taslak başlığı prefill'den sonra devreye
-girer, ilk token'ın geliş hızını etkileyemez.
+ve her uzunlukta 0,01 sn içinde aynı çıktı (12/05: 0,10 / 0,19 / 0,31 / 0,44;
+12/09: 0,10 / 0,20 / 0,30 / 0,44): taslak başlığı prefill'den sonra devreye girer,
+ilk token'ın geliş hızını etkileyemez.
 
 | Model | 8k | 16k | 32k | 60k |
 | :--- | ---: | ---: | ---: | ---: |
