@@ -1,5 +1,7 @@
 # Glossary
 
+**Türkçe:** [Sözlük](GLOSSARY.tr.md)
+
 The vocabulary this record uses. Each entry is one or two sentences and points at
 the page that shows the number it belongs to.
 

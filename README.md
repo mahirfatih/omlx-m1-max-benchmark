@@ -882,8 +882,8 @@ document answers which question.
 
 | Document | What it answers |
 | :--- | :--- |
-| [`docs/FAQ.md`](docs/FAQ.md) | The questions this record raises, answered |
-| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | MoE, MTP, oQ4e, prefill, Brier — one line each |
+| [`docs/FAQ.md`](docs/FAQ.md) · [`.tr.md`](docs/FAQ.tr.md) | The questions this record raises, answered (EN / TR) |
+| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) · [`.tr.md`](docs/GLOSSARY.tr.md) | MoE, MTP, oQ4e, prefill, Brier — one line each (EN / TR) |
 | [`docs/guides/CHOOSING-A-MODEL.md`](docs/guides/CHOOSING-A-MODEL.md) | Which model for what job, and why |
 | [`docs/reference/COMPARISON.md`](docs/reference/COMPARISON.md) | Every model against every task, one page |
 | [`docs/reference/RESULTS.md`](docs/reference/RESULTS.md) | The numbers, with charts |
