@@ -46,7 +46,8 @@ abliterated), and introduced two new oMLX engine types:
 
 ### Details — Qwen4-35B-A3B
 
-`Qwen4-35B-A3B-oQ4e-mtp` is the **2026-12-05** model and the first one here that
+`Qwen4-35B-A3B-oQ4e-mtp` is the **2026-12-05** model, re-measured on **2026-12-09**
+against a revised MTP head, and the first one here that
 needs `trust_remote_code`: its tokenizer and chat rendering are Python shipped in
 the repository (`tokenization_qwen4.py`, `encoding_qwen4.py`, `qwen4_detector.py`),
 so the oMLX per-model **Trust Remote Code** switch has to be on.
@@ -58,10 +59,11 @@ so the oMLX per-model **Trust Remote Code** switch has to be on.
   embedding** (PLE) and a **2B MTP head**. The n-gram table is what makes the
   checkpoint 33 GB: with it resident the loaded model is 37.0 GB, and the model
   card puts the table's own share at 12.8 GB.
-- **MTP is real here.** Unlike Inkling's DSpark draft, the bundled MTP head buys
-  **+22% code-generation throughput** (82.0 vs 67.0 tok/s) and +10% on plain prose,
-  with no accuracy loss and no measurable memory cost — see
-  [`../benchmarks/2026-12-05-m1max.md`](../../benchmarks/2026-12-05-m1max.md).
+- **MTP is real here.** Unlike Inkling's DSpark draft, the revised bundled head
+  buys **+37.4% code-generation throughput** (91.9 vs 66.9 tok/s), measured
+  2026-12-09; the first campaign measured +22% (82.0 vs 67.0). Greedy output is
+  byte-identical with MTP on and off (4/4 prompts) and capability scores did not
+  move — see [`../../benchmarks/2026-12-09-m1max.md`](../../benchmarks/2026-12-09-m1max.md).
 - **Two SSD-offload paths** exist for the memory ceiling: `qwen4_ple_ssd_offload`
   keeps the n-gram table on SSD (model card: 35.2 → 22.4 GB weights). Neither was
   needed at this size — the model loads at 37 GB against a 53 GB ceiling.

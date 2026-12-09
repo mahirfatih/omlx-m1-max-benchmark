@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-09",
+  "problems": [
+    "p01-two-sum"
+  ],
+  "models": [
+    {
+      "model": "Qwen4-35B-A3B-oQ4e-mtp",
+      "profile": "qwen4-nomtp",
+      "problems": {
+        "p01-two-sum": {
+          "passed": 12,
+          "total": 12,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 1.2,
+          "code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n"
+        }
+      }
+    }
+  ]
+}

@@ -14,7 +14,7 @@ on an **Apple M1 Max with 64 GB** of unified memory running **macOS
 same English and Turkish prompt twice. Throughput was
 `completion_tokens / wall_time`. The fastest model on the standard sweep was **Qwen3.6-35B-A3B** at
 **73.4 tok/s** average; **Qwen4-35B-A3B-oQ4e-mtp** generates code faster still
-(**82.0 tok/s** with MTP), and the slowest was **Devstral-Small-2** at **12.4 tok/s**.
+(**91.9 tok/s** with MTP, re-measured 2026-12-09), and the slowest was **Devstral-Small-2** at **12.4 tok/s**.
 Full numbers are in [`../reference/RESULTS.md`](../reference/RESULTS.md).
 
 ## Why this exists

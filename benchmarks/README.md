@@ -9,11 +9,12 @@ in [`../docs/reference/RESULTS.md`](../docs/reference/RESULTS.md) and
 | [`2026-11-11-m1max.md`](2026-11-11-m1max.md) | `scripts/measure/benchmark.py` | Decode throughput (tok/s) in EN and TR, two reps per language, with load time |
 | [`2026-11-22-m1max.md`](2026-11-22-m1max.md) | `scripts/measure/benchmark.py` | The three-model campaign (Kimi-Linear, GLM, Inkling) at two temperatures with Inkling MTP on/off, plus its code, grammar, long-context, repository-analysis and hallucination results |
 | [`2026-12-05-m1max.md`](2026-12-05-m1max.md) | `scripts/measure/benchmark.py` and direct three-run timing | Qwen4-35B-A3B-oQ4e-mtp with MTP on and off: why its short sweep is noise, the three-run code-generation medians (+22% with MTP), memory, Trust Remote Code, and the full capability set |
+| [`2026-12-09-m1max.md`](2026-12-09-m1max.md) | `scripts/measure/benchmark.py` and direct three-run timing | Qwen4 re-measured on revision `b2ba2a3`: 91.9 vs 66.9 tok/s on 400-token code (+37.4%), greedy output identity 4/4, and a second short sweep that again inverted the MTP order |
 
 > **Note — which report is current.** Each file is dated history, kept as it was
-> written. `manifest.json` hashes all three byte-for-byte: `2026-11-22-m1max.md`
+> written. `manifest.json` hashes all four byte-for-byte: `2026-11-22-m1max.md`
 > under `report` and `2026-11-11-m1max.md` under `archive_report` — the two keys
-> earlier releases pinned — and the newest campaign, `2026-12-05-m1max.md`, under
+> earlier releases pinned — and the newest campaign, `2026-12-09-m1max.md`, under
 > `latest_report`, so adding a campaign never renumbers the older keys and no
 > report can drift unnoticed.
 

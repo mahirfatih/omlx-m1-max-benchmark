@@ -8,6 +8,45 @@ and no version number, because nothing is published or installed from here. The
 earlier entries were added after their campaign had already been recorded; their
 dates are unchanged.
 
+## [2026-12-09] — Qwen4 re-measured: a new MTP head, and proof the output did not change
+
+### Added — a second campaign on the revised MTP head
+
+- Re-ran the 2026-12-05 test set against HF revision `b2ba2a3` ("Update MTP
+  weights (1207)"). Verified first: **all 76 MTP tensors changed** across shards
+  00003/00004/00007; architecture, tensor count, shapes, dtypes and every
+  non-MTP byte are unchanged. The checkpoint is still **35,220,304,949 bytes**;
+  the 14.95 GB download is a whole-shard download for a 0.51 GB head.
+- **The new head buys +37.4% on code generation** — 91.9 vs 66.9 tok/s, three-run
+  medians at 400 tokens, against +22% (82.0 vs 67.0) on 2026-12-05. The largest
+  MTP effect measured in this repository.
+- **New output-identity test.** With greedy decoding, four prompts produce
+  byte-identical text and token counts with MTP on and off (4/4 SHA-256
+  matches). The model card's "outputs stay the same" claim holds: this is a
+  draft change, not a behaviour change.
+- New `scripts/measure/mtp-identity-test.py`; `benchmark.py` gained `--reps`
+  (default 2, campaigns use 3) and unloads Qwen4 before a sweep.
+- New report `benchmarks/2026-12-09-m1max.md` and 27 raw files under
+  `reference/2026-12-09/` (22 JSON, 5 Markdown): sweep, 400-token code timing,
+  coding suite and retries, code matrix, grammar, long context, hallucination,
+  repository analysis, TTFT, output identity and campaign timing.
+
+### Changed — the current headline follows the new campaign
+
+- README (EN + TR), `docs/reference/RESULTS.md`, `docs/reference/COMPARISON.md`,
+  `docs/reference/MODELS.md`, `docs/reference/PROFILES.md`,
+  `docs/guides/CHOOSING-A-MODEL.md`, `docs/overview/README.md` and the model-map
+  poster now quote **91.9 / 66.9 tok/s and +37%**. The 2026-12-05 numbers stay
+  in the dated report they came from.
+- `benchmarks/README.md` indexes the new report; `manifest.json` and
+  `scripts/release/build-manifest.py` pin it as `latest_report`.
+- Capability results did not move: coding 56/56 (one flaky 55/56 first pass,
+  12/12 on two retries), code matrix 4/4, grammar 3/3, long context 3/3,
+  hallucination 204/204 at Brier 0.002, repository analysis 9/12, TTFT
+  0.10/0.20/0.30/0.44 s. The short EN/TR sweep again inverted the MTP order
+  (72.0 vs 76.0) — the second campaign to do so; it is a smoke test, not a
+  throughput measurement. No heat/thermal measurement was taken.
+
 ## [2026-12-05] — the Qwen4 campaign: MTP, time to first token, eleven models
 
 ### Added — Qwen4-35B-A3B-oQ4e-mtp, and what MTP actually buys

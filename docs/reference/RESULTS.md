@@ -8,7 +8,9 @@ are preserved verbatim (Turkish, with the full settings dump) in
 [`../../benchmarks/2026-11-22-m1max.md`](../../benchmarks/2026-11-22-m1max.md)
 (the three-model campaign, both temperatures, Inkling MTP on/off, oMLX 0.8.2) and
 [`../../benchmarks/2026-12-05-m1max.md`](../../benchmarks/2026-12-05-m1max.md)
-(Qwen4-35B-A3B-oQ4e-mtp, MTP on/off, oMLX 0.8.5).
+(Qwen4-35B-A3B-oQ4e-mtp, MTP on/off, oMLX 0.8.5) and
+[`../../benchmarks/2026-12-09-m1max.md`](../../benchmarks/2026-12-09-m1max.md)
+(the same model re-measured on the revised MTP head).
 
 ## Environment
 
@@ -47,8 +49,11 @@ one, warm up, then one EN and one TR prompt **twice each**; speed =
 | 11 | `Devstral-Small-2-24B-Instruct-2512-8bit` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
 
 ¹ Qwen4 uses the same EN/TR sweep (three reps per language, median); MTP off is
-65.4 EN / 66.4 TR. Its **code-generation** throughput is higher — 82.0 tok/s with
-MTP on against 67.0 with it off.
+65.4 EN / 66.4 TR. Its **code-generation** throughput is higher — re-measured on
+2026-12-09 at **91.9 tok/s** with MTP on against **66.9** with it off (+37.4%).
+The 2026-12-05 campaign measured 82.0 against 67.0; see the
+[2026-12-09 report](../../benchmarks/2026-12-09-m1max.md). `results.json` keeps
+that 2026-12-05 row verbatim.
 
 ```mermaid
 xychart-beta horizontal
@@ -102,7 +107,7 @@ after one untimed warmup, measured by
 | `gemma-4-26B-A4B-it-heretic-4bit` | 0.34 | 0.47 | 0.82 | **2.57** | 24,888 tok/s |
 
 **The decode ranking is not the prefill ranking.** Qwen4 writes code fastest
-(82.0 tok/s) and is fourth here; **Qwen3.6-35B reaches the first token in less than
+(91.9 tok/s) and is fourth here; **Qwen3.6-35B reaches the first token in less than
 half the time** (0.20 s against 0.44 s at 60k). Gemma is the outlier the other way —
 2.57 s to the first token, on a model that also takes 9 s to load.
 

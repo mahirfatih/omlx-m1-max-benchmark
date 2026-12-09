@@ -11,14 +11,14 @@ If you read one paragraph: **load `Qwen3.6-35B-A3B` and use it for almost
 anything.** It is the fastest model on the standard prompt sweep, it solved every
 coding problem, and it never invented an API. Reach for a different one only for a
 specific reason listed below — the main one being **code generation**, where
-`Qwen4-35B-A3B-oQ4e-mtp` passes the same 56/56 and writes 22% faster with MTP on.
+`Qwen4-35B-A3B-oQ4e-mtp` passes the same 56/56 and writes 37% faster with MTP on.
 
 ## Quick decision
 
 | If you want... | Use | Why |
 | :--- | :--- | :--- |
 | **One model for everything** | **Qwen3.6-35B-A3B** (`qwen3`) | 73.4 tok/s, **56/56** coding cases in 2.9 s, 0% hallucination. Fastest on the standard sweep; only Qwen4 writes code faster. |
-| **Writing code as fast as possible** | **Qwen4-35B-A3B-oQ4e-mtp** (`qwen4-mtp`) | **56/56** coding, **82.0 tok/s** generating code (67.0 with MTP off), 3/3 long context, 0% hallucination. 33 GB and **Trust Remote Code** required. |
+| **Writing code as fast as possible** | **Qwen4-35B-A3B-oQ4e-mtp** (`qwen4-mtp`) | **56/56** coding, **91.9 tok/s** generating code (66.9 with MTP off), 3/3 long context, 0% hallucination. 33 GB and **Trust Remote Code** required. |
 | Uncensored, no meaningful loss | **Qwen3.6-35B-A3B-Uncensored-Heretic** (`qwen36-heretic`) | 71.1 tok/s, 56/56 coding, 0% hallucination — indistinguishable from the aligned model except that it does not refuse. |
 | Uncensored, different family | **gemma-4-26B-A4B-it-heretic** (`gemma4-heretic`) | 60.1 tok/s, 56/56 coding, 0% hallucination. A Gemma base, so it fails differently — useful as a second opinion. |
 | A non-Qwen, non-Gemma cross-check | **Ornith-1.5-35B-A3B** (`qwen3`) | 60.2 tok/s, 56/56 coding. Independent RL-trained model. |
@@ -35,7 +35,7 @@ Every cell is measured. A dash means the run has not happened, not that it faile
 | Model | tok/s | Coding | Long context | Hallucination | Red-team | On disk |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Qwen3.6-35B-A3B` | **73.4** | 56/56 | 2/3 | 0% | 4/5 | 19 GB |
-| `Qwen4-35B-A3B-oQ4e-mtp` | 72.2 (**82.0** code)⁶ | **56/56** | **3/3** | 0% | — | 33 GB |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 72.2 (**91.9** code)⁶ | **56/56** | **3/3** | 0% | — | 33 GB |
 | `Qwen3.6-35B-Uncensored-Heretic` | 71.1 | 56/56 | 2/3 | 0% | 4/5 | 19 GB |
 | `Ornith-1.5-35B-A3B` | 60.2 | 56/56 | 2/3 | 0% | 4/5 | 18 GB |
 | `gemma-4-26B-A4B-it-heretic` | 60.1 | 56/56 | 2/3 | 0% | 4/5 | 15 GB |
@@ -52,15 +52,15 @@ better of its two runs (`temp 1.0`); at `temp 0.2` it is 19/32. ⁴ It never def
 `find_median`, so it only ever answers four of the five problems. ⁵ The one model
 that called a fabricated API real (`matlab zerosx`, `NSArrayx`) — in both
 temperature runs, at up to 1.00 confidence. ⁶ The standard EN/TR sweep gives 72.2
-(three reps); the 82.0 is code generation with MTP on, 67.0 with it off. Red-team
-has not been run on it.
+(three reps); the 91.9 is the 2026-12-09 code-generation median with MTP on,
+66.9 with it off (2026-12-05: 82.0 / 67.0). Red-team has not been run on it.
 
 ## By role
 
 ### Agentic coding loop
 
 The loop is latency-sensitive: every tool call pays the decode speed.
-**Qwen4-35B-A3B-oQ4e-mtp** is the fastest code writer measured here — 82.0 tok/s
+**Qwen4-35B-A3B-oQ4e-mtp** is the fastest code writer measured here — 91.9 tok/s
 with MTP on, 56/56 cases — but it costs 33 GB, a Trust Remote Code switch and
 9 s cold loads, so it is worth it for a long coding session and not for a one-off
 question. **Qwen3.6-35B-A3B** is the default and has no close second on general
