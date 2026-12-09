@@ -32,6 +32,16 @@ traces to a committed run file.
 > and [PROFILES.md](docs/reference/PROFILES.md#trust-remote-code--what-the-switch-actually-does)
 > says what to check before turning it on.
 >
+> **Qwen4's MTP head was revised after the first campaign.** The checkpoint moved
+> from HF revision `1818a05` to `b2ba2a3` ("Update MTP weights (1207)", 2026-12-07).
+> All **76 MTP tensors** changed across three shards; the architecture, tensor count,
+> shapes, dtypes and every non-MTP byte are identical, and the checkpoint is still
+> **35,220,304,949 bytes** in both revisions. Downloading the update costs **14.95 GB**
+> for a **0.51 GB** head, because the tensors are spread over three ~5 GB shards and
+> Hugging Face fetches whole files — 37 min 30 s on this connection. The speed it
+> bought is in the [2026-12-09 report](benchmarks/2026-12-09-m1max.md): +37.4% on
+> code generation, with byte-identical greedy output.
+
 > **Not every model is still on disk.** The benchmark is a record: six of the eleven
 > were measured in earlier campaigns and have since been deleted to free space. The
 > numbers and the run files remain.
