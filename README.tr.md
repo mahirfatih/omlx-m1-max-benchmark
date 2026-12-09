@@ -565,6 +565,12 @@ Plan Lock ise kodu yazarken işin sırasını düzenler.
 Kurulum, OpenCode yapılandırması ve tasarım notları
 [README'sinde](https://github.com/mahirfatih/planlock-mcp#readme).
 
+> **Ne bu ne de Context Shrink ölçümler sırasında açıktı.** Bu depodaki her
+> sonuç, yalın oMLX API'sine karşı, aynı anda tek istek ile, yolda hiçbir MCP
+> sunucusu olmadan alındı. İki araç da bu modelleri *kullanmak* için önerilerdir;
+> buradaki hiçbir sayı onlara bağlı değil. Bkz.
+> [METHODOLOGY.md](docs/guides/METHODOLOGY.md#what-was-not-running).
+
 ---
 
 <a id="yetenek-benchmarkları"></a>
@@ -730,19 +736,22 @@ katman aynı M1 Max üzerinde farklı araçlarla çalışır — görsel için
 | :--- | :--- | :--- | ---: | :--- |
 | **Görsel** | mflux | FLUX.2 klein 4B (q4) | **23,0 s** | 1024×1024 PNG |
 | Görsel | mflux | FLUX.2 klein 4B (q8) | 24,0 s | 1024×1024 PNG |
+| Görsel | mflux | Iris-3B Turbo (q8) | 24,1 s | 1024×1024 PNG |
+| Görsel | mlx-gen | Bonsai Image 4B (ternary 2-bit) | 28,4 s | 1024×1024 PNG |
 | Görsel | mflux | Anima Turbo (q8) | 36,4 s | 1024×1024 PNG |
 | Görsel | mflux | Z-Image Turbo (q4) | 95,8 s | 1024×1024 PNG |
 | Görsel | mflux | FLUX.2 klein 4B Base (q8) | 97,1 s | 1024×1024 PNG |
 | Görsel | mlx-gen | ERNIE Image Turbo (q8) | 123,5 s | 1024×1024 PNG |
 | Görsel | mlx-gen | Qwen Image (mixed q4/q8) | 124,9 s | 1024×1024 PNG |
+| Görsel | mflux | Boogu Image Turbo (q8) | 160,8 s | 1024×1024 PNG |
 | Görsel | mflux | FLUX 3 Image Klein | 180,6 s | 1024×1024 PNG |
 | **Video** | VideoX-Fun-mlx | CogVideoX-Fun V1.5 5B (int4) | **247,7 s** | 672×384, 5 kare GIF |
 | Video | mlx-gen | Wan2.2 TI2V 5B (int8) | 255,6 s | 480×832, 25 kare MP4 |
 | Video | VideoX-Fun-mlx | CogVideoX-Fun V1.5 5B (int8) | 262,1 s | 672×384, 5 kare GIF |
 
 O depo **harness'ları**, prompt setlerini, profilleri ve makine okunur sonuçları
-tutar; **çıktıların kendisini de** — zamanlanan her görsel ve 18 klibin tamamı,
-her biri kendisini üreten prompt ile birlikte. En sert lisanslı satırlar — Anima
+tutar; **çıktıların kendisini de** — **88 PNG ve 18 klip**, her biri kendisini
+üreten prompt ile birlikte. En sert lisanslı satırlar — Anima
 Turbo (**Circlestone, ticari kullanıma kapalı**) ve FLUX 3 (FLUX Kommunity) — o
 deponun lisans okumasında karara bağlanır. Bu depo ise **metin** benchmark'ı olarak
 kalır: token hızı, kod, format, uzun bağlam, halüsinasyon ve red-team.
