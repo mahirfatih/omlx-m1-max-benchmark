@@ -27,10 +27,25 @@ are preserved verbatim (Turkish, with the full settings dump) in
 
 ## Throughput
 
+### Code generation — the number this record stands on
+
+400 tokens of code, three runs each, median. The 2026-12-09 run is on the revised
+MTP head; the same measurement taken on 2026-12-05 is the baseline beside it.
+
+| Run | MTP on | MTP off | MTP buys |
+| :--- | ---: | ---: | ---: |
+| 2026-12-05 | 82.0 | 67.0 | +22% |
+| **2026-12-09** | **91.9** | **66.9** | **+37.4%** |
+
+Raw: [`../../reference/2026-12-09/code-throughput-400tok.json`](../../reference/2026-12-09/code-throughput-400tok.json).
+
+### EN/TR sweep — a short-answer smoke test
+
 Measured 2026-11-11 (the original six), 2026-11-12 (Devstral), 2026-11-22 (the
-three new models and their `*-hot`/MTP variants) and 2026-12-05 (Qwen4, measured
-with a three-run code-generation median because its short sweep is noise — see
-its campaign report). Method: unload all models, load
+three new models and their `*-hot`/MTP variants) and 2026-12-05 (Qwen4). The
+2026-12-09 re-run of this sweep returned 72.0 for `qwen4-mtp` against the 72.2
+below — the difference the table cannot resolve, which is why the code-generation
+median above is the number quoted. Method: unload all models, load
 one, warm up, then one EN and one TR prompt **twice each**; speed =
 `completion_tokens / elapsed`.
 

@@ -197,6 +197,26 @@ Hangi işi hangi modelin taşıdığı ve ölçülen hız, tek sayfada.
 
 ## 📊 Benchmark sonuçları
 
+İki ölçüm var ve farklı soruları yanıtlıyorlar. **Kod üretimi** bu kaydın dayandığı
+hız sayısıdır; **EN/TR taraması** ise kısa cevaplı bir duman testidir ve bir taslak
+başlığının farkını hiç çözmez.
+
+### Kod üretimi — asıl hız sayısı
+
+400 token kod, her biri üç koşu, medyan gösterilir; 2026-12-09 koşusu yenilenmiş
+MTP başlığıyla.
+
+| Koşu | MTP açık (tok/s) | MTP kapalı (tok/s) | MTP kazancı |
+| :--- | ---: | ---: | ---: |
+| 2026-12-05 | 82,0 | 67,0 | +22% |
+| **2026-12-09** | **91,9** | **66,9** | **+37,4%** |
+
+Greedy çıktı başlık açık ve kapalıyken bayt bayt aynı (4/4 prompt), yani taslak
+yalnızca hızı değiştiriyor. Ham koşular:
+[`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md).
+
+### EN/TR taraması — kısa cevaplı duman testi
+
 **Ortalama hıza göre sıralı, en hızlı önce** — tablonun kendisi hakkındaki sütun.
 
 **Yöntem:** her model boşaltılır, istek üzerine yüklenir (ısınma), sonra aynı
