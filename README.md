@@ -212,8 +212,11 @@ same English and Turkish prompts. Speed = `completion_tokens / wall_time`. Setti
 | 10 | `Qwen3.8-27B-Uncensored` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
 | 11 | `Devstral-Small-2-24B-Instruct` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
 
-¹ Qwen4 is the same EN/TR sweep, three reps per language, median shown; MTP off
-is 65.4 EN / 66.4 TR. Its **code-generation** throughput is higher still —
+¹ Qwen4 is the same EN/TR sweep, three reps per language, median shown, taken on
+2026-12-05; the 2026-12-09 re-measurement of the same profile gave **72.0**
+(72.4 EN / 71.6 TR), which is inside the noise of the 72.2 shown here. MTP off
+is 65.4 EN / 66.4 TR (2026-12-05); the 2026-12-09 sweep ran `qwen4-mtp` only,
+so MTP off was not re-swept. Its **code-generation** throughput is higher still —
 **91.9 tok/s** with MTP on against 66.9 with it off (**+37.4%**), where Inkling's
 draft bought nothing. The model needs **Trust Remote Code**. Re-measured on a
 revised MTP head in [`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md);
