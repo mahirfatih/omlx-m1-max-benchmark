@@ -113,9 +113,11 @@ after one untimed warmup, measured by
 [`../../scripts/measure/ttft-test.py`](../../scripts/measure/ttft-test.py).
 **Lower is better.** Raw data:
 [`../../reference/ttft-2026-12-05.json`](../../reference/ttft-2026-12-05.json).
-Qwen4 was re-measured on 2026-12-09 and returned the same profile to the hundredth
-of a second (0.10 / 0.20 / 0.30 / 0.44), which is what should happen: a draft head
-sits after prefill and cannot change how fast the first token arrives.
+Qwen4 was re-measured on 2026-12-09 and reproduced within 0.01 s at every length
+(2026-12-05: 0.10 / 0.19 / 0.31 / 0.44; 2026-12-09: 0.10 / 0.20 / 0.30 / 0.44) —
+at 16k the median moved down 0.01 s and at 32k up 0.01 s, which is the resolution
+of the metric. That is what should happen: a draft head sits after prefill and
+cannot change how fast the first token arrives.
 
 | Model | 8k (s) | 16k (s) | 32k (s) | 60k (s) | Prefill at 60k |
 | :--- | ---: | ---: | ---: | ---: | ---: |

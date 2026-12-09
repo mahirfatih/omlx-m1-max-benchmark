@@ -289,8 +289,9 @@ The metric this repository was missing: decode speed says how fast tokens come
 length below is a fenced filler document with a one-line question appended; the
 number is the server's `time_to_first_token`, median of three runs after one
 untimed warmup per length. **Lower is better.** Qwen4's row was re-measured on
-2026-12-09 and did not move (0.10 / 0.20 / 0.30 / 0.44): a draft head sits after
-prefill and cannot move the first token.
+2026-12-09 and reproduced to within 0.01 s at every length (12/05: 0.10 / 0.19 /
+0.31 / 0.44; 12/09: 0.10 / 0.20 / 0.30 / 0.44): a draft head sits after prefill
+and cannot move the first token.
 
 | Model | 8k | 16k | 32k | 60k |
 | :--- | ---: | ---: | ---: | ---: |
