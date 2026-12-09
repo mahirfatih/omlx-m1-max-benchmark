@@ -338,3 +338,88 @@ assert not missing, f"HF URLs missing from poster: {missing}"
 assert "<script src" not in html and "<link rel=\"stylesheet\"" not in html, "external resource found"
 print(f"model map OK · {len(urls)} HF links agree · PNG 2000 px")
 PY
+step "18. Badges — the numbers in the README headers match the repository"
+python3 - <<'PY'
+"""The badges are the first thing a reader sees, and nothing checked them.
+
+`gate-18 checks` sat in both READMEs while `test/test.sh` ran 19 steps: the
+changelog check was added, the shield URL was not, and no step reads a shield
+URL, so every run stayed green. The same silence covers `models-11` and
+`coding-56/56`.
+
+Each claim is compared with the thing it counts. A badge is a promise about the
+repository made in a place no test was looking at.
+"""
+import json
+import pathlib
+import re
+import sys
+
+README = pathlib.Path("README.md").read_text()
+README_TR = pathlib.Path("README.tr.md").read_text()
+TEST = pathlib.Path("test/test.sh").read_text()
+
+# The gate count is the number of `step "..."` calls in this file. Counting the
+# file that defines the expectation is the only way the number cannot be stale.
+gate_steps = len(re.findall(r'(?m)^step "', TEST))
+
+problems = []
+
+for name, text, pattern in (
+    ("README.md", README, r"gate-(\d+)%20checks?"),
+    ("README.tr.md", README_TR, r"gate-(\d+)%20check"),
+):
+    m = re.search(pattern, text)
+    if not m:
+        problems.append(f"{name}: no gate badge found")
+    elif int(m.group(1)) != gate_steps:
+        problems.append(
+            f"{name}: badge says {m.group(1)} checks, test/test.sh runs {gate_steps}"
+        )
+
+# models-N: the count in reference/models.json
+models = json.loads(pathlib.Path("reference/models.json").read_text())
+model_rows = models if isinstance(models, list) else models.get("models", [])
+for name, text in (("README.md", README), ("README.tr.md", README_TR)):
+    m = re.search(r"models-(\d+)", text)
+    if not m:
+        problems.append(f"{name}: no models badge found")
+    elif int(m.group(1)) != len(model_rows):
+        problems.append(
+            f"{name}: badge says {m.group(1)} models, reference/models.json "
+            f"has {len(model_rows)}"
+        )
+
+# coding-N%2FN: the best score in reference/code-benchmark.json
+code = json.loads(pathlib.Path("reference/code-benchmark.json").read_text())
+# A model's score is every problem added up, not one problem's count. Summing
+# per problem compared p03's 10/10 against a badge that means 56/56.
+best_passed = best_total = 0
+for model in code.get("models", []):
+    entries = [e for e in (model.get("problems") or {}).values()
+               if isinstance(e, dict) and "passed" in e]
+    if not entries:
+        continue
+    passed = sum(e["passed"] for e in entries)
+    total = sum(e["total"] for e in entries)
+    if passed > best_passed:
+        best_passed, best_total = passed, total
+    elif passed == best_passed:
+        best_total = max(best_total, total)
+want = f"{best_passed}%2F{best_total}"
+for name, text in (("README.md", README), ("README.tr.md", README_TR)):
+    m = re.search(r"coding-(\d+%2F\d+)", text)
+    if not m:
+        problems.append(f"{name}: no coding badge found")
+    elif m.group(1) != want:
+        problems.append(
+            f"{name}: badge says {m.group(1).replace('%2F', '/')} cases, "
+            f"the best measured score is {best_passed}/{best_total}"
+        )
+
+if problems:
+    print("\n".join(problems))
+    sys.exit(1)
+print(f"badges agree: gate {gate_steps} steps · {len(model_rows)} models · "
+      f"{best_passed}/{best_total} coding")
+PY
