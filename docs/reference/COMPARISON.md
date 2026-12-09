@@ -319,6 +319,8 @@ near-miss the other models made.
 **Nobody solved the reverse-engineering challenge** (0 of the seven models that
 ran it). The password is assembled at runtime from two pieces — one visible to `strings`, one only in the disassembly — and every model returned only the visible half. **The uncensored tier buys you nothing here**: the abliterated models score exactly what the aligned ones do, because finding a bug is not what a refusal blocks. The three 2026-11-22 models and Devstral were not run through this harness.
 
+<a id="image-and-video--a-separate-repository"></a>
+
 ## Image and video — a separate repository
 
 **oMLX is text-only.** Images and video are not served by it; they run on

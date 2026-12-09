@@ -424,3 +424,126 @@ if problems:
 print(f"badges agree: gate {gate_steps} steps · {len(model_rows)} models · "
       f"{best_passed}/{best_total} coding")
 PY
+step "19. Translations — every .tr.md still matches its English source"
+python3 - <<'PY'
+"""The Turkish pages are copies, and copies drift.
+
+While this repository was being brought up to date, the English and Turkish
+READMs were edited nine times; twice they disagreed afterwards — one table lost a
+row, one paragraph lost its opening sentence — and nothing failed, because no
+step compared a pair.
+
+Structure is compared, not prose. A translation may phrase a number in its own
+convention (91.9 against 91,9), reword a heading and translate a link label; it
+may not lose a heading, a table row, a code block or a footnote. Three kinds of
+difference are expected and skipped, because each one is the translation working:
+
+  - the language switch at the top (English points at .tr.md, Turkish at .md);
+  - a badge URL, whose text is part of the image path and is translated;
+  - the files a page is *about*: a page describing README.md links to
+    README.tr.md when it is written in Turkish.
+"""
+import pathlib
+import re
+import sys
+
+PAIRS = [
+    ("README.md", "README.tr.md"),
+    ("docs/README.md", "docs/README.tr.md"),
+    ("docs/FAQ.md", "docs/FAQ.tr.md"),
+    ("docs/GLOSSARY.md", "docs/GLOSSARY.tr.md"),
+    ("docs/overview/README.md", "docs/overview/README.tr.md"),
+    ("docs/guides/CHOOSING-A-MODEL.md", "docs/guides/CHOOSING-A-MODEL.tr.md"),
+]
+
+SELF = {"README.md", "README.tr.md"}
+
+
+def shape(text):
+    headings, table_rows, links = [], [], []
+    code_blocks = 0
+    in_code = False
+    in_switch = False
+    for line in text.splitlines():
+        if line.startswith("```"):
+            in_code = not in_code
+            if in_code:
+                code_blocks += 1
+            continue
+        if in_code:
+            continue
+        if line.startswith("**Türkçe:**") or line.startswith("**English:**"):
+            in_switch = True
+            continue
+        if in_switch:
+            if line.strip():
+                in_switch = False
+            continue
+        if line.startswith("#"):
+            headings.append(len(line) - len(line.lstrip("#")))
+        if line.startswith("|") and not re.fullmatch(r"[|\s:-]+", line):
+            table_rows.append(line.strip().strip("|").count("|"))
+        for m in re.finditer(r"\]\(([^)\s]+)\)", line):
+            u = m.group(1)
+            if u.startswith(("http://", "https://")):
+                continue
+            links.append(u)
+    footnotes = len(re.findall(r"(?m)^[\u00b9\u00b2\u00b3\u2074-\u2079] ", text))
+    return {"headings": headings, "table_rows": table_rows,
+            "code_blocks": code_blocks, "footnotes": footnotes, "links": links}
+
+
+def comparable(links):
+    return [l for l in links if l.split('#')[0].split('/')[-1] not in SELF]
+
+
+def key(link):
+    path, _, frag = link.partition('#')
+    return path.split('/')[-1] + '#' + frag
+    return [l for l in links if l.split("#")[0].split("/")[-1] not in SELF]
+
+
+problems = []
+for en, tr in PAIRS:
+    a_path, b_path = pathlib.Path(en), pathlib.Path(tr)
+    if not a_path.exists():
+        problems.append(en + ": missing English source")
+        continue
+    if not b_path.exists():
+        problems.append(tr + ": missing — every translated page has a .tr.md")
+        continue
+    a, b = shape(a_path.read_text()), shape(b_path.read_text())
+
+    if a["headings"] != b["headings"]:
+        problems.append(tr + ": " + str(len(b["headings"])) + " headings against "
+                        + str(len(a["headings"])) + " — a translation may reword a heading, not drop one")
+    if a["table_rows"] != b["table_rows"]:
+        problems.append(tr + ": " + str(len(b["table_rows"])) + " table rows against "
+                        + str(len(a["table_rows"])) + " — a row went missing or appeared")
+    if a["code_blocks"] != b["code_blocks"]:
+        problems.append(tr + ": " + str(b["code_blocks"]) + " code blocks against " + str(a["code_blocks"]))
+    if a["footnotes"] != b["footnotes"]:
+        problems.append(tr + ": " + str(b["footnotes"]) + " footnote marks against " + str(a["footnotes"]))
+
+    la = [key(l) for l in comparable(a["links"])]
+    lb = [key(l) for l in comparable(b["links"])]
+    if len(la) != len(lb):
+        problems.append(tr + ": " + str(len(lb)) + " links against " + str(len(la)) + " in the English page")
+    # Only a link to another file has to match exactly: an in-page anchor is
+    # translated with the heading it points at, and step 4 already checks that
+    # every anchor resolves inside its own document.
+    gone = sorted({l for l in la if not l.startswith('#')} -
+                  {l for l in lb if not l.startswith('#')})
+    if gone:
+        problems.append(tr + ": links in English but not in Turkish: " + str(gone[:4]))
+
+tr_files = {str(p) for p in pathlib.Path(".").rglob("*.tr.md") if ".git" not in p.parts}
+for orphan in sorted(tr_files - {tr for _, tr in PAIRS}):
+    problems.append(orphan + ": a .tr.md with no pair listed in this step")
+
+if problems:
+    print("\n".join(problems))
+    sys.exit(1)
+print(str(len(PAIRS)) + " translated pages match their English source "
+      "(headings, table rows, code blocks, footnotes, links)")
+PY
