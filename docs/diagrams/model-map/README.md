@@ -26,10 +26,15 @@ Text only. Image and video generation do not run on oMLX, so they are not on thi
 ## Regenerating the PNGs
 
 ```sh
+python3 scripts/render/render-model-map.py
+```
+
+With no arguments it renders both themes to the committed paths. To send one
+theme somewhere else, name the page, the output and the theme:
+
+```sh
 python3 scripts/render/render-model-map.py docs/diagrams/model-map/model-map.html \
-  docs/diagrams/model-map/model-map-dark.png dark
-python3 scripts/render/render-model-map.py docs/diagrams/model-map/model-map.html \
-  docs/diagrams/model-map/model-map-light.png light
+  /tmp/model-map-dark.png dark
 ```
 
 The script needs Chromium at `/Applications/Chromium.app/Contents/MacOS/Chromium` and
