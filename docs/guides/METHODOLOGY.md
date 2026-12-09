@@ -39,7 +39,9 @@ ceiling; a 100k prompt is refused, not measured.
 4. **Average.** EN and TR averages are computed over their two reps; the model
    average is over all four.
 
-**The sweep is a smoke test, not the throughput number.** At 2–3 s answers the
+**The sweep is a smoke test, not the throughput number.** The number this record
+quotes for a model is the 400-token code-generation median, kept in the table at
+the top of [RESULTS](../reference/RESULTS.md#throughput) and in COMPARISON. At 2–3 s answers the
 wall time is dominated by load and scheduling as much as by decode, and the error
 is large enough to invert a real ordering: on 2026-12-05 and again on 2026-12-09
 the short sweep put Qwen4 **MTP off** ahead of **MTP on** (76.0 against 72.0 on

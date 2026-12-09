@@ -56,8 +56,25 @@ within a few points.
 
 ## Throughput
 
+Two numbers measure two different things, and they disagree, so both are kept.
+
+### Code generation — the throughput number
+
+400 tokens of code, three runs each, median. 2026-12-09 is the revised MTP head.
+
+| Run | MTP on | MTP off | MTP buys |
+| :--- | ---: | ---: | ---: |
+| 2026-12-05 | 82.0 | 67.0 | +22% |
+| **2026-12-09** | **91.9** | **66.9** | **+37.4%** |
+
+### EN/TR sweep — a short-answer smoke test
+
 End-to-end decode throughput, the average of an English and a Turkish prompt of
-the same length. Higher is better. Configuration is in [the appendix](#appendix).
+the same length, at `max_tokens 220`. Higher is better, but read it as a smoke
+test: at this answer length the wall time is dominated by load and scheduling, and
+the sweep has now twice put MTP **off** ahead of MTP **on** (67.0 against 82.0 on
+2026-12-05's short sweep, 76.0 against 72.0 on 2026-12-09's) while the code
+generation above runs the other way. Configuration is in [the appendix](#appendix).
 
 | # | Model | Type | EN tok/s | TR tok/s | Average | Load (s) |
 | ---: | :--- | :--- | ---: | ---: | ---: | ---: |

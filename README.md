@@ -192,6 +192,26 @@ Which model for which job, at the speed it actually ran, in one picture.
 
 ## 📊 Benchmark results
 
+Two measurements, and they answer different questions. **Code generation** is the
+throughput number this record stands on; the **EN/TR sweep** is a short-answer
+smoke test that does not resolve a draft head at all.
+
+### Code generation — the throughput number
+
+400 tokens of code, three runs each, median shown; the 2026-12-09 run is on a
+revised MTP head.
+
+| Run | MTP on (tok/s) | MTP off (tok/s) | MTP buys |
+| :--- | ---: | ---: | ---: |
+| 2026-12-05 | 82.0 | 67.0 | +22% |
+| **2026-12-09** | **91.9** | **66.9** | **+37.4%** |
+
+Greedy output is byte-identical with the head on and off (4/4 prompts), so the
+draft changes speed and nothing else. Raw runs:
+[`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md).
+
+### EN/TR sweep — a short-answer smoke test
+
 **Sorted by average speed, fastest first** — the column the table is about.
 
 **Method:** each model is unloaded, then loaded on demand (warm-up), then asked the
