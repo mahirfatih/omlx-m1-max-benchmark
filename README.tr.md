@@ -33,6 +33,16 @@ izlenebilir.
 > (9,0 s); açmadan önce neye bakmalı, [PROFILES.md](docs/reference/PROFILES.md#trust-remote-code--what-the-switch-actually-does)
 > sayfasında.
 >
+> **Qwen4'ün MTP başlığı ilk kampanyadan sonra güncellendi.** Checkpoint, HF
+> revizyonu `1818a05`'ten `b2ba2a3`'e geçti ("Update MTP weights (1207)", 2026-12-07).
+> **76 MTP tensorünün tamamı** üç shard üzerinde değişti; mimari, tensor sayısı,
+> boyutlar, dtype'lar ve MTP dışı her bayt aynı, ve checkpoint iki revizyonda da
+> **35.220.304.949 bayt**. Güncellemeyi indirmek **0,51 GB**'lık bir başlık için
+> **14,95 GB** tutuyor, çünkü tensorler üç adet ~5 GB'lık shard'a dağılmış ve
+> Hugging Face dosyaları bütün olarak indiriyor — bu bağlantıda 37 dk 30 sn.
+> Getirdiği hız [2026-12-09 raporunda](benchmarks/2026-12-09-m1max.md): kod
+> üretiminde +%37,4, greedy çıktı bayt bayt aynı.
+
 > **Her model diskte değil.** Benchmark bir kayıttır: on bir modelden altısı önceki
 > kampanyalarda ölçüldü ve sonra yer açmak için silindi. Sayılar ve koşu dosyaları
 > duruyor.

@@ -59,6 +59,13 @@ so the oMLX per-model **Trust Remote Code** switch has to be on.
   embedding** (PLE) and a **2B MTP head**. The n-gram table is what makes the
   checkpoint 33 GB: with it resident the loaded model is 37.0 GB, and the model
   card puts the table's own share at 12.8 GB.
+- **The head was revised mid-record.** The checkpoint moved from HF revision
+  `1818a05` to `b2ba2a3` ("Update MTP weights (1207)", 2026-12-07): **76 MTP
+  tensors** changed across three shards, nothing else did, and the checkpoint stayed
+  **35,220,304,949 bytes** in both revisions. Re-downloading it costs **14.95 GB** for
+  a **0.51 GB** head because the tensors sit in three ~5 GB shards and the Hub fetches
+  whole files. To upgrade, delete the snapshot and let oMLX pull the revision; the
+  model id and profiles do not change.
 - **MTP is real here.** Unlike Inkling's DSpark draft, the revised bundled head
   buys **+37.4% code-generation throughput** (91.9 vs 66.9 tok/s), measured
   2026-12-09; the first campaign measured +22% (82.0 vs 67.0). Greedy output is
