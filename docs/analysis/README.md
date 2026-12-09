@@ -53,9 +53,18 @@ single most useful finding for someone choosing a daily driver.
 
 ## What is not measured
 
-- Answer quality (correctness, helpfulness).
-- Tool-calling reliability.
-- Long-context accuracy.
-- Time-to-first-token (the axis oMLX's own claims are about).
+- **Answer quality** (correctness, helpfulness). The code benchmark scores code
+  that runs — nothing here scores prose.
+- **Tool-calling reliability.** No script exercises the tools API, so how well a
+  model sequences a call is unmeasured; the Plan Lock section recommends one
+  because the problem is visible, not because it was scored.
+- **Long-context accuracy beyond the needles.** Retrieval, conflict and
+  aggregation are scored at 6.3 k tokens; whether a model reasons over a 60 k
+  document, not just finds a fact in it, is not.
+
+Time-to-first-token **was** on this list. It has since been measured — see the
+Time to first token section of [RESULTS](../reference/RESULTS.md), three runs per
+length from 8k to 60k — so it is the one gap this page used to report that is now
+closed.
 
 A throughput number is a speed limit, not a review.
