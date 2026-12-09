@@ -135,11 +135,6 @@ The model is asked for a solution to a problem, the code block is extracted,
 | :--- | ---: | ---: | ---: |
 | `Qwen4-35B-A3B-oQ4e-mtp` (MTP on) | **56/56** (100%) | 5/5 | 2.6 |
 | `Qwen4-35B-A3B-oQ4e-mtp` (MTP off) | **56/56** (100%) | 5/5 | 2.5 |
-
-The 2026-12-09 re-run of the MTP-on profile scored **55/56** on its first pass
-(`p05` 11/12) and **12/12** on two immediate retries, so the row above stays
-56/56 and the miss is recorded as a flaky case, not a regression. The same run's
-MTP-off profile was 56/56 first pass.
 | `Qwen3.6-35B-A3B-4bit` | **56/56** (100%) | 5/5 | 2.9 |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | **56/56** (100%) | 5/5 | 3.1 |
 | `Ornith-1.5-35B-A3B` | **56/56** (100%) | 5/5 | 2.9 |
@@ -160,6 +155,24 @@ solutions live in [`problems/`](../../problems/). Qwen3-Coder lost a case on
 never defined `find_median` or `word_break` at all. **Inkling never defines
 `find_median`** either, which is why it is 46/46 rather than 56/56 — the same
 failure, for the same reason.
+
+**The 2026-12-09 re-run.** The MTP-on profile scored **55/56** on its first pass (`p05` 11/12) and
+**12/12** on two immediate retries — a flaky case, not a regression, so the row
+stays 56/56 — and took **1.9 s** per answer against the 2.6 s column, which is
+the 2026-12-05 figure. The MTP-off control was 56/56 first pass at **2.4 s**.
+Per-problem timings:
+
+| Problem | MTP on (s) | MTP off (s) |
+| :--- | ---: | ---: |
+| p01 two-sum | **0.8** | 1.2 |
+| p02 LIS | 1.4 | **1.3** |
+| p03 median | **3.7** | 5.2 |
+| p04 intervals | **1.8** | 2.0 |
+| p05 word-break | **1.7** | 2.3 |
+
+MTP wins four of the five, but every answer here is a couple of seconds long —
+short enough that load and scheduling still dominate. That is why the throughput
+table, not this column, is where MTP's +37% lives.
 
 **MTP changes the ranking, so do not leave it off.** Qwen4 with its draft head
 disabled writes code at **66.9 tok/s** — slower than Qwen3.6-35B's **73.4** — and
