@@ -1,5 +1,7 @@
 # Choosing a model
 
+**Türkçe:** [TR](CHOOSING-A-MODEL.tr.md)
+
 > Every number on this page was measured against the bare oMLX API: no MCP server,
 > Context Shrink or Plan Lock in the path, one request at a time. Both tools are
 > recommendations for running these models as agents, not part of the measurement

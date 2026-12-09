@@ -32,6 +32,7 @@ model and no network.
 | 16 | `mmdc` over every `mermaid` block | an unclosed diagram, or one that no longer renders |
 | 17 | the model map and both PNGs | a poster link or size that disagrees with the HTML, or a PNG that is not 2000 px wide |
 | 18 | the README badges | a shield URL that disagrees with `test.sh`, `reference/models.json` or the code scores |
+| 19 | every `*.tr.md` against its English source | a translation that lost a heading, a table row, a code block, a footnote or a link |
 
 ## What is deliberately **not** here
 

@@ -1,0 +1,41 @@
+# `docs/overview/` — ne ölçüldü
+
+Benchmark'ın tek sayfası, ve sayıları okumak için gereken arka plan.
+
+- [`README.md`](README.md) — makine, yöntem, asıl sonuç.
+- [`BACKGROUND.md`](BACKGROUND.md) — oMLX nedir, ve ölçümler neden böyle görünüyor.
+
+## Tek paragraflık hâli
+
+On bir yerel LLM — yedi 4-bit MLX build'i, iki 8-bit ve iki oQ karışık
+hassasiyette — [oMLX](https://omlx.ai) **0.8.5** (2026-11-22 kampanyası için
+0.8.2, 2026-11-11 için 0.7.3) ile, **macOS 27.2.1** çalışan **Apple M1 Max
+64 GB** birleşik bellekte servis edildi. Her model boşaltıldı, istek üzerine
+yüklendi, ısındırıldı, sonra aynı İngilizce ve Türkçe prompt iki kez soruldu. Hız
+`completion_tokens / geçen süre` olarak hesaplandı. Standart taramada en hızlı
+model **Qwen3.6-35B-A3B** idi (**73,4 tok/s** ortalama);
+**Qwen4-35B-A3B-oQ4e-mtp** kodu daha da hızlı yazıyor (**91,9 tok/s**, MTP açık,
+2026-12-09'da yeniden ölçüldü), ve en yavaşı **Devstral-Small-2**
+(**12,4 tok/s**). Tüm sayılar [`../reference/RESULTS.md`](../reference/RESULTS.md)
+içinde.
+
+## Bu neden var
+
+Depoyu iki soru hareket ettiriyor:
+
+1. **Tek bir Apple M1 Max, 35B sınıfı bir MoE modelde, ayarlı bir sunucuyla
+   gerçekte ne kadar hızlı?** Asıl cevap — hızlı MoE modeller için ~60–73 tok/s —
+   yerel ajan kodlamayı bu donanımda pratik kılan şey.
+2. **Yerel kurulu modellerden hangileri süzgeçsiz, ve hangi yöntemle?**
+   Birkaçı abliterated ("heretic") build. Depo bu sınıflandırmayı kaynak
+   kanıtıyla [`../reference/MODELS.md`](../reference/MODELS.md) içinde belgeliyor.
+
+## Bu ne değil
+
+- **Model kalitesi sıralaması değil.** Hız, akıl yürütme, kodlama ya da talimat
+  takibi kalitesi hakkında hiçbir şey söylemez.
+- **Bulut API'leri ya da başka donanımlarla karşılaştırma değil.** Her sayı tek
+  makine, tek sunucu sürümü, tek prompt çifti.
+- **Başka Apple yongaları için ayar rehberi değil.** M1 Max ~400 GB/s bellek bant
+  genişliğine sahip; M3 Ultra bunun katlarıdır, yani göreli sıralama korunabilir
+  ama mutlak sayılar korunmaz.

@@ -44,6 +44,8 @@ abliterated), and introduced two new oMLX engine types:
   bundled **DSpark** Lightning-MTP draft (`mtp.safetensors`). It is the only model
   here that cannot fully suppress its reasoning trace.
 
+<a id="details--qwen4-35b-a3b"></a>
+
 ### Details — Qwen4-35B-A3B
 
 `Qwen4-35B-A3B-oQ4e-mtp` is the **2026-12-05** model, re-measured on **2026-12-09**

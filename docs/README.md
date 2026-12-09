@@ -1,5 +1,7 @@
 # docs
 
+**Türkçe:** [TR](README.tr.md)
+
 A map of the documents in this repository. The top-level
 [`README.md`](../README.md) is the quick tour; start here when you want the
 detail behind a number, a rule or a decision. Each folder answers one question —

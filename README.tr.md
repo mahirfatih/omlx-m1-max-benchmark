@@ -5,7 +5,7 @@
 ![oMLX](https://img.shields.io/badge/oMLX-0.8.5-blue)
 ![Modeller](https://img.shields.io/badge/models-11-purple)
 ![Kod](https://img.shields.io/badge/coding-56%2F56%20case-brightgreen)
-![Test kapısı](https://img.shields.io/badge/gate-20%20check-brightgreen)
+![Test kapısı](https://img.shields.io/badge/gate-21%20check-brightgreen)
 ![Lisans](https://img.shields.io/badge/license-MIT-green)
 
 | 🧠 Modeller | ⚡ En hızlı | 💻 Kodlama | 🚫 Süzgeçsiz |
@@ -424,9 +424,11 @@ onlar da aynı koşullarda çalışıyor.
 | Context penceresi | 65536 | 65536 | 65536 | 65536 |
 | Max tokens | **4096** | 2048 | 2048 | **4096** |
 | Temperature | 0.2 | 0.2 | 0.2 | 0.2 |
-| Top-p / Top-k | 0,95 / 20 | 0,95 / 20 | 0,95 / 20 | 0,95 / 20 |
+| Top-p | 0,95 | 0,95 | 0,95 | 0,95 |
+| Top-k | 20 | 20 | 20 | 20 |
 | Repetition penalty | 1,1 | 1,1 | 1,1 | 1,1 |
-| Min-p / Presence | 0,05 / 0,3 | 0,05 / 0,3 | 0,05 / 0,3 | 0,05 / 0,3 |
+| Min-p | 0,05 | 0,05 | 0,05 | 0,05 |
+| Presence penalty | 0,3 | 0,3 | 0,3 | 0,3 |
 | Thinking | kapalı | kapalı | kapalı | kapalı |
 | KV cache 4-bit | ✅ | ✅ | ✅ | ❌ (bilinçli) |
 | MTP taslağı | — | — | — | **✅ kodda +37%** |

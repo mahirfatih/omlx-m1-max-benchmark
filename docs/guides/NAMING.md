@@ -76,7 +76,7 @@ apply — the file *name* is the one deviation, kebab-case as above.
 
 The file name is kebab-case; the object keys are a data file this repository
 owns and writes in **`snake_case`**, matching the syntax shown in the
-[JSON reference](https://www.w3schools.com/js/json_syntax.asp) examples.
+[JSON reference](https://www.json.org/json-en.html) examples.
 
 ```json
 {
