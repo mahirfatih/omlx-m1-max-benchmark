@@ -82,8 +82,8 @@ documents explain what they measured.
 
 ## Start here
 
-- [`FAQ.md`](FAQ.md) — the questions this record raises, each with the page that carries the detail.
-- [`GLOSSARY.md`](GLOSSARY.md) — MoE, MTP, oQ4e, prefill, Brier: the vocabulary, one line each.
+- [`FAQ.md`](FAQ.md) · [`FAQ.tr.md`](FAQ.tr.md) — the questions this record raises, each with the page that carries the detail.
+- [`GLOSSARY.md`](GLOSSARY.md) · [`GLOSSARY.tr.md`](GLOSSARY.tr.md) — MoE, MTP, oQ4e, prefill, Brier: the vocabulary, one line each.
 
 ## Which one do I want?
 
