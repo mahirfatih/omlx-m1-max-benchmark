@@ -40,6 +40,8 @@ models run under the same conditions as the originals.
 The code-oriented profiles (`qwen3`, `glm47`, `kimi-linear`) use `max_tokens 4096`;
 the rest use 2048.
 
+<a id="trust-remote-code--what-the-switch-actually-does"></a>
+
 ### ⚠️ Trust Remote Code — what the switch actually does
 
 `trust_remote_code` is a **per-model** switch that lets the MLX loaders execute
@@ -179,6 +181,8 @@ the only one of the eleven that needs it. The
   predictable latency; enable it per-request if a task needs it.
 - **`max_tokens 4096` on `qwen3`.** Coding tasks emit whole files; chat does not,
   so the heretic profiles stay at 2048.
+
+<a id="long-prompts--context-shrink"></a>
 
 ## Long prompts — Context Shrink
 
