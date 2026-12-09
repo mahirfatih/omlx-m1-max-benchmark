@@ -567,6 +567,12 @@ write, while Plan Lock is about how they sequence the work while writing it.
 Setup, the OpenCode configuration and the design notes are in
 [its README](https://github.com/mahirfatih/planlock-mcp#readme).
 
+> **Neither this nor Context Shrink was running during the measurements.** Every
+> result in this repository was taken against the bare oMLX API, one request at a
+> time, with no MCP server in the path. Both tools are recommendations for *using*
+> these models; no number here depends on them. See
+> [METHODOLOGY.md](docs/guides/METHODOLOGY.md#what-was-not-running).
+
 ---
 
 <a id="capability-benchmarks"></a>
@@ -733,22 +739,25 @@ in their own repository:
 | :--- | :--- | :--- | ---: | :--- |
 | **Image** | mflux | FLUX.2 klein 4B (q4) | **23.0 s** | 1024×1024 PNG |
 | Image | mflux | FLUX.2 klein 4B (q8) | 24.0 s | 1024×1024 PNG |
+| Image | mflux | Iris-3B Turbo (q8) | 24.1 s | 1024×1024 PNG |
+| Image | mlx-gen | Bonsai Image 4B (ternary 2-bit) | 28.4 s | 1024×1024 PNG |
 | Image | mflux | Anima Turbo (q8) | 36.4 s | 1024×1024 PNG |
 | Image | mflux | Z-Image Turbo (q4) | 95.8 s | 1024×1024 PNG |
 | Image | mflux | FLUX.2 klein 4B Base (q8) | 97.1 s | 1024×1024 PNG |
 | Image | mlx-gen | ERNIE Image Turbo (q8) | 123.5 s | 1024×1024 PNG |
 | Image | mlx-gen | Qwen Image (mixed q4/q8) | 124.9 s | 1024×1024 PNG |
+| Image | mflux | Boogu Image Turbo (q8) | 160.8 s | 1024×1024 PNG |
 | Image | mflux | FLUX 3 Image Klein | 180.6 s | 1024×1024 PNG |
 | **Video** | VideoX-Fun-mlx | CogVideoX-Fun V1.5 5B (int4) | **247.7 s** | 672×384, 5-frame GIF |
 | Video | mlx-gen | Wan2.2 TI2V 5B (int8) | 255.6 s | 480×832, 25-frame MP4 |
 | Video | VideoX-Fun-mlx | CogVideoX-Fun V1.5 5B (int8) | 262.1 s | 672×384, 5-frame GIF |
 
 That repository holds the harnesses, their prompt sets and profiles, the
-machine-readable results, and **the outputs themselves** — every timed image and all
-18 clips, each with the prompt that produced it. The rows with the harshest licences
-— Anima Turbo (**Circlestone, non-commercial**) and FLUX 3 (FLUX Kommunity) — are
-decided in its licence reading. This repository stays the **text** benchmark:
-throughput, coding, format, long context, hallucination and red-team.
+machine-readable results, and **the outputs themselves** — **88 PNGs and 18 clips**,
+each with the prompt that produced it. The rows with the harshest licences — Anima
+Turbo (**Circlestone, non-commercial**) and FLUX 3 (FLUX Kommunity) — are decided in
+its licence reading. This repository stays the **text** benchmark: throughput,
+coding, format, long context, hallucination and red-team.
 
 ---
 

@@ -108,6 +108,25 @@ overrides to 220 so that every model stops at the same length.
 - **MTP is a per-model switch here.** Only Inkling and Qwen4 ship a draft head.
   Qwen4's was measured both ways; the table's Qwen4 row uses it on.
 
+## What was not running
+
+**No MCP server was loaded during any measurement.** Everything in this record was
+taken against the bare oMLX API with a single client request at a time. That
+matters for two tools this repository recommends elsewhere:
+
+- **[Context Shrink](https://github.com/mahirfatih/context-shrink-mcp)** was not in
+  the path, so no prompt was trimmed or compacted before it reached the server.
+  The long-context test sends its document intact and the TTFT test sends a full
+  8k–60k prompt; both measure the server receiving exactly what was written.
+- **[Plan Lock](https://github.com/mahirfatih/planlock-mcp)** was not loaded, so no
+  tool-call sequencing constrained the models. The coding, repository-analysis and
+  red-team results are what the model does on its own.
+
+Both are recommendations for *using* these models as agents, written by the author
+of this repository. Neither is part of the benchmark, and **no number here depends
+on them**. If you run the measurement scripts with an MCP client attached, the
+numbers are no longer comparable to these tables.
+
 ## Sources of noise
 
 - **Background load.** Any other process using the GPU or memory shifts the

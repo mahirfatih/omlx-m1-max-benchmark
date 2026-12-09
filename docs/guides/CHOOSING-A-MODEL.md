@@ -1,5 +1,10 @@
 # Choosing a model
 
+> Every number on this page was measured against the bare oMLX API: no MCP server,
+> Context Shrink or Plan Lock in the path, one request at a time. Both tools are
+> recommendations for running these models as agents, not part of the measurement
+> — see [METHODOLOGY](../guides/METHODOLOGY.md#what-was-not-running).
+
 Eleven models, three jobs. This is a decision aid, and every claim here is a
 measurement made on this machine — the speed, the coding cases, the long-context
 tasks, the hallucination probes and the red-team challenges all ran here, and
