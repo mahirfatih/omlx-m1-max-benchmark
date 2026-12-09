@@ -198,8 +198,9 @@ for url in (
 print("external benchmarks documented")
 PY
 
-step "12b. Time to first token — the prompt builder and the prompt size"
+step "12b. Time to first token, and the profile comparison arithmetic"
 python3 scripts/measure/ttft-test.py --selftest
+python3 scripts/measure/profile-compare.py --selftest
 
 step "13. Hallucination probe — the twin is fake and the scorer discriminates"
 python3 scripts/measure/hallucination-test.py --selftest
