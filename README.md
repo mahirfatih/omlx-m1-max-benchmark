@@ -65,7 +65,7 @@ traces to a committed run file.
 | 09 | [🔐 Plan Lock](#agent-discipline-plan-lock) | Why local agents fan out, and the fix |
 | 10 | [🔍 Capability benchmarks](#capability-benchmarks) | Repository analysis, coding, hallucination |
 | 11 | [🖼️ Generation](#image-and-video-generation) | Where images and video went |
-| 12 | [🚀 Reproducing](#reproducing) | Seven commands, in order |
+| 12 | [🚀 Reproducing](#reproducing) | Seven steps, in order, plus the MTP identity check |
 | 13 | [📂 Structure](#repository-structure) | The source tree |
 | 14 | [📚 Documentation](#documentation) | Index of every guide |
 | 15 | [🔗 Third-party](#third-party) | What this repo builds on |
@@ -807,6 +807,10 @@ python3 scripts/config/apply-profiles.py --apply   # write, with a .bak first
 ```bash
 python3 scripts/measure/benchmark.py
 ```
+
+Campaigns use three reps per language and, for Qwen4, run the MTP identity check
+afterwards — both are in
+[REPRODUCING.md](docs/guides/REPRODUCING.md#4b-prove-the-draft-head-did-not-change-the-output).
 
 ### 5. Validate multi-language code generation
 
