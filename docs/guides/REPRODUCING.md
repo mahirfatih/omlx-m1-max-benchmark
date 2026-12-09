@@ -129,6 +129,20 @@ hashes mean the head bought speed and nothing else, which is what the 2026-12-09
 campaign found on all four prompts. It needs two profiles for the same model; it
 cannot compare two different models.
 
+For the *speed* side of the same question — what one profile change is worth —
+run the three Qwen4 profiles side by side:
+
+```bash
+python3 scripts/measure/profile-compare.py \
+    --profiles qwen4-mtp,qwen4-mtp-hot,qwen4-nomtp \
+    --reps 3 --json-out /tmp/profile-compare.json
+```
+
+It prints one table per model: prose in English and Turkish, 400-token code, and
+each profile's median. The hash column tags a run, it does not compare output —
+these profiles sample, so the same profile differs between runs. Use
+`mtp-identity-test.py` above for the identity question.
+
 ## 5. Validate multi-language code generation (optional)
 
 ```bash

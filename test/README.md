@@ -25,7 +25,7 @@ model and no network.
 | 10 | [`../scripts/measure/grammar-test.py --selftest`](../scripts/measure/grammar-test.py) | a JSON validator that accepts a bad document or rejects a good one |
 | 11 | [`../scripts/measure/context-memory-test.py --selftest`](../scripts/measure/context-memory-test.py) | needles not planted, or a scorer that cannot tell them apart |
 | 12 | a data assertion over [`../docs/analysis/external-benchmarks.md`](../docs/analysis/external-benchmarks.md) | an outside benchmark credited without its licence |
-| 12b | [`../scripts/measure/ttft-test.py --selftest`](../scripts/measure/ttft-test.py) | a prompt builder that no longer reaches the length it claims |
+| 12b | [`../scripts/measure/ttft-test.py --selftest`](../scripts/measure/ttft-test.py), [`../scripts/measure/profile-compare.py --selftest`](../scripts/measure/profile-compare.py) | a prompt builder that no longer reaches the length it claims, or median/delta arithmetic that drifts |
 | 13 | [`../scripts/measure/hallucination-test.py --selftest`](../scripts/measure/hallucination-test.py) | a scorer that cannot separate a real API from a fabricated twin |
 | 14 | the 102-language corpus in [`../data/languages.json`](../data/languages.json) | a language with no genuine API, or one whose twin equals the real name |
 | 15 | [`../docs/reference/LICENSES.md`](../docs/reference/LICENSES.md) | a conditional or undeclared licence that stops being flagged |
