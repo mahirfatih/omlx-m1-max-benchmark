@@ -264,6 +264,14 @@ xychart-beta horizontal
     bar [73.4, 72.2, 71.1, 60.2, 60.1, 59.0, 42.6, 34.9, 25.4, 18.2, 12.4]
 ```
 
+**This chart is the sweep, so it is not the "fastest model" answer.** At a ~220-token
+answer Qwen3.6-35B leads and Qwen4 is second — the difference is 1.2 tok/s, which the
+run cannot resolve. The number behind the ⚡ badge at the top is the **code-generation**
+measurement, where Qwen4 is at **91.9 tok/s** and Qwen3.6, never measured on that
+longer prompt, is not in the comparison. Read this chart as "these eleven are all
+around 60–75 tok/s on short answers", and the code table above as "Qwen4 is the
+fastest at writing code".
+
 <a id="english-vs-turkish-toks"></a>
 
 ### 🌐 English vs Turkish (tok/s)

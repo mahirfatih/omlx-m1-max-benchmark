@@ -269,6 +269,13 @@ xychart-beta horizontal
     bar [73.4, 72.2, 71.1, 60.2, 60.1, 59.0, 42.6, 34.9, 25.4, 18.2, 12.4]
 ```
 
+**Bu grafik sweep'tir, yani "en hızlı model" sorusunun cevabı değildir.** ~220
+tokenlık cevapta Qwen3.6-35B önde, Qwen4 ikinci — aradaki 1,2 tok/s ölçümün
+çözebileceği bir fark değil. Üstteki ⚡ rozetinin arkasındaki sayı **kod üretimi**
+ölçümüdür: orada Qwen4 **91,9 tok/s**, ve Qwen3.6 o daha uzun promptta hiç
+ölçülmediği için kıyasta yok. Bu grafiği "on bir model kısa cevapta 60–75 tok/s
+bandında" diye okuyun, kod tablosunu ise "kod yazmada en hızlısı Qwen4" diye.
+
 <a id="i̇ngilizce-türkçe-toks"></a>
 
 ### 🌐 İngilizce / Türkçe (tok/s)
@@ -643,7 +650,9 @@ Qwen4 satırı 2026-12-09'da yeniden koşuldu: ilk geçişte **55/56** (`p05` 11
 hemen ardından iki tekrarda **12/12**; MTP kapalı kontrolü ise ilk geçişte 56/56.
 Kaçırma tekrarlanmadığı için satır 56/56 kalıyor ve
 [2026-12-09 raporunda](benchmarks/2026-12-09-m1max.md) kalıcı regresyon değil,
-**kararsız (flaky)** vaka olarak kayıtlı. ve Qwen4 aralarında en hızlısı: kod
+**kararsız (flaky)** vaka olarak kayıtlı.
+
+**Artık beş model en üst puanı paylaşıyor** ve Qwen4 aralarında en hızlısı: kod
 üretirken 91,9 tok/s ile 56/56, MTP hiçbir şey kaybetmiyor. Bir kod modeli olan
 **Devstral** istenen tüm fonksiyonları tanımladı ve 55/56 geçti.
 **GLM-4.7-Flash buradaki en zayıf kodlayıcı** (en iyi 21/46, açık sözdizimi

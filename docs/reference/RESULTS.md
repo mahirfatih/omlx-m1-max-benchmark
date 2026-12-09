@@ -80,6 +80,12 @@ xychart-beta horizontal
     bar [73.4, 72.2, 71.1, 60.2, 60.1, 59.0, 42.6, 34.9, 25.4, 18.2, 12.4]
 ```
 
+_This chart plots the sweep above, so its order is the sweep's: Qwen3.6-35B first,
+Qwen4-35B-MTP second by 1.2 tok/s. It is **not** the "fastest model" ranking — that
+is the code-generation table at the top of this section (Qwen4, 91.9 tok/s). The
+sweep cannot separate the two: a ~220-token answer spends most of its wall time in
+load and scheduling rather than decode._
+
 ```mermaid
 %%{init: {"xyChart": {"xAxis": {"labelRotation": -45, "labelFontSize": 12}}}}%%
 xychart-beta
