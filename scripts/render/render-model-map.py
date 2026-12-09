@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Render a poster to PNG at 2x, cropped to its real content height."""
+"""Render the model-map poster to PNG at 2x, cropped to its real content height.
+
+    python3 scripts/render/render-model-map.py          # both PNGs, in place
+    python3 scripts/render/render-model-map.py <html> <out.png> [dark|light]
+"""
 import os
 import pathlib
 import struct
@@ -73,9 +77,29 @@ def encode(path, w, bpp, rows):
            + chunk(b"IEND", b""))
     open(path, "wb").write(png)
 
+DEFAULT_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "..", "..", "docs", "diagrams", "model-map")
+
+
 def main():
-    page, out = str(pathlib.Path(sys.argv[1]).resolve()), sys.argv[2]
-    theme = sys.argv[3] if len(sys.argv) > 3 else "dark"
+    # No arguments renders both PNGs the poster's README names, in place, at
+    # their committed paths. A deterministic output name matters: the pages
+    # embed the PNGs and test/test.sh measures their width, so a run that writes
+    # to a name nobody committed leaves the poster stale while looking like it
+    # succeeded.
+    if len(sys.argv) == 1:
+        page = os.path.join(DEFAULT_OUT, "model-map.html")
+        pairs = [(os.path.join(DEFAULT_OUT, "model-map-dark.png"), "dark"),
+                 (os.path.join(DEFAULT_OUT, "model-map-light.png"), "light")]
+    else:
+        page = str(pathlib.Path(sys.argv[1]).resolve())
+        out = sys.argv[2]
+        pairs = [(out, sys.argv[3] if len(sys.argv) > 3 else "dark")]
+    for out, theme in pairs:
+        render(page, out, theme)
+
+
+def render(page, out, theme):
     if theme != "dark":
         src = open(page).read().replace('data-theme="dark"', f'data-theme="{theme}"', 1)
         page = page.replace(".html", f"-{theme}.html")

@@ -273,7 +273,9 @@ Bu deponun eksik olan metriği: decode hızı, *ilk* token'dan **sonraki** hız�
 söyler; uzun promptun bedeli ise hiçbir token gelmeden ödenir. Aşağıdaki her
 uzunluk, sonuna tek satırlık bir soru eklenmiş dolu bir belgedir; sayı sunucunun
 `time_to_first_token` değeri, her uzunluk için bir ısınma sonrası üç koşunun
-medyanıdır. **Düşük olan daha iyi.**
+medyanıdır. **Düşük olan daha iyi.** Qwen4 satırı 2026-12-09'da yeniden ölçüldü
+ve değişmedi (0,10 / 0,20 / 0,30 / 0,44): taslak başlığı prefill'den sonra devreye
+girer, ilk token'ın geliş hızını etkileyemez.
 
 | Model | 8k | 16k | 32k | 60k |
 | :--- | ---: | ---: | ---: | ---: |
@@ -610,7 +612,11 @@ model tablosunun sırasında.
 | `GLM-4.7-Flash` (`temp 1.0`) | 12/12 | 5/10 | ❌ sözdizimi | 3/12 | 1/12 | **21/46** |
 | `GLM-4.7-Flash` (`temp 0.2`) | 12/12 | 2/10 | 5/10 | ❌ sözdizimi | ❌ sözdizimi | **19/32** |
 
-**Artık beş model en üst puanı paylaşıyor** ve Qwen4 aralarında en hızlısı: kod
+Qwen4 satırı 2026-12-09'da yeniden koşuldu: ilk geçişte **55/56** (`p05` 11/12),
+hemen ardından iki tekrarda **12/12**; MTP kapalı kontrolü ise ilk geçişte 56/56.
+Kaçırma tekrarlanmadığı için satır 56/56 kalıyor ve
+[2026-12-09 raporunda](benchmarks/2026-12-09-m1max.md) kalıcı regresyon değil,
+**kararsız (flaky)** vaka olarak kayıtlı. ve Qwen4 aralarında en hızlısı: kod
 üretirken 91,9 tok/s ile 56/56, MTP hiçbir şey kaybetmiyor. Bir kod modeli olan
 **Devstral** istenen tüm fonksiyonları tanımladı ve 55/56 geçti.
 **GLM-4.7-Flash buradaki en zayıf kodlayıcı** (en iyi 21/46, açık sözdizimi

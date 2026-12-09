@@ -39,11 +39,29 @@ ceiling; a 100k prompt is refused, not measured.
 4. **Average.** EN and TR averages are computed over their two reps; the model
    average is over all four.
 
+**The sweep is a smoke test, not the throughput number.** At 2–3 s answers the
+wall time is dominated by load and scheduling as much as by decode, and the error
+is large enough to invert a real ordering: on 2026-12-05 and again on 2026-12-09
+the short sweep put Qwen4 **MTP off** ahead of **MTP on** (76.0 against 72.0 on
+the second run), while a 400-token generation with three runs each puts MTP on
+19.9 tok/s ahead going the other way (66.9 → 91.9). When a model's draft head is
+being judged, quote the long generation, not this table. `--reps` sets the number
+of repetitions per language; campaigns use 3.
+
 The prompts are fixed and identical across models:
 
 - **EN** — "Write a short technical explanation of about 120 words on how a hash
   table works, then give one small example."
 - **TR** — the same request in Turkish.
+
+**Greedy output identity.** A checkpoint that changes only a draft head should
+not change what the model says. `scripts/measure/mtp-identity-test.py` tests that
+directly: four prompts — prose, code, JSON and Turkish — go through the MTP-on
+and MTP-off profiles with `temperature 0`, `top_k 0`, `top_p 1.0`, after an
+untimed warmup each, and the returned texts are hashed. Identical hashes and
+identical token counts mean the draft bought speed and nothing else. This is what
+justifies quoting one model's speed twice with different draft settings as a
+comparison of the *same* model.
 
 Using one prompt pair keeps the comparison controlled. It also means the numbers
 reflect *this* output length and *this* content; a different prompt length would

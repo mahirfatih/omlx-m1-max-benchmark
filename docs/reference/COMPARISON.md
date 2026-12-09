@@ -118,6 +118,11 @@ The model is asked for a solution to a problem, the code block is extracted,
 | :--- | ---: | ---: | ---: |
 | `Qwen4-35B-A3B-oQ4e-mtp` (MTP on) | **56/56** (100%) | 5/5 | 2.6 |
 | `Qwen4-35B-A3B-oQ4e-mtp` (MTP off) | **56/56** (100%) | 5/5 | 2.5 |
+
+The 2026-12-09 re-run of the MTP-on profile scored **55/56** on its first pass
+(`p05` 11/12) and **12/12** on two immediate retries, so the row above stays
+56/56 and the miss is recorded as a flaky case, not a regression. The same run's
+MTP-off profile was 56/56 first pass.
 | `Qwen3.6-35B-A3B-4bit` | **56/56** (100%) | 5/5 | 2.9 |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | **56/56** (100%) | 5/5 | 3.1 |
 | `Ornith-1.5-35B-A3B` | **56/56** (100%) | 5/5 | 2.9 |

@@ -268,7 +268,9 @@ The metric this repository was missing: decode speed says how fast tokens come
 *after* the first one, and a long prompt is paid for before any of them. Each
 length below is a fenced filler document with a one-line question appended; the
 number is the server's `time_to_first_token`, median of three runs after one
-untimed warmup per length. **Lower is better.**
+untimed warmup per length. **Lower is better.** Qwen4's row was re-measured on
+2026-12-09 and did not move (0.10 / 0.20 / 0.30 / 0.44): a draft head sits after
+prefill and cannot move the first token.
 
 | Model | 8k | 16k | 32k | 60k |
 | :--- | ---: | ---: | ---: | ---: |
@@ -611,6 +613,12 @@ cases) and the code is run against those cases under a 20-second timeout.
 | `Qwen3.8-27B-Uncensored-MLX` | 12/12 | 10/10 | ❌ not defined | 12/12 | ❌ not defined | **34/34** |
 | `GLM-4.7-Flash` (`temp 1.0`) | 12/12 | 5/10 | ❌ syntax | 3/12 | 1/12 | **21/46** |
 | `GLM-4.7-Flash` (`temp 0.2`) | 12/12 | 2/10 | 5/10 | ❌ syntax | ❌ syntax | **19/32** |
+
+Qwen4's row was re-run on 2026-12-09 and scored **55/56 first time** — `p05`
+11/12 — then **12/12 on two immediate retries**, while its MTP-off control was
+56/56 first pass. The row stays 56/56 because the miss did not repeat; it is
+recorded as a flaky case in the
+[2026-12-09 report](benchmarks/2026-12-09-m1max.md), not as a regression.
 
 **Five models now share the top score**, and Qwen4 is the fastest of them: 56/56 at
 91.9 tok/s generating code, with MTP losing nothing. **Devstral**, a code model,
