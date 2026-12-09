@@ -21,6 +21,7 @@ ALL_MODELS = [
     "GLM-4.7-Flash-8bit",
     "Kimi-Linear-48B-A3B-Instruct-4bit",
     "Inkling-2-Mini-oQ4e-mtp",
+    "Qwen4-35B-A3B-oQ4e-mtp",
 ]
 
 # model id : profile, in the README order (fastest first).
@@ -36,6 +37,8 @@ DEFAULT_TARGETS = [
 ap = argparse.ArgumentParser(description="Decode throughput (tok/s) in EN and TR, two reps each.")
 ap.add_argument("--models", default="", help="comma-separated id:profile list (default: the built-in model list)")
 ap.add_argument("--out", default="", help="write the report to this path (default: ~/Desktop)")
+ap.add_argument("--reps", type=int, default=2,
+                help="reps per language (default 2; campaigns use 3)")
 args = ap.parse_args()
 
 TARGETS = (
@@ -106,7 +109,7 @@ for model, prof in TARGETS:
     print(f"  yukleme/isindirma: {load_t:.1f}s", flush=True)
     row = {"model": model, "prof": prof, "load_s": load_t, "EN": [], "TR": [], "err": None}
     for lang, prompt in PROMPTS.items():
-        for rep in range(2):
+        for rep in range(args.reps):
             try:
                 elapsed, ct, txt = call(model, prompt)
                 tps = ct / elapsed if elapsed > 0 else 0
@@ -146,7 +149,7 @@ lines.append("# oMLX Model Hız Testi (token akışı)\n")
 lines.append(f"- **Tarih:** {now}")
 lines.append(f"- **Donanım:** {chip}, {ram} GB RAM")
 lines.append("- **Sunucu:** oMLX (`127.0.0.1:8000`)")
-lines.append("- **Yöntem:** Her model tek tek yüklendi; İngilizce ve Türkçe prompt, her dil **2 kez** çalıştırıldı. Hız = `completion_tokens / geçen süre` (tok/s). Önce model boşaltıldı, sonra ısındırma + ölçüm.")
+lines.append(f"- **Yöntem:** Her model tek tek yüklendi; İngilizce ve Türkçe prompt, her dil **{args.reps} kez** çalıştırıldı. Hız = `completion_tokens / geçen süre` (tok/s). Önce model boşaltıldı, sonra ısındırma + ölçüm.")
 lines.append("- **Ayarlar:** ctx 65536, temp 0.2, max_tokens 220, thinking kapalı, KV 4-bit\n")
 lines.append("## Sıralama (en hızlıdan en yavaşa)\n")
 lines.append("| # | Model | Profil | EN tok/s | TR tok/s | Ortalama tok/s | Yükleme (s) |")

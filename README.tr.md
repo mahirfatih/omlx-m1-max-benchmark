@@ -10,7 +10,7 @@
 
 | 🧠 Modeller | ⚡ En hızlı | 💻 Kodlama | 🚫 Süzgeçsiz |
 | :---: | :---: | :---: | :---: |
-| 11 yerel LLM, hepsi 4-bit/8-bit/oQ | **82,0 tok/s** — Qwen4, kod + MTP | **56/56** vaka, beş model berabere | 3 heretic / abliterated build |
+| 11 yerel LLM, hepsi 4-bit/8-bit/oQ | **91,9 tok/s** — Qwen4, kod + MTP | **56/56** vaka, beş model berabere | 3 heretic / abliterated build |
 
 > **Burada yeni misin?** [Genel bakışı oku](#genel-bakış) · [Model seç](./docs/guides/CHOOSING-A-MODEL.md) · [Bir koşuyu çoğalt](#çoğaltma) · [Dokümanlara bak](./docs/README.md)
 
@@ -219,9 +219,10 @@ Ayarlar: `ctx 65536`, `temp 0.2`, `max_tokens 220`, thinking kapalı.
 
 ¹ Qwen4 diğerleriyle **aynı EN/TR taramasıdır** (her dil için üç tekrar, medyan);
 MTP kapalıyken 65,4 EN / 66,4 TR. **Kod yazımı** hızı daha da yüksek: MTP açık
-**82,0 tok/s**, kapalı 67,0 (**+22%**); Inkling'in taslağı ise hiçbir kazanç
-sağlamadı. Model **Trust Remote Code** gerektirir. Kampanya:
-[`benchmarks/2026-12-05-m1max.md`](benchmarks/2026-12-05-m1max.md).
+**91,9 tok/s**, kapalı 66,9 (**+37,4%**); Inkling'in taslağı ise hiçbir kazanç
+sağlamadı. Model **Trust Remote Code** gerektirir. MTP başlığı güncellenerek
+yeniden ölçüldü: [`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md);
+ilk kampanya: [`benchmarks/2026-12-05-m1max.md`](benchmarks/2026-12-05-m1max.md).
 
 Satır 1–4, 6 ve 9 orijinal 2026-11-11 taramasıdır
 (bkz. [`benchmarks/2026-11-11-m1max.md`](benchmarks/2026-11-11-m1max.md)); satır 11
@@ -286,7 +287,7 @@ Gerçek tavan 60k, ve 60k'da ilk token modele göre **0,20 sn ile 2,57 sn** aras
 geliyor.
 
 **Decode hızı ile ilk-token hızı farklı sıralanıyor.** Qwen4 kodu en hızlı yazan
-model (82,0 tok/s) ama burada ancak dördüncü; Qwen3.6-35B 60k'da ilk token'ı yarı
+model (91,9 tok/s) ama burada ancak dördüncü; Qwen3.6-35B 60k'da ilk token'ı yarı
 sürede veriyor (0,20 sn'ye karşı 0,44 sn). Gemma diğer yönde uç örnek: 60k'da ilk
 token 2,57 sn, üstelik yüklemesi de 9 s sürüyor. İş "uzun bir belgeyi modele ver ve
 bekle" ise prefill, saniyedeki token sayısından daha önemli.
@@ -385,7 +386,7 @@ onlar da aynı koşullarda çalışıyor.
 | Min-p / Presence | 0,05 / 0,3 | 0,05 / 0,3 | 0,05 / 0,3 | 0,05 / 0,3 |
 | Thinking | kapalı | kapalı | kapalı | kapalı |
 | KV cache 4-bit | ✅ | ✅ | ✅ | ❌ (bilinçli) |
-| MTP taslağı | — | — | — | **✅ kodda +22%** |
+| MTP taslağı | — | — | — | **✅ kodda +37%** |
 | Trust Remote Code | kapalı | kapalı | kapalı | **açık** |
 
 Yeni model-özel profiller bu temeli klonlar (`glm47` ve `kimi-linear`
@@ -402,9 +403,9 @@ profilleriyle gelir. Üçü de **KV sıkıştırma kapalı** ve **Trust Remote C
 
 | Profil | Temperature | MTP | KV 4-bit | Ölçülen |
 | :--- | ---: | :---: | :---: | :--- |
-| `qwen4-mtp` | 0.2 | ✅ | ❌ | **kod 56/56, kod üretiminde 82,0 tok/s, uzun bağlam 3/3, halüsinasyon %0** — çalıştırılacak olan |
+| `qwen4-mtp` | 0.2 | ✅ | ❌ | **kod 56/56, kod üretiminde 91,9 tok/s, uzun bağlam 3/3, halüsinasyon %0** — çalıştırılacak olan |
 | `qwen4-mtp-hot` | 1.0 | ✅ | ❌ | örnekleme karşılaştırması için hazırlandı; tam set 0.2'de koşturulduğu için ölçülmemiş |
-| `qwen4-nomtp` | 0.2 | ❌ | ❌ | kontrol profili: **67,0 tok/s** ile 56/56 — ölçüm için, çalıştırmak için değil |
+| `qwen4-nomtp` | 0.2 | ❌ | ❌ | kontrol profili: **66,9 tok/s** ile 56/56 — ölçüm için, çalıştırmak için değil |
 
 **Model → profil**
 
@@ -607,7 +608,7 @@ model tablosunun sırasında.
 | `GLM-4.7-Flash` (`temp 0.2`) | 12/12 | 2/10 | 5/10 | ❌ sözdizimi | ❌ sözdizimi | **19/32** |
 
 **Artık beş model en üst puanı paylaşıyor** ve Qwen4 aralarında en hızlısı: kod
-üretirken 82,0 tok/s ile 56/56, MTP hiçbir şey kaybetmiyor. Bir kod modeli olan
+üretirken 91,9 tok/s ile 56/56, MTP hiçbir şey kaybetmiyor. Bir kod modeli olan
 **Devstral** istenen tüm fonksiyonları tanımladı ve 55/56 geçti.
 **GLM-4.7-Flash buradaki en zayıf kodlayıcı** (en iyi 21/46, açık sözdizimi
 hatalarıyla) ve **Inkling `find_median`'ı hiç tanımlamıyor**, bu yüzden `p03`

@@ -25,7 +25,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 # campaign is newest, so adding a campaign does not renumber the older ones.
 REPORT = os.path.join(ROOT, "benchmarks", "2026-11-22-m1max.md")
 ARCHIVE_REPORT = os.path.join(ROOT, "benchmarks", "2026-11-11-m1max.md")
-LATEST_REPORT = os.path.join(ROOT, "benchmarks", "2026-12-05-m1max.md")
+LATEST_REPORT = os.path.join(ROOT, "benchmarks", "2026-12-09-m1max.md")
 RESULTS = os.path.join(ROOT, "reference", "results.json")
 MANIFEST = os.path.join(ROOT, "manifest.json")
 
@@ -47,7 +47,7 @@ def build():
         "report_sha256": sha256(REPORT),
         "archive_report": "benchmarks/2026-11-11-m1max.md",
         "archive_report_sha256": sha256(ARCHIVE_REPORT),
-        "latest_report": "benchmarks/2026-12-05-m1max.md",
+        "latest_report": "benchmarks/2026-12-09-m1max.md",
         "latest_report_bytes": os.path.getsize(LATEST_REPORT),
         "latest_report_sha256": sha256(LATEST_REPORT),
         "results": "reference/results.json",

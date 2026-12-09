@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-09",
+  "metric": "time_to_first_token",
+  "note": "one untimed warmup per length; median of --reps timed runs",
+  "results": [
+    {
+      "model": "Qwen4-35B-A3B-oQ4e-mtp",
+      "profile": "qwen4-mtp",
+      "lengths": [
+        {
+          "target_tokens": 8192,
+          "prompt_tokens": 8063,
+          "ttft_s": 0.1,
+          "runs": [
+            0.22,
+            0.1,
+            0.1
+          ],
+          "prefill_tok_s": 80630.0
+        },
+        {
+          "target_tokens": 16384,
+          "prompt_tokens": 16203,
+          "ttft_s": 0.2,
+          "runs": [
+            0.35,
+            0.19,
+            0.2
+          ],
+          "prefill_tok_s": 81015.0
+        },
+        {
+          "target_tokens": 32768,
+          "prompt_tokens": 32567,
+          "ttft_s": 0.3,
+          "runs": [
+            0.56,
+            0.3,
+            0.3
+          ],
+          "prefill_tok_s": 108556.7
+        },
+        {
+          "target_tokens": 60000,
+          "prompt_tokens": 60667,
+          "ttft_s": 0.44,
+          "runs": [
+            0.82,
+            0.44,
+            0.44
+          ],
+          "prefill_tok_s": 137879.5
+        }
+      ]
+    }
+  ]
+}

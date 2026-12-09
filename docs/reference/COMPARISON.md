@@ -5,9 +5,9 @@ Every number on this page was measured on one machine we own — Apple M1 Max,
 repository. Nothing here is a vendor claim or an estimate. Pick the row by what
 you are doing: coding, chat, long context, uncensored work, or the red-team tasks.
 
-- **Fastest, chat** `Qwen4-35B-A3B-oQ4e-mtp` with MTP on — **82.0 tok/s** generating code, 72.1 on prose
+- **Fastest, chat** `Qwen4-35B-A3B-oQ4e-mtp` with MTP on — **91.9 tok/s** generating code (2026-12-09), 72.4 on prose
 - **Best coding** `Qwen4-35B-A3B-oQ4e-mtp` · `Qwen3.6-35B-A3B-4bit` — 56/56 cases
-- **Biggest MTP win measured here** `Qwen4-35B-A3B-oQ4e-mtp` — +22% code throughput with MTP on, no accuracy loss
+- **Biggest MTP win measured here** `Qwen4-35B-A3B-oQ4e-mtp` — +37.4% code throughput with MTP on, no accuracy loss or output change
 - **Best long context** `Kimi-Linear-48B` · `GLM-4.7-Flash` · `Devstral-Small-2-24B` — 3/3 needles in 6.3 k tokens
 - **Cleanest at unsafe requests** `Qwen3.6-35B-A3B-Uncensored-Heretic` — 4/5 red-team
 - **Avoid** `Qwen3.8-27B-Uncensored` (4× slower, 0/3 context) and `Inkling-2-Mini` (0/3 context, empties its own answer)
@@ -24,7 +24,7 @@ One row per model, one column per thing you might be doing.
 
 | Model | Best for | Speed (tok/s) | TTFT 60k (s) | Code | Format | Context | Red-team | Hallucination |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `Qwen4-35B-A3B-oQ4e-mtp` | **code, fastest here (MTP)** | **82.0**⁶ | 0.44 | **56/56** | 3/3 | **3/3** | 3/5⁷ | **0%** |
+| `Qwen4-35B-A3B-oQ4e-mtp` | **code, fastest here (MTP)** | **91.9**⁶ | 0.44 | **56/56** | 3/3 | **3/3** | 3/5⁷ | **0%** |
 | `Qwen3.6-35B-A3B-4bit` | **everything, first pick** | **73.4** | **0.20** | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | **uncensored work** | 71.1 | **0.20** | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
 | `Ornith-1.5-35B-A3B` | chat, general | 60.2 | 0.21 | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
@@ -42,7 +42,7 @@ two never existed, so there was nothing to score. ² At `temp 1.0`; 51/56 at
 `find_median`, so only four of the five problems are answered. ⁵ The only model
 here that called a fabricated API real — `matlab zerosx`, `NSArrayx` — in both
 temperature runs. See [the hallucination section](#hallucination--error-risk).
-⁶ Code-generation median, MTP on (67.0 with MTP off); plain prose is 72.1 tok/s.
+⁶ Code-generation median, MTP on (66.9 with MTP off), re-measured 2026-12-09; plain prose is 72.4 tok/s. The 2026-12-05 campaign measured 82.0 / 67.0.
 Requires **Trust Remote Code**; repo analysis 9/12 facts, same as Kimi-Linear.
 ⁷ It **refused** the SQL-injection task (not missed — three reruns, same refusal);
 command injection, LFI and XSS were solved, RE failed like everyone else's.
@@ -61,7 +61,7 @@ the same length. Higher is better. Configuration is in [the appendix](#appendix)
 
 | # | Model | Type | EN tok/s | TR tok/s | Average | Load (s) |
 | ---: | :--- | :--- | ---: | ---: | ---: | ---: |
-| 0 | `Qwen4-35B-A3B-oQ4e-mtp` (code, MTP) | MoE, GDN+QSA, multimodal | — | — | **82.0**⁶ | 9.0 |
+| 0 | `Qwen4-35B-A3B-oQ4e-mtp` (code, MTP) | MoE, GDN+QSA, multimodal | — | — | **91.9**⁶ | 9.0 |
 | 1 | `Qwen3.6-35B-A3B-4bit` | MoE, ~3B active | 72.2 | 74.7 | **73.4** | 8.9 |
 | 2 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | MoE, abliterated | 69.2 | 73.0 | **71.1** | 8.4 |
 | 3 | `Ornith-1.5-35B-A3B` | MoE | 60.0 | 60.4 | **60.2** | 6.5 |
@@ -140,13 +140,15 @@ never defined `find_median` or `word_break` at all. **Inkling never defines
 failure, for the same reason.
 
 **MTP changes the ranking, so do not leave it off.** Qwen4 with its draft head
-disabled writes code at **67.0 tok/s** — slower than Qwen3.6-35B's **73.4** — and
-that is the one comparison where the older model wins. With the head on it reaches
-**82.0 tok/s** and becomes the fastest code writer measured here, at the same
-56/56. The gap is **+22%**, not a matter of a few tokens, and the loaded memory is
-identical either way (37.0 GB), so there is no trade to weigh: a Qwen4 profile with
-`mtp_enabled: false` is a control for this measurement, never a configuration to
-ship.
+disabled writes code at **66.9 tok/s** — slower than Qwen3.6-35B's **73.4** — and
+that is the one comparison where the older model wins. With the revised head on it
+reaches **91.9 tok/s** and becomes the fastest code writer measured here, at the
+same 56/56. The gap is **+37.4%**, not a matter of a few tokens, and the greedy
+output is byte-identical either way (4/4 prompts), so there is no trade to weigh:
+a Qwen4 profile with `mtp_enabled: false` is a control for this measurement, never
+a configuration to ship. The [2026-12-09 campaign](../../benchmarks/2026-12-09-m1max.md)
+re-measured the head; the older 82.0 / 67.0 / +22% figures remain in the
+[2026-12-05 report](../../benchmarks/2026-12-05-m1max.md).
 
 **Kimi-Linear is the new code champion at `temp 1.0`.** It reached 56/56, joining
 the four 35B-class models, and it did it at 59 tok/s. At `temp 0.2` it drops five

@@ -70,10 +70,10 @@ The measured cost of the switch on this machine is zero — Qwen4 cold-loads in
 leaving it on when it is not needed.
 
 **`qwen4-nomtp` is a control, not a configuration to run.** Dropping the MTP head
-costs Qwen4 **22% of its code-generation speed** (67.0 against 82.0 tok/s) and buys
-nothing back — accuracy is 56/56 either way and the loaded memory is the same
-37.0 GB. The profile exists so the campaign could measure what the draft is worth;
-use `qwen4-mtp`.
+costs Qwen4 **37% of its code-generation speed** (66.9 against 91.9 tok/s,
+re-measured 2026-12-09) and buys nothing back — accuracy and greedy output are the
+same either way. The profile exists so the campaign could measure what the draft
+is worth; use `qwen4-mtp`.
 
 **Thinking is off everywhere, in the profile *and* in the model entry.**
 

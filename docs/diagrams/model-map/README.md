@@ -13,7 +13,7 @@ it actually ran on this machine.
 The eleven LLMs this repository benchmarks, ordered by the job they win: default, second
 opinion, uncensored, fast coding, long context, and the one that is not worth loading.
 Bars are decode throughput in tokens per second, linear from 0 to the fastest model
-(82.0 tok/s, Qwen4 code generation). The cards underneath are what the measurement says — coding passes,
+(91.9 tok/s, Qwen4 code generation, re-measured 2026-12-09). The cards underneath are what the measurement says — coding passes,
 hallucination rate, long-context results, red team, repository analysis, and the spread
 between fastest and slowest.
 

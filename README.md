@@ -10,7 +10,7 @@
 
 | 🧠 Models | ⚡ Fastest | 💻 Coding | 🚫 Uncensored |
 | :---: | :---: | :---: | :---: |
-| 11 local LLMs, all 4-bit/8-bit/oQ | **82.0 tok/s** — Qwen4, code + MTP | **56/56** cases, five models tied | 3 heretic / abliterated builds |
+| 11 local LLMs, all 4-bit/8-bit/oQ | **91.9 tok/s** — Qwen4, code + MTP | **56/56** cases, five models tied | 3 heretic / abliterated builds |
 
 > **New here?** [Read the overview](#overview) · [Pick a model](./docs/guides/CHOOSING-A-MODEL.md) · [Reproduce a run](#reproducing) · [Browse the docs](./docs/README.md)
 
@@ -214,9 +214,10 @@ same English and Turkish prompts. Speed = `completion_tokens / wall_time`. Setti
 
 ¹ Qwen4 is the same EN/TR sweep, three reps per language, median shown; MTP off
 is 65.4 EN / 66.4 TR. Its **code-generation** throughput is higher still —
-**82.0 tok/s** with MTP on against 67.0 with it off (**+22%**), where Inkling's
-draft bought nothing. The model needs **Trust Remote Code**. Campaign:
-[`benchmarks/2026-12-05-m1max.md`](benchmarks/2026-12-05-m1max.md).
+**91.9 tok/s** with MTP on against 66.9 with it off (**+37.4%**), where Inkling's
+draft bought nothing. The model needs **Trust Remote Code**. Re-measured on a
+revised MTP head in [`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md);
+the original campaign is [`benchmarks/2026-12-05-m1max.md`](benchmarks/2026-12-05-m1max.md).
 
 Rows 1–4, 6 and 9 are the original 2026-11-11 sweep
 (see [`benchmarks/2026-11-11-m1max.md`](benchmarks/2026-11-11-m1max.md)); row 11
@@ -281,7 +282,7 @@ context length`. The 60k column is the realistic ceiling, and at 60k the first
 token lands between **0.20 s** and **2.57 s** depending on the model.
 
 **Decode speed and first-token speed rank differently.** Qwen4 writes code
-fastest (82.0 tok/s) but is only fourth here — Qwen3.6-35B answers the first
+fastest (91.9 tok/s) but is only fourth here — Qwen3.6-35B answers the first
 token in less than half the time at 60k (0.20 s against 0.44 s). Gemma is the
 outlier in the other direction: 2.57 s to the first token at 60k, on a model that
 also takes 9 s to load. If the work is "point a long document at a model and
@@ -383,7 +384,7 @@ for coding (larger output); the heretic profiles are tuned for chat. The
 | Presence penalty | 0.3 | 0.3 | 0.3 | 0.3 |
 | Thinking | off | off | off | off |
 | KV cache 4-bit | ✅ | ✅ | ✅ | ❌ (deliberate) |
-| MTP draft | — | — | — | **✅ +22% on code** |
+| MTP draft | — | — | — | **✅ +37% on code** |
 | Trust Remote Code | off | off | off | **on** |
 
 The three new per-model profiles clone that baseline (`glm47` and `kimi-linear`
@@ -400,9 +401,9 @@ draft state were measured as a set:
 
 | Profile | Temperature | MTP | KV 4-bit | Measured |
 | :--- | ---: | :---: | :---: | :--- |
-| `qwen4-mtp` | 0.2 | ✅ | ❌ | **56/56 code, 82.0 tok/s on code, 3/3 long context, 0% hallucination** — the one to run |
+| `qwen4-mtp` | 0.2 | ✅ | ❌ | **56/56 code, 91.9 tok/s on code, 3/3 long context, 0% hallucination** — the one to run |
 | `qwen4-mtp-hot` | 1.0 | ✅ | ❌ | prepared for a sampling comparison; the full suite ran at 0.2, so this one is unmeasured |
-| `qwen4-nomtp` | 0.2 | ❌ | ❌ | the control: 56/56 at **67.0 tok/s** — a measurement profile, not a configuration to ship |
+| `qwen4-nomtp` | 0.2 | ❌ | ❌ | the control: 56/56 at **66.9 tok/s** — a measurement profile, not a configuration to ship |
 
 **Model → profile**
 
@@ -609,7 +610,7 @@ cases) and the code is run against those cases under a 20-second timeout.
 | `GLM-4.7-Flash` (`temp 0.2`) | 12/12 | 2/10 | 5/10 | ❌ syntax | ❌ syntax | **19/32** |
 
 **Five models now share the top score**, and Qwen4 is the fastest of them: 56/56 at
-82.0 tok/s generating code, with MTP losing nothing. **Devstral**, a code model,
+91.9 tok/s generating code, with MTP losing nothing. **Devstral**, a code model,
 defined every function it was asked for and passed 55/56. **GLM-4.7-Flash is the
 weakest coder here** (21/46 at best, with outright syntax failures) and **Inkling
 never defines `find_median`**, so `p03` cannot run. The failures are concrete, not
