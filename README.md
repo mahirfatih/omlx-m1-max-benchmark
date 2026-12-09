@@ -12,7 +12,7 @@
 | :---: | :---: | :---: | :---: |
 | 11 local LLMs, all 4-bit/8-bit/oQ | **91.9 tok/s** — Qwen4, code + MTP | **56/56** cases, five models tied | 3 heretic / abliterated builds |
 
-> **New here?** [Read the overview](#overview) · [Pick a model](./docs/guides/CHOOSING-A-MODEL.md) · [Reproduce a run](#reproducing) · [Browse the docs](./docs/README.md)
+> **New here?** [FAQ](./docs/FAQ.md) · [Glossary](./docs/GLOSSARY.md) · [Read the overview](#overview) · [Pick a model](./docs/guides/CHOOSING-A-MODEL.md) · [Reproduce a run](#reproducing) · [Browse the docs](./docs/README.md)
 
 Token throughput, model sizes, profile tuning, coding correctness, hallucination,
 long-context memory, repository analysis and an **uncensored / heretic**

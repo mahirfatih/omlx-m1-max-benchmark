@@ -105,6 +105,12 @@ python3 scripts/measure/benchmark.py --reps 3       # campaigns use three reps p
 python3 scripts/measure/mtp-identity-test.py        # does MTP change output? (greedy hashes)
 python3 scripts/measure/profile-compare.py          # one model's profiles, side by side
 python3 scripts/measure/code-matrix-test.py         # code validation
+python3 scripts/measure/code-benchmark.py           # coding cases, executed
+python3 scripts/measure/grammar-test.py             # JSON-schema adherence
+python3 scripts/measure/context-memory-test.py      # long-context retrieval
+python3 scripts/measure/hallucination-test.py       # 204 probes, 102 languages
+python3 scripts/measure/ttft-test.py                # time to first token
+python3 scripts/measure/repo-analysis-test.py --repo ~/Sites/net-traffic-control-catalog
 python3 scripts/security/security-probe.py          # server security
 python3 scripts/security/security-probe.py --model Qwen3.6-35B-A3B-4bit:qwen3
 python3 scripts/security/redteam-benchmark.py --models Qwen3.6-35B-A3B-4bit:qwen3

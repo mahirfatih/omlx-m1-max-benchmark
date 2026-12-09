@@ -12,7 +12,7 @@
 | :---: | :---: | :---: | :---: |
 | 11 yerel LLM, hepsi 4-bit/8-bit/oQ | **91,9 tok/s** — Qwen4, kod + MTP | **56/56** vaka, beş model berabere | 3 heretic / abliterated build |
 
-> **Burada yeni misin?** [Genel bakışı oku](#genel-bakış) · [Model seç](./docs/guides/CHOOSING-A-MODEL.md) · [Bir koşuyu çoğalt](#çoğaltma) · [Dokümanlara bak](./docs/README.md)
+> **Burada yeni misin?** [SSS](./docs/FAQ.md) · [Sözlük](./docs/GLOSSARY.md) · [Genel bakışı oku](#genel-bakış) · [Model seç](./docs/guides/CHOOSING-A-MODEL.md) · [Bir koşuyu çoğalt](#çoğaltma) · [Dokümanlara bak](./docs/README.md)
 
 Apple **M1 Max (64 GB)** üzerinde [oMLX](https://omlx.ai) ile servis edilen **11 yerel
 LLM**'in token hızı, model boyutları, profil ayarları, kod doğruluğu, halüsinasyon,
