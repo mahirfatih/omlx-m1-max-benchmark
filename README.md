@@ -41,7 +41,7 @@ traces to a committed run file.
 > Hugging Face fetches whole files — 37 min 30 s on this connection. The speed it
 > bought is in the [2026-12-09 report](benchmarks/2026-12-09-m1max.md): +37.4% on
 > code generation, with byte-identical greedy output.
-
+>
 > **Not every model is still on disk.** The benchmark is a record: six of the eleven
 > were measured in earlier campaigns and have since been deleted to free space. The
 > numbers and the run files remain.
@@ -834,7 +834,8 @@ python3 scripts/measure/code-benchmark.py --models Qwen3.6-35B-A3B-4bit:qwen3
 ```
 
 > The scripts read the API key from `~/.omlx/settings.json` and write a Markdown
-> report. The offline gate is `./test/test.sh` — 18 checks, no model and no network.
+> report. The offline gate is `./test/test.sh` — every check needs no model and no
+> network.
 
 ---
 
@@ -860,7 +861,9 @@ omlx-m1-max-benchmark/
 │   ├── config/                 # health check, apply-profiles
 │   ├── analysis/               # results renderer
 │   ├── checks/                 # naming, docs-fresh
-│   └── release/                # manifest
+│   ├── release/                # manifest
+│   └── render/                 # the model-map PNGs
+├── scripts/lint.sh             # every linter, at pinned versions
 └── test/test.sh                # offline gate
 ```
 
