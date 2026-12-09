@@ -5,7 +5,7 @@
 ![oMLX](https://img.shields.io/badge/oMLX-0.8.5-blue)
 ![Modeller](https://img.shields.io/badge/models-11-purple)
 ![Kod](https://img.shields.io/badge/coding-56%2F56%20case-brightgreen)
-![Test kapısı](https://img.shields.io/badge/gate-19%20check-brightgreen)
+![Test kapısı](https://img.shields.io/badge/gate-20%20check-brightgreen)
 ![Lisans](https://img.shields.io/badge/license-MIT-green)
 
 | 🧠 Modeller | ⚡ En hızlı | 💻 Kodlama | 🚫 Süzgeçsiz |

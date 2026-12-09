@@ -22,6 +22,16 @@ model and no network.
 | 7 | a source assertion | a removed loopback / remote guard in the security tools |
 | 8 | a data assertion | the reference project [`net-traffic-control-catalog`](https://github.com/mahirfatih/net-traffic-control-catalog) being unlinked, or its analysis data going missing |
 | 9 | [`../scripts/measure/code-benchmark.py --selftest`](../scripts/measure/code-benchmark.py) | a problem whose reference solution or test cases are broken |
+| 10 | [`../scripts/measure/grammar-test.py --selftest`](../scripts/measure/grammar-test.py) | a JSON validator that accepts a bad document or rejects a good one |
+| 11 | [`../scripts/measure/context-memory-test.py --selftest`](../scripts/measure/context-memory-test.py) | needles not planted, or a scorer that cannot tell them apart |
+| 12 | a data assertion over [`../docs/analysis/external-benchmarks.md`](../docs/analysis/external-benchmarks.md) | an outside benchmark credited without its licence |
+| 12b | [`../scripts/measure/ttft-test.py --selftest`](../scripts/measure/ttft-test.py) | a prompt builder that no longer reaches the length it claims |
+| 13 | [`../scripts/measure/hallucination-test.py --selftest`](../scripts/measure/hallucination-test.py) | a scorer that cannot separate a real API from a fabricated twin |
+| 14 | the 102-language corpus in [`../data/languages.json`](../data/languages.json) | a language with no genuine API, or one whose twin equals the real name |
+| 15 | [`../docs/reference/LICENSES.md`](../docs/reference/LICENSES.md) | a conditional or undeclared licence that stops being flagged |
+| 16 | `mmdc` over every `mermaid` block | an unclosed diagram, or one that no longer renders |
+| 17 | the model map and both PNGs | a poster link or size that disagrees with the HTML, or a PNG that is not 2000 px wide |
+| 18 | the README badges | a shield URL that disagrees with `test.sh`, `reference/models.json` or the code scores |
 
 ## What is deliberately **not** here
 

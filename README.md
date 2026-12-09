@@ -5,7 +5,7 @@
 ![oMLX](https://img.shields.io/badge/oMLX-0.8.5-blue)
 ![Models](https://img.shields.io/badge/models-11-purple)
 ![Coding](https://img.shields.io/badge/coding-56%2F56%20cases-brightgreen)
-![Test gate](https://img.shields.io/badge/gate-19%20checks-brightgreen)
+![Test gate](https://img.shields.io/badge/gate-20%20checks-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 | 🧠 Models | ⚡ Fastest | 💻 Coding | 🚫 Uncensored |
