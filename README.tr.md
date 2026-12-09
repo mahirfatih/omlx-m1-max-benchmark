@@ -42,7 +42,7 @@ izlenebilir.
 > Hugging Face dosyaları bütün olarak indiriyor — bu bağlantıda 37 dk 30 sn.
 > Getirdiği hız [2026-12-09 raporunda](benchmarks/2026-12-09-m1max.md): kod
 > üretiminde +%37,4, greedy çıktı bayt bayt aynı.
-
+>
 > **Her model diskte değil.** Benchmark bir kayıttır: on bir modelden altısı önceki
 > kampanyalarda ölçüldü ve sonra yer açmak için silindi. Sayılar ve koşu dosyaları
 > duruyor.
@@ -832,7 +832,7 @@ python3 scripts/measure/code-benchmark.py --models Qwen3.6-35B-A3B-4bit:qwen3
 ```
 
 > Script'ler API anahtarını `~/.omlx/settings.json` içinden okur ve Markdown rapor
-> yazar. Çevrimdışı kapı `./test/test.sh` — 18 kontrol, model ve ağ gerekmez.
+> yazar. Çevrimdışı kapı `./test/test.sh` — her kontrol model ve ağ gerekmez.
 
 ---
 
@@ -858,7 +858,9 @@ omlx-m1-max-benchmark/
 │   ├── config/                 # sağlık kontrolü, apply-profiles
 │   ├── analysis/               # sonuç renderer'ı
 │   ├── checks/                 # adlandırma, docs tazeliği
-│   └── release/                # manifest
+│   ├── release/                # manifest
+│   └── render/                 # model map PNG'leri
+├── scripts/lint.sh             # her linter, sabitlenmiş sürümde
 └── test/test.sh                # çevrimdışı kapı
 ```
 
