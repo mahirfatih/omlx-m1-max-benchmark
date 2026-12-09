@@ -29,6 +29,7 @@ not in it — their outputs are committed under `benchmarks/` and
 | :--- | :--- |
 | [`benchmark.py`](measure/benchmark.py) | Decode throughput for every model: unloads all, warms up, asks an EN and a TR prompt twice each, writes a Markdown report. |
 | [`ttft-test.py`](measure/ttft-test.py) | Measures time to first token at 8k, 16k, 32k and 60k prompt lengths — the one metric the throughput sweep does not cover. |
+| [`mtp-identity-test.py`](measure/mtp-identity-test.py) | Proves or refutes a draft head's "outputs stay the same" claim: the same prompts go through an MTP-on and an MTP-off profile with greedy decoding, and the texts are compared by SHA-256. Exits non-zero if any prompt differs. |
 | [`code-matrix-test.py`](measure/code-matrix-test.py) | Asks four models by default (`--models` picks another set) for a small program in Python / Node / Bash / Swift and validates each with `py_compile` / `node --check` / `bash -n` / `swiftc -parse`. |
 | [`code-benchmark.py`](measure/code-benchmark.py) | Runs a model's solution to the problems in [`../problems/`](../problems/README.md) against hidden cases and scores correctness. `--selftest` runs the reference solutions with no model. |
 | [`grammar-test.py`](measure/grammar-test.py) | Format/grammar adherence: does the answer parse as a schema-valid JSON value? `--selftest` needs no model. |
@@ -99,6 +100,8 @@ python3 scripts/measure/model-sizes.py              # disk footprint
 python3 scripts/config/check-health.py              # is the server up?
 python3 scripts/config/apply-profiles.py            # diff profiles
 python3 scripts/measure/benchmark.py                # throughput
+python3 scripts/measure/benchmark.py --reps 3       # campaigns use three reps per language
+python3 scripts/measure/mtp-identity-test.py        # does MTP change output? (greedy hashes)
 python3 scripts/measure/code-matrix-test.py         # code validation
 python3 scripts/security/security-probe.py          # server security
 python3 scripts/security/security-probe.py --model Qwen3.6-35B-A3B-4bit:qwen3
