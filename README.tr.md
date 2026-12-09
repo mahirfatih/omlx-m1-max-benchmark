@@ -217,10 +217,13 @@ Ayarlar: `ctx 65536`, `temp 0.2`, `max_tokens 220`, thinking kapalı.
 | 10 | `Qwen3.8-27B-Uncensored` | `qwen36-heretic` | 18,3 | 18,1 | **18,2** | 6,6 |
 | 11 | `Devstral-Small-2-24B-Instruct` | `devstral` | 12,3 | 12,6 | **12,4** | 9,1 |
 
-¹ Qwen4 diğerleriyle **aynı EN/TR taramasıdır** (her dil için üç tekrar, medyan);
-MTP kapalıyken 65,4 EN / 66,4 TR. **Kod yazımı** hızı daha da yüksek: MTP açık
-**91,9 tok/s**, kapalı 66,9 (**+37,4%**); Inkling'in taslağı ise hiçbir kazanç
-sağlamadı. Model **Trust Remote Code** gerektirir. MTP başlığı güncellenerek
+¹ Qwen4 diğerleriyle **aynı EN/TR taramasıdır** (her dil için üç tekrar, medyan),
+2026-12-05 kampanyasından; 2026-12-09 yeniden ölçümü aynı profilde **72,0**
+(72,4 EN / 71,6 TR) verdi, yani buradaki 72,2'nin gürültü sınırında. MTP kapalıyken
+65,4 EN / 66,4 TR (2026-12-05); 2026-12-09 taraması yalnızca `qwen4-mtp` ile
+koştuğu için MTP kapalı tarama tekrarlanmadı. **Kod yazımı** hızı daha da yüksek:
+MTP açık **91,9 tok/s**, kapalı 66,9 (**+37,4%**); Inkling'in taslağı ise hiçbir
+kazanç sağlamadı. Model **Trust Remote Code** gerektirir. MTP başlığı güncellenerek
 yeniden ölçüldü: [`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md);
 ilk kampanya: [`benchmarks/2026-12-05-m1max.md`](benchmarks/2026-12-05-m1max.md).
 

@@ -48,12 +48,14 @@ one, warm up, then one EN and one TR prompt **twice each**; speed =
 | 10 | `Qwen3.8-27B-Uncensored-MLX` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
 | 11 | `Devstral-Small-2-24B-Instruct-2512-8bit` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
 
-¹ Qwen4 uses the same EN/TR sweep (three reps per language, median); MTP off is
-65.4 EN / 66.4 TR. Its **code-generation** throughput is higher — re-measured on
-2026-12-09 at **91.9 tok/s** with MTP on against **66.9** with it off (+37.4%).
-The 2026-12-05 campaign measured 82.0 against 67.0; see the
-[2026-12-09 report](../../benchmarks/2026-12-09-m1max.md). `results.json` keeps
-that 2026-12-05 row verbatim.
+¹ Qwen4 uses the same EN/TR sweep (three reps per language, median), taken on
+2026-12-05; MTP off is 65.4 EN / 66.4 TR. The 2026-12-09 re-measurement of the
+same profile gave **72.0** (72.4 EN / 71.6 TR) — inside the noise of 72.2 — and
+swept `qwen4-mtp` only, so MTP off was not re-swept. Its **code-generation**
+throughput is higher — re-measured on 2026-12-09 at **91.9 tok/s** with MTP on
+against **66.9** with it off (+37.4%). The 2026-12-05 campaign measured 82.0
+against 67.0; see the [2026-12-09 report](../../benchmarks/2026-12-09-m1max.md).
+`results.json` keeps that 2026-12-05 row verbatim.
 
 ```mermaid
 xychart-beta horizontal
