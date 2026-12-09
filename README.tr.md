@@ -880,6 +880,8 @@ hangi doküman yanıtlar.
 
 | Doküman | Neyi yanıtlar |
 | :--- | :--- |
+| [`docs/FAQ.md`](docs/FAQ.md) | Bu kaydın açtığı sorular, cevaplarıyla |
+| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | MoE, MTP, oQ4e, prefill, Brier — her biri tek satır |
 | [`docs/guides/CHOOSING-A-MODEL.md`](docs/guides/CHOOSING-A-MODEL.md) | Hangi model, hangi iş için, neden |
 | [`docs/reference/COMPARISON.md`](docs/reference/COMPARISON.md) | Her model, her göreve karşı, tek sayfada |
 | [`docs/reference/RESULTS.md`](docs/reference/RESULTS.md) | Sayılar, grafikleriyle |

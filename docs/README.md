@@ -80,10 +80,17 @@ documents explain what they measured.
 
 - [`testing/README.md`](testing/README.md) — what runs without a model and without the network.
 
+## Start here
+
+- [`FAQ.md`](FAQ.md) — the questions this record raises, each with the page that carries the detail.
+- [`GLOSSARY.md`](GLOSSARY.md) — MoE, MTP, oQ4e, prefill, Brier: the vocabulary, one line each.
+
 ## Which one do I want?
 
 | You are asking... | Read |
 | :--- | :--- |
+| "why is the headline number not in the table?" | [`FAQ.md`](FAQ.md) |
+| "what does *MTP* / *MoE* / *oQ4e* mean?" | [`GLOSSARY.md`](GLOSSARY.md) |
 | "what machine, and what did it measure?" | [`overview/README.md`](overview/README.md) |
 | "what is oMLX?" | [`overview/BACKGROUND.md`](overview/BACKGROUND.md) |
 | "what exactly is a tok/s number here?" | [`guides/METHODOLOGY.md`](guides/METHODOLOGY.md) |
