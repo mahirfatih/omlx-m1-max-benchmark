@@ -66,7 +66,7 @@ izlenebilir.
 | 09 | [🔐 Plan Lock](#ajan-disiplini-plan-lock) | Yerel ajanlar neden taşırıyor, çözümü ne |
 | 10 | [🔍 Yetenek benchmark'ları](#yetenek-benchmarkları) | Depo analizi, kod, halüsinasyon |
 | 11 | [🖼️ Üretim](#görsel-ve-video-üretimi) | Görsel ve video nereye gitti |
-| 12 | [🚀 Çoğaltma](#çoğaltma) | Yedi komut, sırasıyla |
+| 12 | [🚀 Çoğaltma](#çoğaltma) | Yedi adım, sırasıyla, artı MTP kimlik kontrolü |
 | 13 | [📂 Yapı](#depo-yapısı) | Kaynak ağacı |
 | 14 | [📚 Dokümantasyon](#dokümantasyon) | Her rehberin dizini |
 | 15 | [🔗 Üçüncü taraf](#üçüncü-taraf) | Neye dayanıyor |
@@ -805,6 +805,11 @@ python3 scripts/config/apply-profiles.py --apply   # yazar, önce .bak alır
 ```bash
 python3 scripts/measure/benchmark.py
 ```
+
+Kampanyalar her dil için üç tekrar kullanır ve Qwen4 için ardından MTP kimlik
+kontrolü çalıştırılır — ikisi de
+[REPRODUCING.md](docs/guides/REPRODUCING.md#4b-prove-the-draft-head-did-not-change-the-output)
+içinde.
 
 ### 5. Çok dilli kod üretimini doğrula
 

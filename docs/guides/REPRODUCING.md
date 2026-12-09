@@ -74,14 +74,22 @@ unloads every known model, then measures each in turn. The full Markdown report
 is written to `~/Desktop/omlx-benchmark-<timestamp>.md` and printed to the
 terminal; `--out <file>` writes it somewhere else instead.
 
-For the 2026-12-05 MTP pair — after turning **Trust Remote Code** on for that
-model — pass the control alongside it:
+For the Qwen4 MTP pair — after turning **Trust Remote Code** on for that
+model — pass the control alongside it, with the campaign's three reps per
+language:
 
 ```bash
 python3 scripts/measure/benchmark.py \
     --models Qwen4-35B-A3B-oQ4e-mtp:qwen4-mtp,Qwen4-35B-A3B-oQ4e-mtp:qwen4-nomtp \
-    --out /tmp/qwen4-throughput.md
+    --reps 3 --out /tmp/qwen4-throughput.md
 ```
+
+`--reps` defaults to 2, which is what the 2026-11-11 and 2026-11-22 sweeps used.
+Both Qwen4 campaigns (2026-12-05 and 2026-12-09) used 3 — the default two reps
+and the EN/TR split were not enough to keep the MTP ordering stable, and the
+short sweep inverted it in both campaigns anyway. Quote the 400-token
+code-generation median, not this table; the next step is how to prove the draft
+head changed nothing else.
 
 To benchmark a different set of models, pass `--models` with a comma-separated
 `<model-id>:<profile>` list. Omit it to use the built-in `DEFAULT_TARGETS` list at
@@ -99,6 +107,27 @@ python3 scripts/measure/benchmark.py \
 > measurement script — the source list is now `DEFAULT_TARGETS`, and the examples
 > in [`../../scripts/measure/README.md`](../../scripts/measure/README.md) use the
 > flags.
+
+## 4b. Prove the draft head did not change the output
+
+A checkpoint that touches only a draft head should not change what the model
+says. This is a claim you can test rather than trust: the same prompt goes
+through both profiles with greedy decoding, and the two texts are hashed.
+
+```bash
+python3 scripts/measure/mtp-identity-test.py \
+    --models Qwen4-35B-A3B-oQ4e-mtp \
+    --profiles qwen4-mtp,qwen4-nomtp \
+    --json-out /tmp/mtp-identity.json
+```
+
+Four prompts — English prose, Python, JSON and Turkish — are sent with
+`temperature 0`, `top_k 0`, `top_p 1.0`, after an untimed warmup each. The
+script prints the SHA-256 and token count for both profiles and **exits non-zero
+if any prompt differs**, so it can be a gate rather than a report. Identical
+hashes mean the head bought speed and nothing else, which is what the 2026-12-09
+campaign found on all four prompts. It needs two profiles for the same model; it
+cannot compare two different models.
 
 ## 5. Validate multi-language code generation (optional)
 
