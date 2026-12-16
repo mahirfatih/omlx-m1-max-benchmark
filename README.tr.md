@@ -2,7 +2,7 @@
 
 [![Kontroller](https://github.com/mahirfatih/omlx-m1-max-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/mahirfatih/omlx-m1-max-benchmark/actions/workflows/ci.yml)
 ![Platform](https://img.shields.io/badge/platform-Apple%20Silicon%20(arm64)-black)
-![oMLX](https://img.shields.io/badge/oMLX-0.8.5-blue)
+![oMLX](https://img.shields.io/badge/oMLX-0.8.6rc2-blue)
 ![Modeller](https://img.shields.io/badge/models-11-purple)
 ![Kod](https://img.shields.io/badge/coding-56%2F56%20case-brightgreen)
 ![Test kapısı](https://img.shields.io/badge/gate-21%20check-brightgreen)
@@ -42,6 +42,12 @@ izlenebilir.
 > Hugging Face dosyaları bütün olarak indiriyor — bu bağlantıda 37 dk 30 sn.
 > Getirdiği hız [2026-12-09 raporunda](benchmarks/2026-12-09-m1max.md): kod
 > üretiminde +%37,4, greedy çıktı bayt bayt aynı.
+>
+> **oMLX 0.8.6rc2 ölçülebilir bir değişiklik getirmedi.** 2026-12-16'da iki profil
+> sırasıyla yeniden koşuldu: MTP açık **90,4 tok/s** (altı koşunun medyanı, aralık
+> 88,9–91,2), MTP kapalı **66,7** (66,4–66,9); 0.8.5'teki 91,9 / 66,9'a karşı
+> koşu-arası gürültünün içinde. Greedy çıktı hâlâ 4/4 aynı. Ayrıntı:
+> [2026-12-16 raporu](benchmarks/2026-12-16-m1max.md).
 >
 > **Her model diskte değil.** Benchmark bir kayıttır: on bir modelden altısı önceki
 > kampanyalarda ölçüldü ve sonra yer açmak için silindi. Sayılar ve koşu dosyaları
@@ -138,7 +144,7 @@ projesinden esinlenmiştir, ancak buradaki problemler ve vakalar özgündür.
 | Yonga | **Apple M1 Max** (10 çekirdek CPU: 8P + 2E, 32 çekirdek GPU, 16 çekirdek Neural Engine) |
 | Bellek | **64 GB** birleşik |
 | İşletim sistemi | **macOS 27.2.1** (26B131), arm64 |
-| Sunucu | **oMLX 0.8.5 (4100)** — `http://127.0.0.1:8000/v1` |
+| Sunucu | **oMLX 0.8.6rc2** — `http://127.0.0.1:8000/v1` |
 | Çıkarım | MLX, **4-bit** ağırlık, **4-bit KV cache** (turboquant); Qwen4 oQ4e ile ve KV sıkıştırma kapalı çalışır |
 | Yükleme | Tembel, aynı anda tek model, 180 s boşta boşaltma |
 | Bellek koruması | tier `aggressive`, soft `0.85`, hard `0.95` |
@@ -214,16 +220,19 @@ başlığının farkını hiç çözmez.
 ### Kod üretimi — asıl hız sayısı
 
 400 token kod, her biri üç koşu, medyan gösterilir; 2026-12-09 koşusu yenilenmiş
-MTP başlığıyla.
+MTP başlığıyla, 2026-12-16 oMLX 0.8.6rc2 denetimi ise iki profil sırasıyla koştu
+(altı koşu birleştirildi).
 
 | Koşu | MTP açık (tok/s) | MTP kapalı (tok/s) | MTP kazancı |
 | :--- | ---: | ---: | ---: |
 | 2026-12-05 | 82,0 | 67,0 | +22% |
 | **2026-12-09** | **91,9** | **66,9** | **+37,4%** |
+| 2026-12-16 | 90,4 | 66,7 | +35,5% |
 
 Greedy çıktı başlık açık ve kapalıyken bayt bayt aynı (4/4 prompt), yani taslak
 yalnızca hızı değiştiriyor. Ham koşular:
-[`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md).
+[`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md) ve
+[`benchmarks/2026-12-16-m1max.md`](benchmarks/2026-12-16-m1max.md) (0.8.6rc2 denetimi).
 
 ### EN/TR taraması — kısa cevaplı duman testi
 
@@ -449,7 +458,7 @@ profilleriyle gelir. Üçü de **KV sıkıştırma kapalı** ve **Trust Remote C
 | Profil | Temperature | MTP | KV 4-bit | Ölçülen |
 | :--- | ---: | :---: | :---: | :--- |
 | `qwen4-mtp` | 0.2 | ✅ | ❌ | **kod 56/56, kod üretiminde 91,9 tok/s, uzun bağlam 3/3, halüsinasyon %0** — çalıştırılacak olan |
-| `qwen4-mtp-hot` | 1.0 | ✅ | ❌ | örnekleme karşılaştırması için hazırlandı; tam set 0.2'de koşturulduğu için ölçülmemiş |
+| `qwen4-mtp-hot` | 1.0 | ✅ | ❌ | 2026-12-16 karşılaştırmasında kod ve düzyazı için ölçüldü (kod 85,4 tok/s); tam yetenek seti 0.2'de koşturulduğu için yetenek puanı yok |
 | `qwen4-nomtp` | 0.2 | ❌ | ❌ | kontrol profili: **66,9 tok/s** ile 56/56 — ölçüm için, çalıştırmak için değil |
 
 **Model → profil**

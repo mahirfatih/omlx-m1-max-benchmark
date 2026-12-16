@@ -2,7 +2,7 @@
 
 [![Checks](https://github.com/mahirfatih/omlx-m1-max-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/mahirfatih/omlx-m1-max-benchmark/actions/workflows/ci.yml)
 ![Platform](https://img.shields.io/badge/platform-Apple%20Silicon%20(arm64)-black)
-![oMLX](https://img.shields.io/badge/oMLX-0.8.5-blue)
+![oMLX](https://img.shields.io/badge/oMLX-0.8.6rc2-blue)
 ![Models](https://img.shields.io/badge/models-11-purple)
 ![Coding](https://img.shields.io/badge/coding-56%2F56%20cases-brightgreen)
 ![Test gate](https://img.shields.io/badge/gate-21%20checks-brightgreen)
@@ -41,6 +41,12 @@ traces to a committed run file.
 > Hugging Face fetches whole files — 37 min 30 s on this connection. The speed it
 > bought is in the [2026-12-09 report](benchmarks/2026-12-09-m1max.md): +37.4% on
 > code generation, with byte-identical greedy output.
+>
+> **oMLX 0.8.6rc2 changes nothing measurable.** Re-run on 2026-12-16 in both
+> profile orders: MTP on **90.4 tok/s** (pooled median of six runs, range
+> 88.9–91.2) and MTP off **66.7** (66.4–66.9), against 91.9 / 66.9 on 0.8.5 —
+> inside run-to-run noise. Greedy output is still identical 4/4. See the
+> [2026-12-16 report](benchmarks/2026-12-16-m1max.md).
 >
 > **Not every model is still on disk.** The benchmark is a record: six of the eleven
 > were measured in earlier campaigns and have since been deleted to free space. The
@@ -139,7 +145,7 @@ though the problems and cases here are original.
 | Chip | **Apple M1 Max** (10-core CPU: 8P + 2E, 32-core GPU, 16-core Neural Engine) |
 | Memory | **64 GB** unified |
 | OS | **macOS 27.2.1** (build 26B131), arm64 |
-| Server | **oMLX 0.8.5 (4100)** — OpenAI-compatible at `http://127.0.0.1:8000/v1` |
+| Server | **oMLX 0.8.6rc2** — OpenAI-compatible at `http://127.0.0.1:8000/v1` |
 | Inference | MLX, **4-bit** weights, **4-bit KV cache** (turboquant); Qwen4 runs oQ4e with KV compression off |
 | Loading | Lazy, one model at a time, auto-unload after **180 s** idle |
 | Memory guard | tier `aggressive`, soft `0.85`, hard `0.95` |
@@ -209,16 +215,19 @@ smoke test that does not resolve a draft head at all.
 ### Code generation — the throughput number
 
 400 tokens of code, three runs each, median shown; the 2026-12-09 run is on a
-revised MTP head.
+revised MTP head, and the 2026-12-16 recheck on oMLX 0.8.6rc2 ran in both profile
+orders (six runs pooled).
 
 | Run | MTP on (tok/s) | MTP off (tok/s) | MTP buys |
 | :--- | ---: | ---: | ---: |
 | 2026-12-05 | 82.0 | 67.0 | +22% |
 | **2026-12-09** | **91.9** | **66.9** | **+37.4%** |
+| 2026-12-16 | 90.4 | 66.7 | +35.5% |
 
 Greedy output is byte-identical with the head on and off (4/4 prompts), so the
 draft changes speed and nothing else. Raw runs:
-[`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md).
+[`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md) and
+[`benchmarks/2026-12-16-m1max.md`](benchmarks/2026-12-16-m1max.md) (0.8.6rc2 recheck).
 
 ### EN/TR sweep — a short-answer smoke test
 
@@ -446,7 +455,7 @@ draft state were measured as a set:
 | Profile | Temperature | MTP | KV 4-bit | Measured |
 | :--- | ---: | :---: | :---: | :--- |
 | `qwen4-mtp` | 0.2 | ✅ | ❌ | **56/56 code, 91.9 tok/s on code, 3/3 long context, 0% hallucination** — the one to run |
-| `qwen4-mtp-hot` | 1.0 | ✅ | ❌ | prepared for a sampling comparison; the full suite ran at 0.2, so this one is unmeasured |
+| `qwen4-mtp-hot` | 1.0 | ✅ | ❌ | measured for code and prose in the 2026-12-16 comparison (85.4 tok/s code); the full capability suite ran at 0.2, so it has no capability score |
 | `qwen4-nomtp` | 0.2 | ❌ | ❌ | the control: 56/56 at **66.9 tok/s** — a measurement profile, not a configuration to ship |
 
 **Model → profile**

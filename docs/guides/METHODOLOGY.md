@@ -89,7 +89,7 @@ These match the shipped profiles except for `max_tokens`, which the benchmark
 overrides to 220 so that every model stops at the same length.
 
 > **Note — the table describes today's machine, not every run in the record.**
-> These are the settings as the server stands now (**oMLX 0.8.5**,
+> These are the settings as the server stands now (**oMLX 0.8.6rc2**,
 > `max_context_window 65536`). The 2026-11-11 campaign was measured on **oMLX
 > 0.7.3** with a **32768** window; [`../../benchmarks/2026-11-11-m1max.md`](../../benchmarks/2026-11-11-m1max.md)
 > keeps those values verbatim as that run's record and is not edited retroactively.
@@ -101,7 +101,8 @@ overrides to 220 so that every model stops at the same length.
 - **Does not vary *within a campaign*:** machine, OS, sampling settings, prompt,
   output cap, concurrency (always one request at a time). The oMLX version is
   constant inside a run but differs *between* the campaigns in this record —
-  0.7.3 for 2026-11-11, 0.8.2 for 2026-11-22, 0.8.5 for 2026-12-05 — so
+  0.7.3 for 2026-11-11, 0.8.2 for 2026-11-22, 0.8.5 for 2026-12-05 and
+  2026-12-09, 0.8.6rc2 for the 2026-12-16 recheck — so
   cross-campaign numbers are a throughput comparison, not an apples-to-apples
   re-run. Qwen4 also ran with **KV compression off**, so its row is not directly
   comparable with the 4-bit-KV rows of the earlier campaigns.
