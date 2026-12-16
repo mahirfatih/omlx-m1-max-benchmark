@@ -10,13 +10,15 @@ are preserved verbatim (Turkish, with the full settings dump) in
 [`../../benchmarks/2026-12-05-m1max.md`](../../benchmarks/2026-12-05-m1max.md)
 (Qwen4-35B-A3B-oQ4e-mtp, MTP on/off, oMLX 0.8.5) and
 [`../../benchmarks/2026-12-09-m1max.md`](../../benchmarks/2026-12-09-m1max.md)
-(the same model re-measured on the revised MTP head).
+(the same model re-measured on the revised MTP head) and
+[`../../benchmarks/2026-12-16-m1max.md`](../../benchmarks/2026-12-16-m1max.md)
+(the 0.8.6rc2 recheck: no measurable change).
 
 ## Environment
 
 | Item | Value |
 | :--- | :--- |
-| Server | oMLX `0.8.5 (4100)`, OpenAI-compatible API (the 2026-11-22 rows ran on `0.8.2`, the 2026-11-11 rows on `0.7.3`) |
+| Server | oMLX `0.8.6rc2` live on 2026-12-16; each run keeps its own version — `0.8.5 (4100)` for 2026-12-05 and 2026-12-09, `0.8.2` for 2026-11-22, `0.7.3` for 2026-11-11 |
 | Endpoint | `http://127.0.0.1:8000/v1` (loopback only) |
 | Chip | Apple M1 Max (10 cores: 8P + 2E) |
 | Memory | 64 GB unified |
@@ -30,14 +32,18 @@ are preserved verbatim (Turkish, with the full settings dump) in
 ### Code generation — the number this record stands on
 
 400 tokens of code, three runs each, median. The 2026-12-09 run is on the revised
-MTP head; the same measurement taken on 2026-12-05 is the baseline beside it.
+MTP head, the 2026-12-16 recheck on oMLX 0.8.6rc2 pools six runs from two reversed
+profile orders; the 2026-12-05 measurement is the baseline beside them.
 
 | Run | MTP on | MTP off | MTP buys |
 | :--- | ---: | ---: | ---: |
 | 2026-12-05 | 82.0 | 67.0 | +22% |
 | **2026-12-09** | **91.9** | **66.9** | **+37.4%** |
+| 2026-12-16 | 90.4 | 66.7 | +35.5% |
 
 Raw: [`../../reference/2026-12-09/code-throughput-400tok.json`](../../reference/2026-12-09/code-throughput-400tok.json).
+The 2026-12-16 recheck is [`../../reference/2026-12-16/`](../../reference/2026-12-16/):
+90.4 and 66.7 pooled, greedy identity 4/4, all hashes matching 2026-12-09.
 
 ### EN/TR sweep — a short-answer smoke test
 

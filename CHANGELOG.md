@@ -8,6 +8,31 @@ and no version number, because nothing is published or installed from here. The
 earlier entries were added after their campaign had already been recorded; their
 dates are unchanged.
 
+## [2026-12-16] — Qwen4 re-checked on oMLX 0.8.6rc2: no measurable speed change
+
+### Measured — the server update did not move Qwen4
+
+- Re-ran the 400-token code generation and EN/TR prose prompts on **oMLX
+  0.8.6rc2**, in two passes with the profile order reversed: **90.4 tok/s MTP
+  on** (pooled median of six runs, range 86.9–93.2) against 91.9 on 0.8.5, and
+  **66.7 MTP off** against 66.9. Both differences are inside run-to-run noise;
+  **MTP still buys +35.5%** on code.
+- `qwen4-mtp-hot` was measured in the same run (85.4 tok/s code median) but its
+  spread is wide at temperature 1.0, and the full capability suite still ran at
+  0.2.
+- **Greedy output identity still 4/4.** Every SHA-256 and token count matches
+  the 2026-12-09 file byte for byte.
+- New report `benchmarks/2026-12-16-m1max.md` and three raw files under
+  `reference/2026-12-16/`: `profile-compare-order-a.json`,
+  `profile-compare-order-b.json` and `mtp-identity.json`.
+
+### Changed — the record names the live server version
+
+- README (EN + TR) badge and server row, RESULTS, COMPARISON, METHODOLOGY,
+  BACKGROUND, the overview pages and the security README now cite **oMLX
+  0.8.6rc2** as the live server; every earlier campaign keeps the version it was
+  measured on. The manifest's `latest_report` now pins the 2026-12-16 report.
+
 ## [2026-12-09] — Qwen4 re-measured: a new MTP head, and proof the output did not change
 
 ### Added — a second campaign on the revised MTP head

@@ -10,13 +10,14 @@ in [`../docs/reference/RESULTS.md`](../docs/reference/RESULTS.md) and
 | [`2026-11-22-m1max.md`](2026-11-22-m1max.md) | `scripts/measure/benchmark.py` | The three-model campaign (Kimi-Linear, GLM, Inkling) at two temperatures with Inkling MTP on/off, plus its code, grammar, long-context, repository-analysis and hallucination results |
 | [`2026-12-05-m1max.md`](2026-12-05-m1max.md) | `scripts/measure/benchmark.py` and direct three-run timing | Qwen4-35B-A3B-oQ4e-mtp with MTP on and off: why its short sweep is noise, the three-run code-generation medians (+22% with MTP), memory, Trust Remote Code, and the full capability set |
 | [`2026-12-09-m1max.md`](2026-12-09-m1max.md) | `scripts/measure/benchmark.py` and direct three-run timing | Qwen4 re-measured on revision `b2ba2a3`: 91.9 vs 66.9 tok/s on 400-token code (+37.4%), greedy output identity 4/4, and a second short sweep that again inverted the MTP order |
+| [`2026-12-16-m1max.md`](2026-12-16-m1max.md) | `scripts/measure/profile-compare.py` and `mtp-identity-test.py` | Qwen4 re-checked on oMLX 0.8.6rc2 in two profile orders: 90.4 vs 66.7 tok/s on 400-token code (+35.5%), no measurable change against 0.8.5, greedy identity still 4/4 |
 
 > **Note — which report is current.** Each file is dated history, kept as it was
-> written. `manifest.json` hashes all four byte-for-byte: `2026-11-22-m1max.md`
-> under `report` and `2026-11-11-m1max.md` under `archive_report` — the two keys
-> earlier releases pinned — and the newest campaign, `2026-12-09-m1max.md`, under
-> `latest_report`, so adding a campaign never renumbers the older keys and no
-> report can drift unnoticed.
+> written. `manifest.json` hashes the pinned campaigns byte-for-byte:
+> `2026-11-22-m1max.md` under `report` and `2026-11-11-m1max.md` under
+> `archive_report` — the two keys earlier releases pinned — and the newest
+> campaign, `2026-12-16-m1max.md`, under `latest_report`, so adding a campaign
+> never renumbers the older keys and no report can drift unnoticed.
 
 ## Regenerating
 
