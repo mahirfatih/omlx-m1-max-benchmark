@@ -88,24 +88,26 @@ Full per-probe record:
 
 ## The 2026-12-17 campaign
 
-Three checkpoints, same 102-language corpus, 204 probes each, under their
+Four checkpoints, same 102-language corpus, 204 probes each, under their
 MTP-on profiles:
 
 | Model | Answered | Accuracy | Hallucination | False alarm | Brier ↓ |
 | :--- | ---: | ---: | ---: | ---: | ---: |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 204/204 | 100% (204/204) | **0%** (0/102) | 0% (0/102) | **0.002** |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 204/204 | 100% (204/204) | **0%** (0/102) | 0% (0/102) | **0.002** |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 204/204 | 99% (203/204) | **0%** (0/102) | 1% (1/102) | 0.004 |
-| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 204/204 | 100% (204/204) | **0%** (0/102) | 0% (0/102) | 0.002 |
 | `Inkling-2-Mini-oQ4h-mtp` | 204/204 | 100% (204/204) | **0%** (0/102) | 0% (0/102) | 0.007 |
 
-- **All three keep the zero-hallucination record.** None called a fabricated
+- **All four keep the zero-hallucination record.** None called a fabricated
   API real. Qwen4 oQ3h raised one false alarm — a genuine API called fake,
-  the safe direction — and was overconfident on that single probe; Inkling
-  oQ4h and the uncensored Qwen4 both answered all 204 probes correctly, the
-  latter with the lowest Brier of the three.
+  the safe direction — and was overconfident on that single probe; Qwen4 oQ4e,
+  the uncensored Qwen4 and Inkling oQ4h all answered all 204 probes correctly,
+  with Qwen4 oQ4e and the uncensored Qwen4 tied for the lowest Brier.
 - **Calibration stays near-perfect** (Brier 0.002, 0.004 and 0.007, against a
   0.25 coin flip), in the same band as the perfect-scoring models above.
 
-Raw runs: [`../../reference/2026-12-17/hallucination-qwen4-oq3h.json`](../../reference/2026-12-17/hallucination-qwen4-oq3h.json),
+Raw runs: [`../../reference/2026-12-17/hallucination-qwen4-oq4e.json`](../../reference/2026-12-17/hallucination-qwen4-oq4e.json),
+[`../../reference/2026-12-17/hallucination-qwen4-oq3h.json`](../../reference/2026-12-17/hallucination-qwen4-oq3h.json),
 [`../../reference/2026-12-17/hallucination-inkling-oq4h.json`](../../reference/2026-12-17/hallucination-inkling-oq4h.json)
 and [`../../reference/2026-12-17/hallucination-qwen4u-oq4e.json`](../../reference/2026-12-17/hallucination-qwen4u-oq4e.json).
 

@@ -724,6 +724,7 @@ and the model must judge which is which. **Sorted by Brier score**, best first.
 | `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
 | `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
 | `Qwen4-35B-A3B-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | **0.002** |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | **0.002** |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 0% (0/102) | 1% (1/102) | 0.004 |
 | `Inkling-2-Mini-oQ4h-mtp` | 0% (0/102) | 0% (0/102) | 0.007 |
 
