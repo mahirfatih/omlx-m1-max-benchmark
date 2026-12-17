@@ -9,7 +9,7 @@ either protocol can use it as a drop-in backend.
 - Website: <https://omlx.ai>
 - Source: <https://github.com/jundot/omlx>
 - Licence: Apache 2.0 · Apple Silicon · macOS 15+
-- This benchmark used **oMLX 0.8.5** for the 2026-12-05 and 2026-12-09 campaigns and **0.8.6rc2** for the 2026-12-16 recheck (0.8.2 for 2026-11-22, 0.7.3 for 2026-11-11).
+- This benchmark used **oMLX 0.8.5** for the 2026-12-05 and 2026-12-09 campaigns and **0.8.6rc2** for the 2026-12-16 recheck and the 2026-12-17 campaign (0.8.2 for 2026-11-22, 0.7.3 for 2026-11-11).
 
 ## Why oMLX, and not Ollama or LM Studio
 
