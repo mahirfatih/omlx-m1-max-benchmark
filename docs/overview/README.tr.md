@@ -10,7 +10,7 @@ Benchmark'ın tek sayfası, ve sayıları okumak için gereken arka plan.
 On üç yerel LLM — yedi 4-bit MLX build'i, iki 8-bit ve dört oQ karışık
 hassasiyette — [oMLX](https://omlx.ai) **0.8.5** (2026-11-22 kampanyası için 0.8.2,
 2026-11-11 için 0.7.3) ile, ve 2026-12-16'da **0.8.6rc2** üzerinde yeniden
-denetlendi (2026-12-17 kampanyası da rc2 üzerinde koştu); **macOS 27.2.1** çalışan **Apple M1 Max 64 GB** birleşik bellekte
+denetlendi (2026-12-17 kampanyası da rc2 üzerinde koştu); **macOS 27.2.1** (2026-12-17 kampanyası için 27.3) çalışan **Apple M1 Max 64 GB** birleşik bellekte
 servis edildi. Her model boşaltıldı, istek üzerine
 yüklendi, ısındırıldı, sonra aynı İngilizce ve Türkçe prompt iki kez soruldu. Hız
 `completion_tokens / geçen süre` olarak hesaplandı. Standart taramada en hızlı

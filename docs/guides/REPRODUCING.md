@@ -7,7 +7,7 @@ root.
 
 - Apple Silicon Mac with enough unified memory for the models you want to test
   (this benchmark used an M1 Max with 64 GB).
-- macOS 15+ (this benchmark has run on 26.7.2 and 27.2.1).
+- macOS 15+ (this benchmark has run on 26.7.2, 27.2.1 and 27.3).
 - [oMLX](https://omlx.ai) installed and running.
 - The models you intend to benchmark, downloaded into a directory oMLX reads.
 - **Python 3** — standard library only; there is nothing to `pip install`.

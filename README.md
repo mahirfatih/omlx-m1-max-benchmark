@@ -50,7 +50,7 @@ traces to a committed run file.
 > inside run-to-run noise. Greedy output is still identical 4/4. See the
 > [2026-12-16 report](benchmarks/2026-12-16-m1max.md).
 >
-> **Not every model is still on disk.** The benchmark is a record: six of the original eleven
+> **Not every model is still on disk.** The benchmark is a record: five of the original eleven
 > were measured in earlier campaigns and have since been deleted to free space. The
 > numbers and the run files remain.
 
@@ -146,7 +146,7 @@ though the problems and cases here are original.
 | Machine | **Apple MacBook Pro (16-inch, 2021)**, model `MacBookPro18,2` |
 | Chip | **Apple M1 Max** (10-core CPU: 8P + 2E, 32-core GPU, 16-core Neural Engine) |
 | Memory | **64 GB** unified |
-| OS | **macOS 27.2.1** (build 26B131), arm64 |
+| OS | **macOS 27.2.1** (build 26B131), arm64; **27.3** (26C62) for the 2026-12-17 campaign |
 | Server | **oMLX 0.8.6rc2** — OpenAI-compatible at `http://127.0.0.1:8000/v1` |
 | Inference | MLX, **4-bit** weights, **4-bit KV cache** (turboquant); Qwen4 runs oQ4e with KV compression off |
 | Loading | Lazy, one model at a time, auto-unload after **180 s** idle |

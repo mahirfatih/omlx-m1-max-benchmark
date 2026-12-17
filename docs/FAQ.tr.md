@@ -39,9 +39,10 @@ sayısı, boyutlar ve MTP dışı her bayt değişmedi, ve checkpoint iki revizy
 zaten sınırın üstünde. Tavana yalnızca prompt sayılıyor — cevap sayılmıyor.
 → [RESULTS](reference/RESULTS.md), [PROFILES](reference/PROFILES.md#long-prompts--context-shrink)
 
-## On üç modelden altısı neden diskte yok?
+## On üç modelden yedisi neden diskte yok?
 
-Daha önceki kampanyalarda ölçüldüler ve yer açmak için silindiler. Sayılar, koşu
+Beşi daha önceki kampanyalarda ölçüldü ve yer açmak için silindi; ikisi daha
+(Qwen4 oQ3h ve Inkling oQ4h) 2026-12-17 kampanyasının hemen ardından silindi. Sayılar, koşu
 dosyaları, transkriptler ve hash'ler hepsi hâlâ commit'li — bir modelin diskten
 ayrılması kaydı değiştirmez.
 → [MODELS](reference/MODELS.md)

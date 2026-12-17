@@ -82,9 +82,9 @@ so the oMLX per-model **Trust Remote Code** switch has to be on.
 
 The **2026-12-17 campaign** added two oQh checkpoints, measured against their oQe/oQ4e baselines on oMLX 0.8.6rc2: `Qwen4-35B-A3B-oQ3h-mtp` (Jundot build, KL 0.106, 28.84 GiB) — clean pass 85.5 tok/s code generation against oQ4e 89.1, pooled 80.7 MTP on / 62.9 off (+28.3%), greedy identity 4/4, coding 56/56 — and `Inkling-2-Mini-oQ4h-mtp` (15.61 GiB), where MTP does not pay: pooled code 40.1 tok/s MTP on against 42.4 off, identity 4/4 at a 1024-token cap, coding 46/56. See [`../../benchmarks/2026-12-17-m1max.md`](../../benchmarks/2026-12-17-m1max.md).
 
-**Six of the original eleven are no longer on this machine.** They were deleted once their
+**Five of the original eleven are no longer on this machine.** They were deleted once their
 campaigns were recorded, to free disk: Qwen3-Coder-30B, Devstral-Small-2,
-GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini and Qwen3.8-27B. Two further checkpoints were deleted right after their 2026-12-17 campaign, for the same reason: **Qwen4-35B-A3B-oQ3h-mtp** (the slower of the two Qwen4 checkpoints, ~4% behind oQ4e on the clean pass) and **Inkling-2-Mini-oQ4h-mtp** (the slowest checkpoint still on disk at the time, 42.5 tok/s with coding 46/56). Their numbers and run files remain in the record below.
+GLM-4.7-Flash, Inkling-2-Mini and Qwen3.8-27B. Two further checkpoints were deleted right after their 2026-12-17 campaign, for the same reason: **Qwen4-35B-A3B-oQ3h-mtp** (the slower of the two Qwen4 checkpoints, ~4% behind oQ4e on the clean pass) and **Inkling-2-Mini-oQ4h-mtp** (the slowest checkpoint still on disk at the time, 42.5 tok/s with coding 46/56). Their numbers and run files remain in the record below.
 
 Two of them had already been written off here before they went. GLM-4.7-Flash is
 the weakest coder in the record (21/46 at best) and the only model that called a

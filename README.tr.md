@@ -51,7 +51,7 @@ izlenebilir.
 > koşu-arası gürültünün içinde. Greedy çıktı hâlâ 4/4 aynı. Ayrıntı:
 > [2026-12-16 raporu](benchmarks/2026-12-16-m1max.md).
 >
-> **Her model diskte değil.** Benchmark bir kayıttır: on bir orijinal modelden altısı önceki
+> **Her model diskte değil.** Benchmark bir kayıttır: on bir orijinal modelden beşi önceki
 > kampanyalarda ölçüldü ve sonra yer açmak için silindi. Sayılar ve koşu dosyaları
 > duruyor.
 
@@ -145,7 +145,7 @@ projesinden esinlenmiştir, ancak buradaki problemler ve vakalar özgündür.
 | Makine | **Apple MacBook Pro (16 inç, 2021)**, model `MacBookPro18,2` |
 | Yonga | **Apple M1 Max** (10 çekirdek CPU: 8P + 2E, 32 çekirdek GPU, 16 çekirdek Neural Engine) |
 | Bellek | **64 GB** birleşik |
-| İşletim sistemi | **macOS 27.2.1** (26B131), arm64 |
+| İşletim sistemi | **macOS 27.2.1** (26B131), arm64; **27.3** (26C62), 2026-12-17 kampanyası için |
 | Sunucu | **oMLX 0.8.6rc2** — `http://127.0.0.1:8000/v1` |
 | Çıkarım | MLX, **4-bit** ağırlık, **4-bit KV cache** (turboquant); Qwen4 oQ4e ile ve KV sıkıştırma kapalı çalışır |
 | Yükleme | Tembel, aynı anda tek model, 180 s boşta boşaltma |

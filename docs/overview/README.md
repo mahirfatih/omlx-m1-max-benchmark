@@ -12,7 +12,7 @@ The benchmark in one page, and the background needed to read the numbers.
 Thirteen local LLMs — seven 4-bit MLX builds, two 8-bit and four oQ mixed-precision —
 were served by [oMLX](https://omlx.ai) **0.8.5** and re-checked on **0.8.6rc2** (2026-12-16; the 2026-12-17 campaign ran on it too — 0.8.2 for the 2026-11-22 campaign, 0.7.3 for 2026-11-11)
 on an **Apple M1 Max with 64 GB** of unified memory running **macOS
-27.2.1**. Each model was unloaded, loaded on demand, warmed up, then asked the
+27.2.1** (27.3 for the 2026-12-17 campaign). Each model was unloaded, loaded on demand, warmed up, then asked the
 same English and Turkish prompt twice. Throughput was
 `completion_tokens / wall_time`. The fastest model on the standard sweep was **Qwen3.6-35B-A3B** at
 **73.4 tok/s** average; **Qwen4-35B-A3B-oQ4e-mtp** generates code faster still
