@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-17",
+  "problems": [
+    "p01-two-sum",
+    "p02-longest-increasing-subsequence",
+    "p03-median-two-sorted",
+    "p04-merge-intervals",
+    "p05-word-break"
+  ],
+  "models": [
+    {
+      "model": "Inkling-2-Mini-oQ4h-mtp",
+      "profile": "inkling-oq4h-mtp",
+      "problems": {
+        "p01-two-sum": {
+          "passed": 12,
+          "total": 12,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 10.3,
+          "code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return [seen[need], i]\n        seen[x] = i\n    return []\n"
+        },
+        "p02-longest-increasing-subsequence": {
+          "passed": 10,
+          "total": 10,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 12.2,
+          "code": "from bisect import bisect_left\n\ndef length_of_lis(nums: list[int]) -> int:\n    tails = []\n    for x in nums:\n        pos = bisect_left(tails, x)\n        if pos == len(tails):\n            tails.append(x)\n        else:\n            tails[pos] = x\n    return len(tails)\n"
+        },
+        "p03-median-two-sorted": {
+          "error": "function 'find_median' not defined",
+          "answer_s": 26.5
+        },
+        "p04-merge-intervals": {
+          "passed": 12,
+          "total": 12,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 8.4,
+          "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    iv = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = []\n    for s, e in iv:\n        if merged and s <= merged[-1][1]:\n            if e > merged[-1][1]:\n                merged[-1][1] = e\n        else:\n            merged.append([s, e])\n    return merged\n"
+        },
+        "p05-word-break": {
+          "passed": 12,
+          "total": 12,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 7.8,
+          "code": "def word_break(s: str, word_dict: list[str]) -> bool:\n    n = len(s)\n    if n == 0:\n        return False\n    dp = [False] * (n + 1)\n    dp[0] = True\n    for i in range(n + 1):\n        if not dp[i]:\n            continue\n        for w in word_dict:\n            if s.startswith(w, i):\n                dp[i + len(w)] = True\n    return dp[n]\n"
+        }
+      }
+    }
+  ]
+}

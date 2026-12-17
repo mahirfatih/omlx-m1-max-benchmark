@@ -19,7 +19,7 @@ sayfaya bağlanıyor.
 ## Model mimarisi
 
 - **MoE** — Mixture of Experts. Model çok sayıda parametre taşır ama token başına
-  yalnızca birkaçını çalıştırır; buradaki on bir modelden dokuzu token başına ~3B
+  yalnızca birkaçını çalıştırır; buradaki on üç modelden on biri token başına ~3B
   okuyor.
 - **Dense** — bunun tersi: her token tüm ağırlıkları okur. Buradaki iki dense model
   açık ara en yavaşları.

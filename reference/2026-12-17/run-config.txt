@@ -1,0 +1,29 @@
+date: 2026-12-17 02:44:56 +03
+omlx: 0.8.6rc2
+macOS: 27.3 (26C62)
+chip: Apple M1 Max
+ram: 64 GB
+disk free: /dev/disk3s5   1.8Ti   1.5Ti   311Gi    84%    6.1M  3.3G    0%   /System/Volumes/Data
+--- model settings Qwen4-oQ3h ---
+{
+ "trust_remote_code": true,
+ "mtp_enabled": true,
+ "turboquant_kv_enabled": false,
+ "qwen4_ple_ssd_offload": false,
+ "max_context_window": 65536,
+ "max_tokens": 4096,
+ "temperature": 0.2,
+ "top_p": 0.95,
+ "top_k": 20,
+ "repetition_penalty": 1.1,
+ "min_p": 0.05,
+ "presence_penalty": 0.3,
+ "enable_thinking": false
+}
+profiles: ['oq3h-mtp', 'oq3h-nomtp']
+oq3h-mtp {'mtp_enabled': True, 'turboquant_kv_enabled': False, 'max_tokens': 4096, 'temperature': 0.2, 'max_context_window': 65536}
+oq3h-nomtp {'mtp_enabled': False, 'turboquant_kv_enabled': False, 'max_tokens': 4096, 'temperature': 0.2, 'max_context_window': 65536}
+--- health ---
+{"status":"healthy","default_model":"Qwen3.6-35B-A3B-4bit","engine_pool":{"model_count":7,"loaded_count":1,"final_ceiling":50781991764,"current_model_memory":32506370617},"mcp":null,"pid":20018}
+{"success":true,"model_id":"Qwen4-35B-A3B-oQ3h-mtp","settings":{"max_context_window":65536,"max_tokens":4096,"temperature":0.2,"top_p":0.95,"top_k":20,"repetition_penalty":1.1,"min_p":0.05,"presence_p
+{"success":true,"model_id":"Qwen4-35B-A3B-oQ3h-mtp","settings":{"max_context_window":65536,"max_tokens":4096,"temperature":0.2,"top_p":0.95,"top_k":20,"repetition_penalty":1.1,"min_p":0.05,"presence_p

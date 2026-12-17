@@ -1,0 +1,10 @@
+Thu Dec 17 08:20:30 +03 2026
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+Apple M1 Max
+68719476736
+/dev/disk3s1s1   1.8Ti    13Gi   284Gi     5%    493k  3.0G    0%   /
+{"status":"healthy","default_model":"Qwen3.6-35B-A3B-4bit","engine_pool":{"model_count":8,"loaded_count":1,"final_ceiling":50947217816,"current_model_memory":18305120246},"mcp":null,"pid":47841}
+{'Inkling-2-Mini-oQ4e-mtp': ['inkling', 'inkling-hot', 'inkling-mtp', 'inkling-mtp-hot'], 'Inkling-2-Mini-oQ4h-mtp': ['inkling-oq4h-mtp', 'inkling-oq4h-nomtp']}
+{'Inkling-2-Mini-oQ4e-mtp': 'inkling', 'Inkling-2-Mini-oQ4h-mtp': 'inkling-oq4h-mtp'}

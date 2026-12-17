@@ -40,7 +40,7 @@ Three properties of the setup shape the results:
   This is the single biggest reason the 35B MoE models beat the 27B *dense*
   model: the MoE activates only ~3B parameters per token, while the dense model
   reads all 27B weights per token.
-- **Mixture-of-Experts.** Nine of the eleven models are MoE: the total parameter
+- **Mixture-of-Experts.** Eleven of the thirteen models are MoE: the total parameter
   count is large but the **active** count per token is small (~3–4B). Throughput
   tracks the active count and the bandwidth, not the total count.
 - **Stable sampling.** All runs use `temperature 0.2`, `top_p 0.95`,

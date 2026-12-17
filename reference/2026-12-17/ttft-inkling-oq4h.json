@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-17",
+  "metric": "time_to_first_token",
+  "note": "one untimed warmup per length; median of --reps timed runs",
+  "results": [
+    {
+      "model": "Inkling-2-Mini-oQ4h-mtp",
+      "profile": "inkling-oq4h-mtp",
+      "lengths": [
+        {
+          "target_tokens": 8192,
+          "prompt_tokens": 7288,
+          "ttft_s": 0.06,
+          "runs": [
+            0.22,
+            0.06,
+            0.06
+          ],
+          "prefill_tok_s": 121466.7
+        },
+        {
+          "target_tokens": 16384,
+          "prompt_tokens": 14552,
+          "ttft_s": 0.13,
+          "runs": [
+            0.34,
+            0.13,
+            0.13
+          ],
+          "prefill_tok_s": 111938.5
+        },
+        {
+          "target_tokens": 32768,
+          "prompt_tokens": 29016,
+          "ttft_s": 0.21,
+          "runs": [
+            0.56,
+            0.21,
+            0.21
+          ],
+          "prefill_tok_s": 138171.4
+        },
+        {
+          "target_tokens": 60000,
+          "prompt_tokens": 53476,
+          "ttft_s": 0.32,
+          "runs": [
+            0.83,
+            0.32,
+            0.32
+          ],
+          "prefill_tok_s": 167112.5
+        }
+      ]
+    }
+  ]
+}

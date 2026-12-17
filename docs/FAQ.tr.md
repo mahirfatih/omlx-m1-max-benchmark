@@ -39,7 +39,7 @@ sayısı, boyutlar ve MTP dışı her bayt değişmedi, ve checkpoint iki revizy
 zaten sınırın üstünde. Tavana yalnızca prompt sayılıyor — cevap sayılmıyor.
 → [RESULTS](reference/RESULTS.md), [PROFILES](reference/PROFILES.md#long-prompts--context-shrink)
 
-## On bir modelden altısı neden diskte yok?
+## On üç modelden altısı neden diskte yok?
 
 Daha önceki kampanyalarda ölçüldüler ve yer açmak için silindiler. Sayılar, koşu
 dosyaları, transkriptler ve hash'ler hepsi hâlâ commit'li — bir modelin diskten

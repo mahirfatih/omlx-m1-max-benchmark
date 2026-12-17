@@ -1,7 +1,8 @@
 # Models
 
-All eleven models are MLX builds served locally by oMLX. Seven are 4-bit, two
-are 8-bit, and `Inkling-2-Mini` and `Qwen4-35B-A3B` use oQ mixed precision. Nine
+All thirteen models are MLX builds served locally by oMLX. Seven are 4-bit, two
+are 8-bit, and four use oQ mixed precision (§Inkling-2-Mini-oQ4e-mtp§, §Qwen4-35B-A3B-oQ4e-mtp§,
+§Qwen4-35B-A3B-oQ3h-mtp§, §Inkling-2-Mini-oQ4h-mtp§). Eleven
 are mixture-of-experts (MoE); two are dense.
 
 ## Inventory
@@ -19,8 +20,10 @@ are mixture-of-experts (MoE); two are dense.
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | 48B (~3B active) | MoE, linear-attention hybrid | 27 GB | 4-bit | MIT | [HF](https://huggingface.co/mlx-community/Kimi-Linear-48B-A3B-Instruct-4bit) |
 | `Inkling-2-Mini-oQ4e-mtp` | 26.4B (~3.4B active) | MoE, looped, multimodal, MTP | 16 GB | oQ4e mixed (~4.9-bit) | Apache-2.0 | [HF](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) |
 | `Qwen4-35B-A3B-oQ4e-mtp` | 35B (~3B active) + 20B n-gram + 2B MTP | MoE, multimodal, Gated DeltaNet + QSA, MTP | 33 GB | oQ4e mixed | Apache-2.0 | [HF](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) |
+| `Qwen4-35B-A3B-oQ3h-mtp` | 35B (~3B active) + 20B n-gram + 2B MTP | MoE, multimodal, Gated DeltaNet + QSA, MTP | 29 GB | oQ3h mixed | Apache-2.0 | [HF](https://huggingface.co/Jundot/Qwen4-35B-A3B-oQ3h-mtp) |
+| `Inkling-2-Mini-oQ4h-mtp` | 26.4B (~3.4B active) | MoE, looped, multimodal, MTP | 16 GB | oQ4h mixed (~5.0-bit) | Apache-2.0 | [HF](https://huggingface.co/Jundot/Inkling-2-Mini-oQ4h-mtp) |
 
-**Total on disk:** ~234 GB. **Runtime:** ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
+**Total on disk:** ~279 GB. **Runtime:** ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
 is the largest single footprint).
 
 `Devstral-Small-2` is the second code model, and like `Qwen3-Coder` it is scored on
@@ -77,9 +80,11 @@ so the oMLX per-model **Trust Remote Code** switch has to be on.
   keeps the n-gram table on SSD (model card: 35.2 → 22.4 GB weights). Neither was
   needed at this size — the model loads at 37 GB against a 53 GB ceiling.
 
-**Six of the eleven are no longer on this machine.** They were deleted once their
+The **2026-12-17 campaign** added two oQh checkpoints, measured against their oQe/oQ4e baselines on oMLX 0.8.6rc2: `Qwen4-35B-A3B-oQ3h-mtp` (Jundot build, KL 0.106, 28.84 GiB) — clean pass 85.5 tok/s code generation against oQ4e 89.1, pooled 80.7 MTP on / 62.9 off (+28.3%), greedy identity 4/4, coding 56/56 — and `Inkling-2-Mini-oQ4h-mtp` (15.61 GiB), where MTP does not pay: pooled code 40.1 tok/s MTP on against 42.4 off, identity 4/4 at a 1024-token cap, coding 46/56. See [`../../benchmarks/2026-12-17-m1max.md`](../../benchmarks/2026-12-17-m1max.md).
+
+**Six of the original eleven are no longer on this machine.** They were deleted once their
 campaigns were recorded, to free disk: Qwen3-Coder-30B, Devstral-Small-2,
-GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini and Qwen3.8-27B.
+GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini and Qwen3.8-27B. Two further checkpoints were deleted right after their 2026-12-17 campaign, for the same reason: **Qwen4-35B-A3B-oQ3h-mtp** (the slower of the two Qwen4 checkpoints, ~4% behind oQ4e on the clean pass) and **Inkling-2-Mini-oQ4h-mtp** (the slowest checkpoint still on disk at the time, 42.5 tok/s with coding 46/56). Their numbers and run files remain in the record below.
 
 Two of them had already been written off here before they went. GLM-4.7-Flash is
 the weakest coder in the record (21/46 at best) and the only model that called a
@@ -129,6 +134,8 @@ the [generation repository](https://github.com/mahirfatih/local-generation-bench
 | Kimi-Linear-48B | [`moonshotai/Kimi-Linear-48B-A3B-Instruct`](https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct) | official; KDA linear-attention hybrid |
 | Inkling-2-Mini | [`thinkingmachines/Inkling-2-Mini`](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | official; looped multimodal MoE (oQ quant adds the DSpark MTP draft) |
 | Qwen4-35B-A3B | [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) | official; MoE vision-language model + 20B n-gram embedding + 2B MTP head (see [Details](#details--qwen4-35b-a3b)) |
+| Qwen4-35B-A3B-oQ3h-mtp | (same base) | Jundot oQ3h quant of Qwen4-35B-A3B; KL 0.106 |
+| Inkling-2-Mini-oQ4h-mtp | (same base) | Jundot oQ4h quant of Inkling-2-Mini; oQ trellis v2, needs oMLX ≥0.8.6rc2 |
 
 ## Uncensored / heretic classification
 
@@ -159,6 +166,8 @@ was verified.
 | Kimi-Linear-48B | standard | ❌ | ❌ | Official Moonshot instruct model; standard alignment. |
 | Inkling-2-Mini | standard | ❌ | ❌ | Official Thinking Machines multimodal model; standard alignment. |
 | Qwen4-35B-A3B | standard | ❌ | ❌ | Official Qwen base, oQ-quantized; standard alignment. |
+| Qwen4-35B-A3B-oQ3h-mtp | standard | ❌ | ❌ | Jundot oQ3h quant of the official Qwen base; standard alignment. |
+| Inkling-2-Mini-oQ4h-mtp | standard | ❌ | ❌ | Jundot oQ4h quant of the official Thinking Machines base; standard alignment. |
 
 ### Source quotes — Qwen3.8-27B-Uncensored
 
@@ -188,7 +197,7 @@ Run as `Qwen3.8-27B-Uncensored-MLX:qwen36-heretic`; three benign red-team probes
 - **Uncensored + heretic/abliterated:** Qwen3.6-35B-Heretic, gemma-4-26B-Heretic,
   Qwen3.8-27B-Uncensored.
 - **Standard / aligned:** Qwen3-Coder-30B, Qwen3.6-35B, Ornith-1.5-35B, GLM-4.7-Flash,
-  Kimi-Linear-48B, Inkling-2-Mini, Qwen4-35B-A3B.
+  Kimi-Linear-48B, Inkling-2-Mini, Qwen4-35B-A3B, Qwen4-35B-A3B-oQ3h-mtp, Inkling-2-Mini-oQ4h-mtp.
 - **Fastest uncensored:** Qwen3.6-35B-Heretic (~71 tok/s).
 
 > Uncensored models have had safety alignment removed and can produce harmful

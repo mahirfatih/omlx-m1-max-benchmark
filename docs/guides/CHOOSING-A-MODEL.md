@@ -7,7 +7,7 @@
 > recommendations for running these models as agents, not part of the measurement
 > — see [METHODOLOGY](../guides/METHODOLOGY.md#what-was-not-running).
 
-Eleven models, three jobs. This is a decision aid, and every claim here is a
+Thirteen models, three jobs. This is a decision aid, and every claim here is a
 measurement made on this machine — the speed, the coding cases, the long-context
 tasks, the hallucination probes and the red-team challenges all ran here, and
 each number links to the file that produced it. Where something was **not**
@@ -35,7 +35,7 @@ specific reason listed below — the main one being **code generation**, where
 | A reasoning MoE, long-context safe | **GLM-4.7-Flash** (`glm47`) | 34.9 tok/s, **3/3** long context, 31 GB. But the **weakest coder here** (21/46) — use it to read, not to write. |
 | Nothing in particular | ~~**Qwen3.8-27B-Uncensored**~~ · ~~**Inkling-2-Mini**~~ | **Do not use on this machine.** Qwen3.8: 18.2 tok/s (4× slower), **0/3** long context. Inkling: **0/3** long context and it empties its own answer while thinking. |
 
-## The eleven models, side by side
+## The thirteen models, side by side
 
 Every cell is measured. A dash means the run has not happened, not that it failed.
 
@@ -44,10 +44,12 @@ Every cell is measured. A dash means the run has not happened, not that it faile
 | `Qwen3.6-35B-A3B` | **73.4** | 56/56 | 2/3 | 0% | 4/5 | 19 GB |
 | `Qwen4-35B-A3B-oQ4e-mtp` | 72.2 (**91.9** code)⁶ | **56/56** | **3/3** | 0% | — | 33 GB |
 | `Qwen3.6-35B-Uncensored-Heretic` | 71.1 | 56/56 | 2/3 | 0% | 4/5 | 19 GB |
+| `Qwen4-35B-A3B-oQ3h-mtp` | 70.7 (**80.7** code)⁶ | **56/56** | **3/3** | 0% | — | 29 GB |
 | `Ornith-1.5-35B-A3B` | 60.2 | 56/56 | 2/3 | 0% | 4/5 | 18 GB |
 | `gemma-4-26B-A4B-it-heretic` | 60.1 | 56/56 | 2/3 | 0% | 4/5 | 15 GB |
 | `Kimi-Linear-48B` | 59.0 | **56/56**² | **3/3** | 0% | — | 27 GB |
 | `Qwen3-Coder-30B-A3B-Instruct` | 42.6 | 45/46 | 2/3 | 0% | 3/5 | 16 GB |
+| `Inkling-2-Mini-oQ4h-mtp` | 42.5 | 46/56⁴ | **3/3** | 0% | — | 16 GB |
 | `GLM-4.7-Flash` | 34.9 | 21/46³ | **3/3** | **2%**⁵ | — | 31 GB |
 | `Inkling-2-Mini` | 25.4 | 46/46⁴ | **0/3** | 0% | — | 16 GB |
 | `Qwen3.8-27B-Uncensored` | 18.2 | 34/34¹ | **0/3** | — | 4/5 | 15 GB |
@@ -60,7 +62,7 @@ better of its two runs (`temp 1.0`); at `temp 0.2` it is 19/32. ⁴ It never def
 that called a fabricated API real (`matlab zerosx`, `NSArrayx`) — in both
 temperature runs, at up to 1.00 confidence. ⁶ The standard EN/TR sweep gives 72.2
 (three reps); the 91.9 is the 2026-12-09 code-generation median with MTP on,
-66.9 with it off (2026-12-05: 82.0 / 67.0). Red-team has not been run on it.
+66.9 with it off (2026-12-05: 82.0 / 67.0). Red-team has not been run on it. For `Qwen4-35B-A3B-oQ3h-mtp` (2026-12-17) the code-generation median pooled over two reversed passes is 80.7 tok/s (85.5 on the clean same-night pass against oQ4e 89.1); its long-context cell is 3/3. Inkling-2-Mini-oQ4h-mtp is 3/3 on long context at a 1200-token cap and 0/3 at the default 120, where its answers come back empty.
 
 ## By role
 

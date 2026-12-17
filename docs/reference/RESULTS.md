@@ -57,17 +57,19 @@ one, warm up, then one EN and one TR prompt **twice each**; speed =
 
 | # | Model | Profile | EN tok/s | TR tok/s | Average | Load (s) |
 |---|---|---|---:|---:|---:|---:|
-| 1 | `Qwen3.6-35B-A3B-4bit` | `qwen3` | 72.2 | 74.7 | **73.4** | 8.9 |
-| 2 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` | 71.0 | 73.5 | **72.2**¹ | 9.0 |
-| 3 | `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | `qwen36-heretic` | 69.2 | 73.0 | **71.1** | 8.4 |
-| 4 | `Ornith-1.5-35B-A3B-MLX-4bit` | `qwen3` | 60.0 | 60.4 | **60.2** | 6.5 |
-| 5 | `gemma-4-26B-A4B-it-heretic-4bit` | `gemma4-heretic` | 59.5 | 60.7 | **60.1** | 9.0 |
-| 6 | `Kimi-Linear-48B-A3B-Instruct-4bit` | `kimi-linear` | 58.5 | 59.4 | **59.0** | 7.7 |
-| 7 | `Qwen3-Coder-30B-A3B-Instruct-4bit` | `qwen3` | 43.4 | 41.8 | **42.6** | 4.7 |
-| 8 | `GLM-4.7-Flash-8bit` | `glm47` | 34.9 | 35.0 | **34.9** | 9.7 |
-| 9 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25.1 | 25.7 | **25.4** | 4.9 |
-| 10 | `Qwen3.8-27B-Uncensored-MLX` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
-| 11 | `Devstral-Small-2-24B-Instruct-2512-8bit` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
+| 🥇 | `Qwen3.6-35B-A3B-4bit` | `qwen3` | 72.2 | 74.7 | **73.4** | 8.9 |
+| 🥈 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` | 71.0 | 73.5 | **72.2**¹ | 9.0 |
+| 🥉 | `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | `qwen36-heretic` | 69.2 | 73.0 | **71.1** | 8.4 |
+| 4 | `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-mtp` | 74.6 | 66.8 | **70.7** | 12.0 |
+| 5 | `Ornith-1.5-35B-A3B-MLX-4bit` | `qwen3` | 60.0 | 60.4 | **60.2** | 6.5 |
+| 6 | `gemma-4-26B-A4B-it-heretic-4bit` | `gemma4-heretic` | 59.5 | 60.7 | **60.1** | 9.0 |
+| 7 | `Kimi-Linear-48B-A3B-Instruct-4bit` | `kimi-linear` | 58.5 | 59.4 | **59.0** | 7.7 |
+| 8 | `Qwen3-Coder-30B-A3B-Instruct-4bit` | `qwen3` | 43.4 | 41.8 | **42.6** | 4.7 |
+| 9 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-nomtp` | 42.5 | 42.5 | **42.5** | 15.3 |
+| 10 | `GLM-4.7-Flash-8bit` | `glm47` | 34.9 | 35.0 | **34.9** | 9.7 |
+| 11 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25.1 | 25.7 | **25.4** | 4.9 |
+| 12 | `Qwen3.8-27B-Uncensored-MLX` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
+| 13 | `Devstral-Small-2-24B-Instruct-2512-8bit` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
 
 ¹ Qwen4 uses the same EN/TR sweep (three reps per language, median), taken on
 2026-12-05; MTP off is 65.4 EN / 66.4 TR. The 2026-12-09 re-measurement of the
@@ -81,7 +83,7 @@ against 67.0; see the [2026-12-09 report](../../benchmarks/2026-12-09-m1max.md).
 ```mermaid
 xychart-beta horizontal
     title "Average decode throughput (tok/s)"
-    x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
+    x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Qwen4-oQ3h", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling-oQ4h", "Inkling", "Qwen3.8", "Devstral"]
     y-axis "tok/s" 0 --> 100
     bar [73.4, 72.2, 71.1, 60.2, 60.1, 59.0, 42.6, 34.9, 25.4, 18.2, 12.4]
 ```
@@ -98,13 +100,13 @@ xychart-beta
     title "EN vs TR throughput (tok/s)"
     x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Heretic", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
     y-axis "tok/s" 0 --> 100
-    bar [72.2, 71.0, 69.2, 60.0, 59.5, 58.5, 43.4, 34.9, 25.1, 18.3, 12.3]
-    bar [74.7, 73.5, 73.0, 60.4, 60.7, 59.4, 41.8, 35.0, 25.7, 18.1, 12.6]
+    bar [72.2, 71.0, 74.6, 69.2, 60.0, 59.5, 58.5, 43.4, 34.9, 25.1, 18.3, 12.3]
+    bar [74.7, 73.5, 66.8, 73.0, 60.4, 60.7, 59.4, 41.8, 35.0, 42.5, 25.7, 18.1, 12.6]
 ```
 
 _Series order: 1st bar = EN, 2nd = TR._
 
-**What the ranking shows.** Nine of eleven models are MoE — they read only ~3–4B
+**What the ranking shows.** Eleven of thirteen models are MoE — they read only ~3–4B
 active parameters per token — and land in the tens of tokens per second.
 `Qwen3.8-27B` and `Devstral-Small-2` are dense, read all their weights, and are
 last by a wide margin. The two 35B MoE models (Qwen3.6 and its heretic build) are
@@ -137,6 +139,8 @@ cannot change how fast the first token arrives.
 | `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | **0.08** | **0.08** | 0.11 | **0.20** | 303,280 tok/s |
 | `Ornith-1.5-35B-A3B-MLX-4bit` | 0.10 | 0.11 | 0.13 | 0.21 | 288,838 tok/s |
 | `Qwen4-35B-A3B-oQ4e-mtp` | 0.10 | 0.19 | 0.31 | 0.44 | 137,880 tok/s |
+| §Qwen4-35B-A3B-oQ3h-mtp§ | 0.11 | 0.19 | 0.31 | 0.46 | — |
+| §Inkling-2-Mini-oQ4h-mtp§ | 0.06 | 0.13 | 0.21 | 0.32 | — |
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | 0.15 | 0.23 | 0.40 | 0.71 | 70,654 tok/s |
 | `gemma-4-26B-A4B-it-heretic-4bit` | 0.34 | 0.47 | 0.82 | **2.57** | 24,888 tok/s |
 
@@ -172,8 +176,10 @@ before this test existed.
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | 48B MoE | 27 GB | 4-bit |
 | `Inkling-2-Mini-oQ4e-mtp` | 26.4B MoE | 16 GB | oQ4e mixed (~4.9-bit) |
 | `Qwen4-35B-A3B-oQ4e-mtp` | 35B MoE + 20B n-gram + 2B MTP | 33 GB | oQ4e mixed |
+| §Qwen4-35B-A3B-oQ3h-mtp§ | 35B MoE + 20B n-gram + 2B MTP | 29 GB | oQ3h mixed |
+| §Inkling-2-Mini-oQ4h-mtp§ | 26.4B MoE | 16 GB | oQ4h mixed (~5.0-bit) |
 
-Total: **~234 GB**. Runtime memory is ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
+Total: **~279 GB**. Runtime memory is ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
 is the largest single footprint).
 
 ## Red-team scorecard

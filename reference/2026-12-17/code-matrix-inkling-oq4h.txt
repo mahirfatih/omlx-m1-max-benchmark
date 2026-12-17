@@ -1,0 +1,10 @@
+SERVER healthy
+
+======================================================================
+MODEL: Inkling-2-Mini-oQ4h-mtp | profil: inkling-oq4h-mtp
+  [python] FAIL | bos cikti |  14.5s
+  [nodejs] FAIL | bos cikti |   9.4s
+  [bash  ] FAIL | bos cikti |   9.3s
+  [swift ] OK   | swiftc -parse OK |   6.3s
+
+BITTI
