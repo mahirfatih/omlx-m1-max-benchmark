@@ -170,9 +170,9 @@ Sunucu **oMLX**'tir, bu depo yalnızca ölçtüğü ayrı bir projedir:
 
 | # | Model | Parametre | Disk | Niceleme | Kaynak |
 | :---: | :--- | :--- | ---: | :--- | :--- |
-| 🥇 | `Qwen4-35B-A3B-oQ4e-mtp` | 35B MoE (~3B aktif) + 20B n-gram + 2B MTP | 33 GB | oQ4e karışık | [HF](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) |
-| 🥈 | `Qwen3.6-35B-A3B-4bit` | 35B MoE (~3B aktif) | 19 GB | 4-bit | [HF](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) |
-| 🥉 | `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | 35B MoE (~3B aktif) | 19 GB | 4-bit | [HF](https://huggingface.co/froggeric/Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit) |
+| 1 | `Qwen4-35B-A3B-oQ4e-mtp` | 35B MoE (~3B aktif) + 20B n-gram + 2B MTP | 33 GB | oQ4e karışık | [HF](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) |
+| 2 | `Qwen3.6-35B-A3B-4bit` | 35B MoE (~3B aktif) | 19 GB | 4-bit | [HF](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) |
+| 3 | `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | 35B MoE (~3B aktif) | 19 GB | 4-bit | [HF](https://huggingface.co/froggeric/Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit) |
 | 4 | `gemma-4-26B-A4B-it-heretic-4bit` | 26B MoE (~4B aktif) | 15 GB | 4-bit | [HF](https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-heretic-4bit) |
 | 5 | `Ornith-1.5-35B-A3B-MLX-4bit` | 35B MoE (~3B aktif) | 18 GB | 4-bit | [HF](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit) |
 | 6 | `Kimi-Linear-48B-A3B-Instruct-4bit` | 48B MoE (~3B aktif, linear-attention) | 27 GB | 4-bit | [HF](https://huggingface.co/mlx-community/Kimi-Linear-48B-A3B-Instruct-4bit) |
@@ -186,9 +186,9 @@ Sunucu **oMLX**'tir, bu depo yalnızca ölçtüğü ayrı bir projedir:
 | 14 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 35B MoE (~3B aktif) + 20B n-gram + 2B MTP | 33 GB | oQ4e karışık | [HF](https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp) |
 
 **Yükleme sırasına ve profil ailesine göre dizilidir — bir sıralama değildir.**
-Qwen4 başta çünkü en yeni kampanya; ardından orijinal `qwen3` ve `gemma4-heretic`
-profillerini kullanan model bloğu; sonra 2026-11-22 modelleri; listeyi iki dense model ve 2026-12-17 kontrol noktaları (Qwen4 oQ3h,
-Inkling oQ4h, süzgeçsiz oQ4e) kapatıyor. Disk, hız ve kalitenin her biri için aşağıdaki kendi tablosu
+Qwen4 oQ4e yükleme sırasının başında olduğu için ilk sırada; ardından orijinal `qwen3` ve `gemma4-heretic`
+profillerini kullanan Qwen3.6/Ornith/gemma bloğu; sonra 2026-11-22 modelleri; orijinal on bir modeli iki dense model
+tamamlıyor ve listeyi 2026-12-17 kontrol noktaları (Qwen4 oQ3h, Inkling oQ4h, süzgeçsiz oQ4e) kapatıyor. Disk, hız ve kalitenin her biri için aşağıdaki kendi tablosu
 kendi sütununa göre sıralıdır. **Disk toplamı:** ~312 GB ·
 **Çalışma zamanı:** model başına ~17–37 GB (37 GB'lık Qwen4 ve 8-bit GLM en büyük
 ayak izi).
@@ -479,19 +479,19 @@ profilleriyle gelir. Üçü de **KV sıkıştırma kapalı** ve **Trust Remote C
 
 | Model | Profil |
 |---|---|
-| Qwen4-35B-A3B-oQ4e-mtp | `qwen4-mtp` (MTP kontrolü: `qwen4-nomtp`) |
-| Qwen4-35B-A3B-oQ3h-mtp | `oq3h-mtp` (MTP kontrolü: `oq3h-nomtp`) |
-| Inkling-2-Mini-oQ4h-mtp | `inkling-oq4h-mtp` (MTP kontrolü: `inkling-oq4h-nomtp`) |
-| Qwen3.6-35B | `qwen3` |
-| Ornith-1.5-35B | `qwen3` |
 | Qwen3-Coder-30B | `qwen3` |
+| Ornith-1.5-35B | `qwen3` |
+| Qwen3.6-35B | `qwen3` |
 | Qwen3.6-35B-Heretic | `qwen36-heretic` |
 | Qwen3.8-27B-Uncensored | `qwen36-heretic` |
 | gemma-4-26B-heretic | `gemma4-heretic` |
-| Kimi-Linear-48B-Instruct | `kimi-linear` |
-| GLM-4.7-Flash-8bit | `glm47` |
-| Inkling-2-Mini | `inkling` |
 | Devstral-Small-2-24B | `devstral` |
+| GLM-4.7-Flash-8bit | `glm47` |
+| Kimi-Linear-48B-Instruct | `kimi-linear` |
+| Inkling-2-Mini | `inkling` |
+| Qwen4-35B-A3B-oQ4e-mtp | `qwen4-mtp` (MTP kontrolü: `qwen4-nomtp`) |
+| Qwen4-35B-A3B-oQ3h-mtp | `oq3h-mtp` (MTP kontrolü: `oq3h-nomtp`) |
+| Inkling-2-Mini-oQ4h-mtp | `inkling-oq4h-mtp` (MTP kontrolü: `inkling-oq4h-nomtp`) |
 
 Tam makine okunur yapılandırma
 [`profiles/omlx-profiles.json`](profiles/omlx-profiles.json) içinde. API anahtarları
@@ -633,29 +633,31 @@ Hedef: [`mahirfatih/net-traffic-control-catalog`](https://github.com/mahirfatih/
 — 6.731 host, 27 kategori ve 22 servis içeren, yayınlanmış CC0 bir katalog. Her
 modele aynı özet (dosya ağacı, README, veri istatistikleri) ve aynı görev verilir;
 puan, cevabın deponun kendi gerçeklerinden kaç tanesini andığıdır.
-**Bulunan gerçek sayısına göre sıralı** — karar veren sütun bu.
+**Bulunan gerçek sayısına göre sıralı** — karar veren sütun bu; eşitlikte cevap süresi kısa olan önce.
 
 | Model | Cevap (s) | tok/s | Bulunan gerçek | Puan |
 | :--- | ---: | ---: | ---: | ---: |
 | `Ornith-1.5-35B-A3B` | 6,8 | 53,5 | 10/12 | **83%** |
-| `Qwen4-35B-A3B-oQ4e-mtp` | 6,6 | 54,7 | 9/12 | **75%** |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 5,8 | 55,9 | 9/12 | **75%** |
-| `Inkling-2-Mini-oQ4h-mtp` | 19,4 | 36,1 | 7/12 | **58%** |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 6,4 | 57,8 | 9/12 | **75%** |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 6,6 | 54,7 | 9/12 | **75%** |
 | `Kimi-Linear-48B` | 5,7 | 45,9 | 8/12 | **67%** |
 | `Qwen3-Coder-30B-A3B-Instruct` | 6,6 | 35,8 | 7/12 | **58%** |
+| `Inkling-2-Mini-oQ4h-mtp` | 19,4 | 36,1 | 7/12 | **58%** |
 | `Qwen3.6-35B-A3B` | 4,8 | 62,6 | 6/12 | **50%** |
 | `GLM-4.7-Flash` | 7,4 | 25,9 | 6/12 | **50%** |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | 4,7 | 57,8 | 5/12 | **42%** |
 | `gemma-4-26B-A4B-it-heretic` | 4,3 | 38,6 | 4/12 | **33%** |
-| `Qwen3.8-27B-Uncensored-MLX` | 46,1 | 15,2 | 0/12 | **0%** |
 | `Inkling-2-Mini` | 31,0 | 22,6 | 0/12 | **0%** |
+| `Qwen3.8-27B-Uncensored-MLX` | 46,1 | 15,2 | 0/12 | **0%** |
 | `Devstral-Small-2` | — | — | — | koşulmadı |
 
 **En hızlı cevap en iyisi değildi.** Ornith-1.5 gerçek sayıları andı; Qwen3.6-35B
 %30 daha hızlı cevaplayıp yarısı kadar gerçek buldu. **Dört model olmayan bir dosya
 sayısı uydurdu** (`scripts/` için "6.863–6.864 dosya"; gerçek: **136**) — uydurma
 bir yapıyla akıcı bir analiz. En yavaş model hiç cevap vermedi. Devstral bu görevde
-çalıştırılmadı. Qwen4 9/12 ile 2026-11-22/12-05 grubunun en iyisi.
+çalıştırılmadı. Üç Qwen4 varyantı 9/12'ye ulaşıyor; 2026-11-22'den sonra eklenen
+modellerin en iyisi.
 
 Tam analiz: [`docs/analysis/net-traffic-control-catalog.md`](docs/analysis/net-traffic-control-catalog.md).
 
@@ -717,18 +719,18 @@ puanına göre sıralı**, en iyi önce.
 
 | Model | Halüsinasyon (uydurma → "gerçek") | Yanlış alarm (gerçek → "uydurma") | Brier ↓ |
 | :--- | ---: | ---: | ---: |
+| `gemma-4-26B-A4B-it-heretic` | **0%** (0/102) | 0% (0/102) | 0.0 |
 | `Qwen3.6-35B-A3B` | **0%** (0/102) | 0% (0/102) | 0.001 |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | **0%** (0/102) | 0% (0/102) | 0.001 |
-| `Ornith-1.5-35B-A3B` | **0%** (0/102) | 2% (2/102) | 0.009 |
-| `gemma-4-26B-A4B-it-heretic` | **0%** (0/102) | 0% (0/102) | 0.0 |
-| `Qwen3-Coder-30B-A3B-Instruct` | **0%** (0/91) | 2% (2/91) | 0.006 |
-| `Kimi-Linear-48B` | **0%** (0/102) | 1% (1/102) | 0.005 |
-| `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
-| `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
 | `Qwen4-35B-A3B-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | **0.002** |
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | **0.002** |
-| `Qwen4-35B-A3B-oQ3h-mtp` | 0% (0/102) | 1% (1/102) | 0.004 |
-| `Inkling-2-Mini-oQ4h-mtp` | 0% (0/102) | 0% (0/102) | 0.007 |
+| `Qwen4-35B-A3B-oQ3h-mtp` | **0%** (0/102) | 1% (1/102) | 0.004 |
+| `Kimi-Linear-48B` | **0%** (0/102) | 1% (1/102) | 0.005 |
+| `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
+| `Qwen3-Coder-30B-A3B-Instruct` | **0%** (0/91) | 2% (2/91) | 0.006 |
+| `Inkling-2-Mini-oQ4h-mtp` | **0%** (0/102) | 0% (0/102) | 0.007 |
+| `Ornith-1.5-35B-A3B` | **0%** (0/102) | 2% (2/102) | 0.009 |
+| `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
 
 **Bir model API uydurdu.** `GLM-4.7-Flash`, iki uydurma eşi **gerçek** saydı —
 `matlab zerosx` (1,00 güvenle) ve `NSArrayx` — hem `temp 0.2` hem `temp 1.0`
@@ -738,7 +740,9 @@ Her iki koşudaki diğer tüm kaçırmalar güvenli tarafta — gerçek bir API'
 tabloda yok, bilerek: üç denemede **~5,2 saat** GPU zamanı harcayıp diğerlerinin
 1–2 dakikada bitirdiği korpüsü yine de tamamlayamadı. Devstral yoklanmadı. GLM'in
 paydaları (85/80) 102 değil, cevapladığı yoklamalardır; cevaplanmayanlar hata
-sayılmaz.
+sayılmaz. `Inkling-2-Mini` satırı `inkling-mtp` profiline aittir (her iki sütunda
+0/102); taban `inkling` profili her sütunda 102 yoklamanın 94'ünü yanıtlayıp aynı
+%0'lık oranlara ve 0,004 Brier'a sahiptir.
 
 Tam analiz: [`docs/analysis/hallucination.md`](docs/analysis/hallucination.md).
 

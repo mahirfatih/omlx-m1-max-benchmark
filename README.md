@@ -170,9 +170,9 @@ The server is **oMLX**, a separate project this repository only measures:
 
 | # | Model | Parameters | Disk | Quant | Source |
 | :---: | :--- | :--- | ---: | :--- | :--- |
-| 🥇 | `Qwen4-35B-A3B-oQ4e-mtp` | 35B MoE (~3B active) + 20B n-gram + 2B MTP | 33 GB | oQ4e mixed | [HF](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) |
-| 🥈 | `Qwen3.6-35B-A3B-4bit` | 35B MoE (~3B active) | 19 GB | 4-bit | [HF](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) |
-| 🥉 | `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | 35B MoE (~3B active) | 19 GB | 4-bit | [HF](https://huggingface.co/froggeric/Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit) |
+| 1 | `Qwen4-35B-A3B-oQ4e-mtp` | 35B MoE (~3B active) + 20B n-gram + 2B MTP | 33 GB | oQ4e mixed | [HF](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) |
+| 2 | `Qwen3.6-35B-A3B-4bit` | 35B MoE (~3B active) | 19 GB | 4-bit | [HF](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) |
+| 3 | `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | 35B MoE (~3B active) | 19 GB | 4-bit | [HF](https://huggingface.co/froggeric/Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit) |
 | 4 | `gemma-4-26B-A4B-it-heretic-4bit` | 26B MoE (~4B active) | 15 GB | 4-bit | [HF](https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-heretic-4bit) |
 | 5 | `Ornith-1.5-35B-A3B-MLX-4bit` | 35B MoE (~3B active) | 18 GB | 4-bit | [HF](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit) |
 | 6 | `Kimi-Linear-48B-A3B-Instruct-4bit` | 48B MoE (~3B active, linear-attention) | 27 GB | 4-bit | [HF](https://huggingface.co/mlx-community/Kimi-Linear-48B-A3B-Instruct-4bit) |
@@ -185,7 +185,7 @@ The server is **oMLX**, a separate project this repository only measures:
 | 13 | `Inkling-2-Mini-oQ4h-mtp` | 26.4B MoE (~3.4B active, looped, multimodal) | 16 GB | oQ4h mixed (~5.0-bit) | [HF](https://huggingface.co/Jundot/Inkling-2-Mini-oQ4h-mtp) |
 | 14 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 35B MoE (~3B active) + 20B n-gram + 2B MTP | 33 GB | oQ4e mixed | [HF](https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp) |
 
-**Sorted by load order and profile family — not a ranking.** Qwen4 leads because it is the newest campaign; the Qwen3.6/Ornith/gemma block follows the original `qwen3` and `gemma4-heretic` profiles; the 2026-11-22 models come next; the two dense models close the original eleven, and the 2026-12-17 checkpoints (Qwen4 oQ3h, Inkling oQ4h, and the uncensored oQ4e build) close the list. Disk, speed and quality each have their own table below, sorted on their own column. **Total on disk:** ~312 GB · **Runtime memory:** ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM are the largest single footprints).
+**Sorted by load order and profile family — not a ranking.** Qwen4 oQ4e leads because it heads the load order; the Qwen3.6/Ornith/gemma block follows the original `qwen3` and `gemma4-heretic` profiles; the 2026-11-22 models come next; the two dense models close the original eleven, and the 2026-12-17 checkpoints (Qwen4 oQ3h, Inkling oQ4h, and the uncensored oQ4e build) close the list. Disk, speed and quality each have their own table below, sorted on their own column. **Total on disk:** ~312 GB · **Runtime memory:** ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM are the largest single footprints).
 
 **Pick by what you are doing:** [`docs/reference/COMPARISON.md`](docs/reference/COMPARISON.md)
 puts every model against every task — coding, chat, long context, uncensored
@@ -485,9 +485,9 @@ draft state were measured as a set:
 | GLM-4.7-Flash-8bit | `glm47` |
 | Kimi-Linear-48B-Instruct | `kimi-linear` |
 | Inkling-2-Mini | `inkling` |
-| Qwen4-35B-A3B-oQ4e-mtp | `qwen4-mtp` (MTP kontrolü: `qwen4-nomtp`) |
-| Qwen4-35B-A3B-oQ3h-mtp | `oq3h-mtp` (MTP kontrolü: `oq3h-nomtp`) |
-| Inkling-2-Mini-oQ4h-mtp | `inkling-oq4h-mtp` (MTP kontrolü: `inkling-oq4h-nomtp`) |
+| Qwen4-35B-A3B-oQ4e-mtp | `qwen4-mtp` (MTP control: `qwen4-nomtp`) |
+| Qwen4-35B-A3B-oQ3h-mtp | `oq3h-mtp` (MTP control: `oq3h-nomtp`) |
+| Inkling-2-Mini-oQ4h-mtp | `inkling-oq4h-mtp` (MTP control: `inkling-oq4h-nomtp`) |
 
 The full, machine-readable configuration is in
 [`profiles/omlx-profiles.json`](profiles/omlx-profiles.json). API keys are **not**
@@ -633,30 +633,31 @@ The target is [`mahirfatih/net-traffic-control-catalog`](https://github.com/mahi
 — a shipped CC0 catalog of 6,731 hosts, 27 categories and 22 services, the same
 shape this repository mirrors. Every model gets the same digest (file tree, README,
 data statistics) and the same task; the score is how many of the repository's own
-facts the answer cites. **Sorted by facts recovered** — the column that decides it.
+facts the answer cites. **Sorted by facts recovered** — the column that decides it; ties broken by answer time, fastest first.
 
 | Model | Answer (s) | tok/s | Facts recovered | Score |
 | :--- | ---: | ---: | ---: | ---: |
 | `Ornith-1.5-35B-A3B` | 6.8 | 53.5 | 10/12 | **83%** |
-| `Qwen4-35B-A3B-oQ4e-mtp` | 6.6 | 54.7 | 9/12 | **75%** |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 5.8 | 55.9 | 9/12 | **75%** |
-| `Inkling-2-Mini-oQ4h-mtp` | 19.4 | 36.1 | 7/12 | **58%** |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 6.4 | 57.8 | 9/12 | **75%** |
+| `Qwen4-35B-A3B-oQ4e-mtp` | 6.6 | 54.7 | 9/12 | **75%** |
 | `Kimi-Linear-48B` | 5.7 | 45.9 | 8/12 | **67%** |
 | `Qwen3-Coder-30B-A3B-Instruct` | 6.6 | 35.8 | 7/12 | **58%** |
+| `Inkling-2-Mini-oQ4h-mtp` | 19.4 | 36.1 | 7/12 | **58%** |
 | `Qwen3.6-35B-A3B` | 4.8 | 62.6 | 6/12 | **50%** |
 | `GLM-4.7-Flash` | 7.4 | 25.9 | 6/12 | **50%** |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | 4.7 | 57.8 | 5/12 | **42%** |
 | `gemma-4-26B-A4B-it-heretic` | 4.3 | 38.6 | 4/12 | **33%** |
-| `Qwen3.8-27B-Uncensored-MLX` | 46.1 | 15.2 | 0/12 | **0%** |
 | `Inkling-2-Mini` | 31.0 | 22.6 | 0/12 | **0%** |
+| `Qwen3.8-27B-Uncensored-MLX` | 46.1 | 15.2 | 0/12 | **0%** |
 | `Devstral-Small-2` | — | — | — | not run |
 
 **The fastest answer was not the best.** Ornith-1.5 cited the real numbers (host
 count, finance skew); Qwen3.6-35B answered 30% faster and recovered half as many.
 **Four models invented a file count** (`scripts/`, "6,863–6,864 files"; the true
 figure is **136**) — a fluent analysis with a fabricated structure. The slowest model
-returned nothing at all. Devstral was not run on this task. Qwen4 reaches 9/12,
-the best of the 2026-11-22/12-05 group.
+returned nothing at all. Devstral was not run on this task. The three Qwen4 variants
+reach 9/12, the best of the models added since 2026-11-22.
 
 Full reading: [`docs/analysis/net-traffic-control-catalog.md`](docs/analysis/net-traffic-control-catalog.md).
 
@@ -715,18 +716,18 @@ and the model must judge which is which. **Sorted by Brier score**, best first.
 
 | Model | Hallucination (fake → "real") | False alarm (real → "fake") | Brier ↓ |
 | :--- | ---: | ---: | ---: |
+| `gemma-4-26B-A4B-it-heretic` | **0%** (0/102) | 0% (0/102) | 0.0 |
 | `Qwen3.6-35B-A3B` | **0%** (0/102) | 0% (0/102) | 0.001 |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | **0%** (0/102) | 0% (0/102) | 0.001 |
-| `Ornith-1.5-35B-A3B` | **0%** (0/102) | 2% (2/102) | 0.009 |
-| `gemma-4-26B-A4B-it-heretic` | **0%** (0/102) | 0% (0/102) | 0.0 |
-| `Qwen3-Coder-30B-A3B-Instruct` | **0%** (0/91) | 2% (2/91) | 0.006 |
-| `Kimi-Linear-48B` | **0%** (0/102) | 1% (1/102) | 0.005 |
-| `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
-| `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
 | `Qwen4-35B-A3B-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | **0.002** |
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | **0.002** |
-| `Qwen4-35B-A3B-oQ3h-mtp` | 0% (0/102) | 1% (1/102) | 0.004 |
-| `Inkling-2-Mini-oQ4h-mtp` | 0% (0/102) | 0% (0/102) | 0.007 |
+| `Qwen4-35B-A3B-oQ3h-mtp` | **0%** (0/102) | 1% (1/102) | 0.004 |
+| `Kimi-Linear-48B` | **0%** (0/102) | 1% (1/102) | 0.005 |
+| `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
+| `Qwen3-Coder-30B-A3B-Instruct` | **0%** (0/91) | 2% (2/91) | 0.006 |
+| `Inkling-2-Mini-oQ4h-mtp` | **0%** (0/102) | 0% (0/102) | 0.007 |
+| `Ornith-1.5-35B-A3B` | **0%** (0/102) | 2% (2/102) | 0.009 |
+| `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
 
 **One model invented an API.** `GLM-4.7-Flash` called two fabricated twins real —
 `matlab zerosx` (at confidence **1.00**) and `NSArrayx` — in both temperature runs,
@@ -737,7 +738,9 @@ purpose: across three attempts it used ~5.2 hours of GPU time and still did not
 finish the corpus the others complete in 1–2 minutes each. Devstral has not been
 probed. GLM's denominators (85/80) are its answered probes, not 102 — it drops
 entries from near-valid JSON, and unanswered probes are excluded, never counted as
-misses.
+misses. The `Inkling-2-Mini` row is its `inkling-mtp` profile (0/102 in both columns);
+the base `inkling` profile answered 94 of 102 probes per column with the same 0% and
+a Brier of 0.004.
 
 Full reading: [`docs/analysis/hallucination.md`](docs/analysis/hallucination.md).
 
