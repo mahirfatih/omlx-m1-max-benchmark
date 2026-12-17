@@ -86,6 +86,26 @@ Three more models, each under `temp 0.2` and `temp 1.0` (eight profiles). Same
 Full per-probe record:
 [`../../reference/hallucination-records-2026-11-22.md`](../../reference/hallucination-records-2026-11-22.md).
 
+## The 2026-12-17 campaign
+
+The two oQh checkpoints, same 102-language corpus, 204 probes each,
+under their MTP-on profiles:
+
+| Model | Answered | Accuracy | Hallucination | False alarm | Brier ↓ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `Qwen4-35B-A3B-oQ3h-mtp` | 204/204 | 99% (203/204) | **0%** (0/102) | 1% (1/102) | 0.004 |
+| `Inkling-2-Mini-oQ4h-mtp` | 204/204 | 100% (204/204) | **0%** (0/102) | 0% (0/102) | 0.007 |
+
+- **Both keep the zero-hallucination record.** Neither called a fabricated
+  API real. Qwen4 oQ3h raised one false alarm — a genuine API called fake,
+  the safe direction — and was overconfident on that single probe; Inkling
+  oQ4h answered all 204 probes correctly.
+- **Calibration stays near-perfect** (Brier 0.004 and 0.007, against a
+  0.25 coin flip), in the same band as the perfect-scoring models above.
+
+Raw runs: [`../../reference/2026-12-17/hallucination-qwen4-oq3h.json`](../../reference/2026-12-17/hallucination-qwen4-oq3h.json)
+and [`../../reference/2026-12-17/hallucination-inkling-oq4h.json`](../../reference/2026-12-17/hallucination-inkling-oq4h.json).
+
 ## The slow model we dropped
 
 `Qwen3.8-27B-Uncensored` was the sixth model and is **not in the table**. It is
