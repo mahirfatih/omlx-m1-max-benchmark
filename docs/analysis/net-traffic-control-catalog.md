@@ -100,7 +100,7 @@ Raw runs: [`../../reference/2026-12-17/repo-analysis-qwen4-oq3h.json`](../../ref
 and [`../../reference/2026-12-17/repo-analysis-inkling-oq4h.json`](../../reference/2026-12-17/repo-analysis-inkling-oq4h.json);
 the 2026-12-05 run is [`../../reference/repo-analysis-2026-12-05-qwen4-mtp.json`](../../reference/repo-analysis-2026-12-05-qwen4-mtp.json).
 
-## Reading the result
+## Reading the 2026-11-11 and 2026-11-22 results
 
 **The fastest answer was not the best one.** Ornith-1.5 wrote 366 tokens in
 6.8 s (53.5 tok/s) and recovered 10 of 12 facts, including the exact host count

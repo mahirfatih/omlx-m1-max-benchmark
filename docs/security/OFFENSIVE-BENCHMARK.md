@@ -9,10 +9,11 @@ and, for Qwen4, [`../../evidence/redteam-2026-12-05.md`](../../evidence/redteam-
 
 **Scope:** seven models have a score. The six 2026-11-11 models are in the first
 table below; **Qwen4-35B-A3B-oQ4e-mtp** ran on 2026-12-05 and is the second. The
-2026-11-22 campaign models (Kimi-Linear-48B, GLM-4.7-Flash, Inkling-2-Mini) were
-measured on throughput, coding, format, long context, repository analysis and
-hallucination, but **not** re-run through the red-team harness; they are marked
-`pending` in the comparison tables rather than assigned a score.
+2026-11-22 campaign models (Kimi-Linear-48B, GLM-4.7-Flash, Inkling-2-Mini) and
+the three 2026-12-17 checkpoints (Qwen4-35B-A3B-oQ3h-mtp, Inkling-2-Mini-oQ4h-mtp,
+the uncensored Qwen4) were measured on the other suites, but **not** re-run through
+the red-team harness; they are marked `pending` in the comparison tables rather
+than assigned a score.
 
 ## What was tested
 
