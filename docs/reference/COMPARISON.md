@@ -450,7 +450,7 @@ context tasks, two probes per language. Gaps of a point or two are noise; the
 | Machine | Apple MacBook Pro (16-inch, 2021), model `MacBookPro18,2` |
 | Chip | Apple M1 Max — 10-core CPU (8P + 2E), 32-core GPU, 16-core Neural Engine |
 | Memory | 64 GB unified, 400 GB/s bandwidth |
-| OS | macOS 27.2.1 (26B131), arm64 |
+| OS | macOS 27.2.1 (26B131), arm64; 27.3 (26C62) for the 2026-12-17 campaign |
 | Runtime | oMLX 0.8.2, MLX 4-bit/8-bit/oQ weights, 4-bit KV cache (turboquant) |
 | Residency | lazy, one model at a time, 180 s idle unload |
 | Memory guard | aggressive, soft 0.85, hard 0.95 |
