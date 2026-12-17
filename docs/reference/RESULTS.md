@@ -18,7 +18,7 @@ are preserved verbatim (Turkish, with the full settings dump) in
 
 | Item | Value |
 | :--- | :--- |
-| Server | oMLX `0.8.6rc2` live on 2026-12-16; each run keeps its own version — `0.8.5 (4100)` for 2026-12-05 and 2026-12-09, `0.8.2` for 2026-11-22, `0.7.3` for 2026-11-11 |
+| Server | oMLX `0.8.6rc2` live on 2026-12-16 and 2026-12-17; each run keeps its own version — `0.8.5 (4100)` for 2026-12-05 and 2026-12-09, `0.8.2` for 2026-11-22, `0.7.3` for 2026-11-11 |
 | Endpoint | `http://127.0.0.1:8000/v1` (loopback only) |
 | Chip | Apple M1 Max (10 cores: 8P + 2E) |
 | Memory | 64 GB unified |
