@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-17",
   "note": "One canonical row per model, at its base profile. Variant profiles and the per-campaign files are kept beside this one.",
   "target": {
     "name": "net-traffic-control-catalog",
@@ -81,6 +81,27 @@
       "coverage": 0.75,
       "answer_s": 6.57,
       "date": "2026-12-05"
+    },
+    {
+      "model": "Qwen4-35B-A3B-oQ3h-mtp",
+      "profile": "oq3h-mtp",
+      "coverage": 0.75,
+      "answer_s": 5.83,
+      "date": "2026-12-17"
+    },
+    {
+      "model": "Qwen4-35B-A3B-Uncensored-oQ4e-mtp",
+      "profile": "qwen4u-mtp",
+      "coverage": 0.75,
+      "answer_s": 6.38,
+      "date": "2026-12-17"
+    },
+    {
+      "model": "Inkling-2-Mini-oQ4h-mtp",
+      "profile": "inkling-oq4h-mtp",
+      "coverage": 0.583,
+      "answer_s": 19.37,
+      "date": "2026-12-17"
     }
   ]
 }
