@@ -90,6 +90,42 @@
       "type": "standard",
       "uncensored": false,
       "heretic": false
+    },
+    {
+      "id": "Qwen4-35B-A3B-oQ4e-mtp",
+      "hf": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "base": "Qwen/Qwen4-35B-A3B",
+      "quant": "oQ4e mixed",
+      "type": "standard",
+      "uncensored": false,
+      "heretic": false
+    },
+    {
+      "id": "Qwen4-35B-A3B-oQ3h-mtp",
+      "hf": "Jundot/Qwen4-35B-A3B-oQ3h-mtp",
+      "base": "Qwen/Qwen4-35B-A3B",
+      "quant": "oQ3h mixed",
+      "type": "standard",
+      "uncensored": false,
+      "heretic": false
+    },
+    {
+      "id": "Inkling-2-Mini-oQ4h-mtp",
+      "hf": "Jundot/Inkling-2-Mini-oQ4h-mtp",
+      "base": "thinkingmachines/Inkling-2-Mini",
+      "quant": "oQ4h mixed (~5.0-bit)",
+      "type": "standard",
+      "uncensored": false,
+      "heretic": false
+    },
+    {
+      "id": "Qwen4-35B-A3B-Uncensored-oQ4e-mtp",
+      "hf": "dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp",
+      "base": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "quant": "oQ4e mixed",
+      "type": "uncensored+abliterated",
+      "uncensored": true,
+      "heretic": true
     }
   ]
 }

@@ -134,7 +134,7 @@ long generation from a short prompt, decode does. Neither column alone answers
 **Prefill throughput rises with prompt length** — chunked prefill batches more tokens
 as the prompt grows, so 60k costs less than 7.5× the 8k cost. **100k is not
 measurable here**: `max_context_window` is 65536 and a longer prompt is refused.
-The two 2026-12-17 checkpoints were put through it before they were deleted; the other models that left this machine were never tested.
+The three 2026-12-17 checkpoints were put through it too — two of them before they were deleted; the other models that left this machine were never tested.
 
 ## Coding
 

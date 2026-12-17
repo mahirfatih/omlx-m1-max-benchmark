@@ -1,5 +1,5 @@
 {
-  "note": "Verified against the HuggingFace API on 2026-11-11 (the original six models) and again on 2026-11-22 (Devstral-Small-2 and the three campaign models). The `tags` field lists the classification-relevant tags the repo carries.",
+  "note": "Verified against the HuggingFace API on 2026-11-11 (the original six models), again on 2026-11-22 (Devstral-Small-2 and the three campaign models), and again on 2026-12-17 for the Qwen4 oQ4e/oQ3h builds, the Uncensored oQ4e edit and Inkling oQ4h. The `tags` field lists the classification-relevant tags the repo carries.",
   "repos": [
     {
       "local": "Qwen3-Coder-30B-A3B-Instruct-4bit",
@@ -140,6 +140,68 @@
         "oQ4e",
         "mtp",
         "trust-remote-code",
+        "qwen4_moe"
+      ]
+    },
+    {
+      "local": "Qwen4-35B-A3B-oQ4e-mtp",
+      "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "url": "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "base_model": "Qwen/Qwen4-35B-A3B",
+      "base_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "tags": [
+        "mlx",
+        "oq",
+        "oQ4e",
+        "mtp",
+        "trust-remote-code",
+        "qwen4_moe"
+      ]
+    },
+    {
+      "local": "Qwen4-35B-A3B-oQ3h-mtp",
+      "repo": "Jundot/Qwen4-35B-A3B-oQ3h-mtp",
+      "url": "https://huggingface.co/Jundot/Qwen4-35B-A3B-oQ3h-mtp",
+      "base_model": "Qwen/Qwen4-35B-A3B",
+      "base_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "tags": [
+        "mlx",
+        "oq",
+        "oqh",
+        "oqh-trellis",
+        "mtp",
+        "qwen4_moe"
+      ]
+    },
+    {
+      "local": "Inkling-2-Mini-oQ4h-mtp",
+      "repo": "Jundot/Inkling-2-Mini-oQ4h-mtp",
+      "url": "https://huggingface.co/Jundot/Inkling-2-Mini-oQ4h-mtp",
+      "base_model": "thinkingmachines/Inkling-2-Mini",
+      "base_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "tags": [
+        "mlx",
+        "inkling2_loop",
+        "oq",
+        "oqh",
+        "mtp",
+        "image-text-to-text",
+        "4-bit"
+      ]
+    },
+    {
+      "local": "Qwen4-35B-A3B-Uncensored-oQ4e-mtp",
+      "repo": "dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp",
+      "url": "https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp",
+      "base_model": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "base_url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "tags": [
+        "mlx",
+        "oq",
+        "oQ4e",
+        "mtp",
+        "uncensored",
+        "abliterated",
         "qwen4_moe"
       ]
     }

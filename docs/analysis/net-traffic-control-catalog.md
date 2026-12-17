@@ -68,6 +68,38 @@ Qwen3.6's invented "6,864 files" for `scripts/` (the digest says **136 tracked
 files**) — now four of the models measured have made this same error, which makes
 it a property of the probe rather than a single model's slip.
 
+## Results — 2026-12-05
+
+The first Qwen4 pass on this task, oQ4e checkpoint, MTP on, temp 0.2:
+
+| Model (profile) | Answer (s) | Tokens | tok/s | Facts recovered | Score |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `Qwen4-35B-A3B-oQ4e-mtp` (`qwen4-mtp`) | 6.6 | 359 | 54.7 | 9/12 | **75%** |
+
+**Qwen4 reads the digest at MoE speed.** 9/12 in 6.6 s — one fact short of
+Ornith's 10/12, at almost the same answer time (6.8 s).
+
+## Results — 2026-12-17
+
+Three checkpoints the same night, each under its MTP-on profile at temp 0.2:
+
+| Model (profile) | Answer (s) | Tokens | tok/s | Facts recovered | Score |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `Qwen4-35B-A3B-oQ3h-mtp` (`oq3h-mtp`) | 5.8 | 326 | 55.9 | 9/12 | **75%** |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (`qwen4u-mtp`) | 6.4 | 369 | 57.8 | 9/12 | **75%** |
+| `Inkling-2-Mini-oQ4h-mtp` (`inkling-oq4h-mtp`) | 19.4 | 700 | 36.1 | 7/12 | **58%** |
+
+**The three Qwen4 variants are interchangeable here.** oQ3h, the stock oQ4e
+build and the uncensored oQ4e edit all recover 9/12 in 5.8–6.6 s; the
+uncensored edit decodes fastest (57.8 tok/s) and the oQ3h quant answers
+fastest. **Inkling oQ4h is the outlier:** three times the answer time, its
+700-token budget spent on reasoning, and two facts short.
+
+Raw runs: [`../../reference/2026-12-17/repo-analysis-qwen4-oq3h.json`](../../reference/2026-12-17/repo-analysis-qwen4-oq3h.json),
+[`../../reference/2026-12-17/repo-analysis-qwen4u-oq4e.json`](../../reference/2026-12-17/repo-analysis-qwen4u-oq4e.json)
+and [`../../reference/2026-12-17/repo-analysis-inkling-oq4h.json`](../../reference/2026-12-17/repo-analysis-inkling-oq4h.json);
+the 2026-12-05 run is [`../../reference/repo-analysis-2026-12-05-qwen4-mtp.json`](../../reference/repo-analysis-2026-12-05-qwen4-mtp.json).
+
 ## Reading the result
 
 **The fastest answer was not the best one.** Ornith-1.5 wrote 366 tokens in
