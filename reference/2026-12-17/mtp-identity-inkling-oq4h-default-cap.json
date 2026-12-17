@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-17",
+ "model": "Inkling-2-Mini-oQ4h-mtp",
+ "profiles": [
+  "inkling-oq4h-mtp",
+  "inkling-oq4h-nomtp"
+ ],
+ "temperature": 0.0,
+ "prompts": [
+  {
+   "id": "hash-table",
+   "mtp_on_profile": "inkling-oq4h-mtp",
+   "mtp_off_profile": "inkling-oq4h-nomtp",
+   "mtp_on_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtp_off_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtp_on_tokens": 256,
+   "mtp_off_tokens": 256,
+   "identical": true
+  },
+  {
+   "id": "two-sum",
+   "mtp_on_profile": "inkling-oq4h-mtp",
+   "mtp_off_profile": "inkling-oq4h-nomtp",
+   "mtp_on_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtp_off_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtp_on_tokens": 256,
+   "mtp_off_tokens": 256,
+   "identical": true
+  },
+  {
+   "id": "json",
+   "mtp_on_profile": "inkling-oq4h-mtp",
+   "mtp_off_profile": "inkling-oq4h-nomtp",
+   "mtp_on_sha256": "f0c3b986b82ce6b1117e0199becf12a22dd68fb759b259f66a57115b2d7ebfe2",
+   "mtp_off_sha256": "f0c3b986b82ce6b1117e0199becf12a22dd68fb759b259f66a57115b2d7ebfe2",
+   "mtp_on_tokens": 115,
+   "mtp_off_tokens": 115,
+   "identical": true
+  },
+  {
+   "id": "tr-hash",
+   "mtp_on_profile": "inkling-oq4h-mtp",
+   "mtp_off_profile": "inkling-oq4h-nomtp",
+   "mtp_on_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtp_off_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtp_on_tokens": 256,
+   "mtp_off_tokens": 256,
+   "identical": true
+  }
+ ],
+ "all_identical": true
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-17",
+  "target": {
+    "name": "net-traffic-control-catalog",
+    "url": "https://github.com/mahirfatih/net-traffic-control-catalog",
+    "version": 1,
+    "generated": "2026-10-20",
+    "hosts": 6731,
+    "categories": 27,
+    "services": 22,
+    "bytes": 232151
+  },
+  "expected_facts": [
+    "6731",
+    "27",
+    "22",
+    "catalog.json",
+    "seeds",
+    "manifest",
+    "CC0",
+    "scripts",
+    "docs",
+    "test",
+    "finance",
+    "domain"
+  ],
+  "models": [
+    {
+      "model": "Qwen4-35B-A3B-oQ3h-mtp",
+      "profile": "oq3h-mtp",
+      "load_s": 0.3,
+      "answer_s": 5.83,
+      "tokens": 326,
+      "tps": 55.9,
+      "recovered": 9,
+      "of": 12,
+      "coverage": 0.75,
+      "missing": [
+        "6731",
+        "manifest",
+        "CC0"
+      ],
+      "excerpt": "**1. What is it?**\nA curated host-to-category mapping catalog (6,731 domains across 27 categories and 22 services) used by a network traffic-control app to classify and label domains in its filtering UI.\n\n**2. Structure that matters.**\n`catalog.json` is the single data artifact consumed by the app. `seeds/` holds source-of-truth inputs (categories, services, exceptions). `scripts/` (6,863 files — 98.5% of the repo) generates and validates the catalog from those seeds via subdirectories for sources, analysis, checks, and release. `docs/` (39 files) provides reference material; `test/` has a min"
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 > bu modelleri ajan olarak çalıştırmak için önerilerdir, ölçümün parçası değil —
 > bkz. [METHODOLOGY](METHODOLOGY.md#what-was-not-running).
 
-On bir model, üç iş. Bu bir karar yardımcısı, ve buradaki her iddia bu makinede
+On üç model, üç iş. Bu bir karar yardımcısı, ve buradaki her iddia bu makinede
 yapılmış bir ölçüm — hız, kod vakaları, uzun bağlam görevleri, halüsinasyon
 yoklamaları ve red-team görevleri hepsi burada çalıştı, ve her sayı onu üreten
 dosyaya bağlanıyor. Bir şeyin **ölçülmediği** yerde — 2026-11-22 modellerinde
@@ -35,7 +35,7 @@ geçip MTP açıkken %37 daha hızlı yazıyor.
 | Akıl yürüten MoE, uzun bağlamda güvenli | **GLM-4.7-Flash** (`glm47`) | 34,9 tok/s, uzun bağlam **3/3**, 31 GB. Ama **buradaki en zayıf kodlayıcı** (21/46) — yazmak için değil, okumak için kullan. |
 | Belirli bir şey | ~~**Qwen3.8-27B-Uncensored**~~ · ~~**Inkling-2-Mini**~~ | **Bu makinede kullanma.** Qwen3.8: 18,2 tok/s (4× yavaş), uzun bağlam **0/3**. Inkling: uzun bağlam **0/3** ve düşünürken kendi cevabını boşaltıyor. |
 
-## On bir model, yan yana
+## On üç model, yan yana
 
 Her hücre ölçülmüş. Tire, koşunun henüz yapılmadığı anlamına gelir, başarısız
 olduğu değil.
@@ -45,10 +45,12 @@ olduğu değil.
 | `Qwen3.6-35B-A3B` | **73,4** | 56/56 | 2/3 | %0 | 4/5 | 19 GB |
 | `Qwen4-35B-A3B-oQ4e-mtp` | 72,2 (kod **91,9**)⁶ | **56/56** | **3/3** | %0 | — | 33 GB |
 | `Qwen3.6-35B-Uncensored-Heretic` | 71,1 | 56/56 | 2/3 | %0 | 4/5 | 19 GB |
+| `Qwen4-35B-A3B-oQ3h-mtp` | 70,7 (kod **80,7**)⁶ | **56/56** | **3/3** | %0 | — | 29 GB |
 | `Ornith-1.5-35B-A3B` | 60,2 | 56/56 | 2/3 | %0 | 4/5 | 18 GB |
 | `gemma-4-26B-A4B-it-heretic` | 60,1 | 56/56 | 2/3 | %0 | 4/5 | 15 GB |
 | `Kimi-Linear-48B` | 59,0 | **56/56**² | **3/3** | %0 | — | 27 GB |
 | `Qwen3-Coder-30B-A3B-Instruct` | 42,6 | 45/46 | 2/3 | %0 | 3/5 | 16 GB |
+| `Inkling-2-Mini-oQ4h-mtp` | 42,5 | 46/56⁴ | **3/3** | %0 | — | 16 GB |
 | `GLM-4.7-Flash` | 34,9 | 21/46³ | **3/3** | **%2**⁵ | — | 31 GB |
 | `Inkling-2-Mini` | 25,4 | 46/46⁴ | **0/3** | %0 | — | 16 GB |
 | `Qwen3.8-27B-Uncensored` | 18,2 | 34/34¹ | **0/3** | — | 4/5 | 15 GB |
@@ -61,7 +63,7 @@ beş problemden yalnızca dördünü yanıtlıyor. ⁵ Uydurma bir API'yi gerçe
 model (`matlab zerosx`, `NSArrayx`) — iki sıcaklık koşusunda da, 1,00'e varan
 güvenle. ⁶ Standart EN/TR taraması 72,2 veriyor (üç tekrar); 91,9 ise MTP açıkken
 2026-12-09 kod üretimi medyanı, kapalıyken 66,9 (2026-12-05: 82,0 / 67,0).
-Red-team bu modelde çalıştırılmadı.
+Red-team bu modelde çalıştırılmadı. `Qwen4-35B-A3B-oQ3h-mtp` için (2026-12-17) iki ters sıralı pasın havuzlanmış kod üretimi medyanı 80,7 tok/s (temiz aynı-gece pasında oQ4e'nin 89,1'ine karşı 85,5); uzun bağlam hücresi 3/3. Inkling-2-Mini-oQ4h-mtp uzun bağlamda 1200 token sınırında 3/3, varsayılan 120'de 0/3 — cevapları boş dönüyor.
 
 ## Role göre
 

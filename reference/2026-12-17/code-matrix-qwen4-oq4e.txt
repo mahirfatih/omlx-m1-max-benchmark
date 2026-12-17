@@ -1,0 +1,10 @@
+SERVER healthy
+
+======================================================================
+MODEL: Qwen4-35B-A3B-oQ4e-mtp | profil: qwen4-mtp
+  [python] OK   | python compile OK |   0.8s
+  [nodejs] OK   | node --check OK |   0.7s
+  [bash  ] OK   | bash -n OK |   0.8s
+  [swift ] OK   | swiftc -parse OK |   0.9s
+
+BITTI

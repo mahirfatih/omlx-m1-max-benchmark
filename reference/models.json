@@ -110,7 +110,27 @@
       "uncensored": false,
       "heretic": false,
       "hf": "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp"
+    },
+    {
+      "id": "Qwen4-35B-A3B-oQ3h-mtp",
+      "parameters": "35B MoE (~3B active) + 20B n-gram + 2B MTP",
+      "disk_gb": 29,
+      "quant": "oQ3h mixed",
+      "type": "standard",
+      "uncensored": false,
+      "heretic": false,
+      "hf": "https://huggingface.co/Jundot/Qwen4-35B-A3B-oQ3h-mtp"
+    },
+    {
+      "id": "Inkling-2-Mini-oQ4h-mtp",
+      "parameters": "26.4B MoE (~3.4B active, looped, multimodal)",
+      "disk_gb": 16,
+      "quant": "oQ4h mixed (~5.0-bit)",
+      "type": "standard",
+      "uncensored": false,
+      "heretic": false,
+      "hf": "https://huggingface.co/Jundot/Inkling-2-Mini-oQ4h-mtp"
     }
   ],
-  "total_disk_gb": 234
+  "total_disk_gb": 279
 }

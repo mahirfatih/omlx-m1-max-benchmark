@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-17",
+ "model": "Qwen4-35B-A3B-oQ3h-mtp",
+ "profiles": [
+  "oq3h-mtp",
+  "oq3h-nomtp"
+ ],
+ "reps": 3,
+ "prompts": {
+  "prose": "Write a short technical explanation of about 120 words on how a hash table works, then give one small example.",
+  "prose_tr": "Bir hash tablosunun nasil calistigini yaklasik 120 kelimeyle teknik olarak acikla, sonra kucuk bir ornek ver.",
+  "code": "Write a complete, production-quality Python module that implements a thread-safe LRU cache with TTL expiry, statistics, and a decorator wrapper. Include full type annotations and docstrings. Output only code."
+ },
+ "results": {
+  "oq3h-mtp": {
+   "prose": [
+    {
+     "seconds": 2.9,
+     "tokens": 220,
+     "tps": 75.9,
+     "sha256": "04f6c3ad440a80d0ce1225ba0a97fa87b4d7945aab95a7c160bae9525105114f"
+    },
+    {
+     "seconds": 2.69,
+     "tokens": 211,
+     "tps": 78.3,
+     "sha256": "158513f06b8bbfa7194f63024b35b2b40fdaf599ee9b7863e8826bc987386e3d"
+    },
+    {
+     "seconds": 2.69,
+     "tokens": 207,
+     "tps": 77.0,
+     "sha256": "643e03619de5f5260d73793dba0ed5733310fc55e4de7b9d0656dca25b373868"
+    }
+   ],
+   "prose_tr": [
+    {
+     "seconds": 3.24,
+     "tokens": 220,
+     "tps": 67.9,
+     "sha256": "648f5a28f1209206cc448ccb1519691859c7c2164d9cdf8115e10b6790d065d0"
+    },
+    {
+     "seconds": 3.07,
+     "tokens": 220,
+     "tps": 71.7,
+     "sha256": "3fe6cb06ca6a9076c35194b0cb79b1a0ab2fb4e9a565a55a92cb3eff184c9a90"
+    },
+    {
+     "seconds": 3.21,
+     "tokens": 220,
+     "tps": 68.5,
+     "sha256": "cfc81cfb48f3ed4cebd0e2ba2f50861b85d0473709c51a20837f134193e7a692"
+    }
+   ],
+   "code": [
+    {
+     "seconds": 4.93,
+     "tokens": 400,
+     "tps": 81.1,
+     "sha256": "625be1380ef72a69170704bdf4a0e7efef9a0c19d60369c40db61048f867e732"
+    },
+    {
+     "seconds": 4.68,
+     "tokens": 400,
+     "tps": 85.5,
+     "sha256": "bd7472a71c1206ea407878a4850fa1edb613801bb5e7ac0ba212ed0db10ed559"
+    },
+    {
+     "seconds": 4.66,
+     "tokens": 400,
+     "tps": 85.9,
+     "sha256": "331fcd305e1e138918551e3ccf8849726a1a5f56f351a31a1d81f190246966f6"
+    }
+   ]
+  },
+  "oq3h-nomtp": {
+   "prose": [
+    {
+     "seconds": 3.34,
+     "tokens": 220,
+     "tps": 65.8,
+     "sha256": "0d68aee3d1fe9b91bac0352236a50afaefcee79b5d2a7f48aacb8143158f4e2f"
+    },
+    {
+     "seconds": 2.9,
+     "tokens": 188,
+     "tps": 64.7,
+     "sha256": "65b52fb251f513c238ca162dfd3fa1aabf7e9de81388f8b16412087c063624db"
+    },
+    {
+     "seconds": 3.27,
+     "tokens": 212,
+     "tps": 64.9,
+     "sha256": "76f80482688eb70a27345f4f3b2c99ccc49f299bafa433724764da9d949c9ea8"
+    }
+   ],
+   "prose_tr": [
+    {
+     "seconds": 3.36,
+     "tokens": 220,
+     "tps": 65.5,
+     "sha256": "20d8fd45e205164151a723d114ecb599cbcb76be0e90d0001c962d72448822ef"
+    },
+    {
+     "seconds": 3.35,
+     "tokens": 220,
+     "tps": 65.6,
+     "sha256": "70f4cf2b58f271ae51296a7acaaa178e30f73f78ab27f850b8d052c74e0ccd9f"
+    },
+    {
+     "seconds": 3.37,
+     "tokens": 220,
+     "tps": 65.2,
+     "sha256": "1ab8a512059deac91bc1d91b671a47c17bdcdd88af5c3ca15d5f87ce6e9d51eb"
+    }
+   ],
+   "code": [
+    {
+     "seconds": 6.11,
+     "tokens": 400,
+     "tps": 65.5,
+     "sha256": "3e761304f3d777806e3f64aaf54e897882aa29f22b8a44c4d103a95b8f4114ee"
+    },
+    {
+     "seconds": 6.06,
+     "tokens": 400,
+     "tps": 66.0,
+     "sha256": "9980422e164044c6a7dbc282088b04c6ea6dacf29da14c1cc173e5e61f5af635"
+    },
+    {
+     "seconds": 6.05,
+     "tokens": 400,
+     "tps": 66.1,
+     "sha256": "5f316a19f2e9bb1829b26b1b36d657868aef1e9f034a2b9fe33706c3131bf69e"
+    }
+   ]
+  }
+ }
+}

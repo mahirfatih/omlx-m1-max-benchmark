@@ -19,7 +19,7 @@ the page that shows the number it belongs to.
 ## Model architecture
 
 - **MoE** — Mixture of Experts. The model holds many parameters but runs only a
-  few per token; nine of the eleven models here read ~3B per token.
+  few per token; eleven of the thirteen models here read ~3B per token.
 - **Dense** — the opposite: every token reads every weight. The two dense models
   here are the slowest by a wide margin.
 - **GDN** — Gated DeltaNet, the linear-attention layer in Qwen4. Every fourth

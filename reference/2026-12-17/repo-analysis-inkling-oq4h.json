@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-17",
+  "target": {
+    "name": "net-traffic-control-catalog",
+    "url": "https://github.com/mahirfatih/net-traffic-control-catalog",
+    "version": 1,
+    "generated": "2026-10-20",
+    "hosts": 6731,
+    "categories": 27,
+    "services": 22,
+    "bytes": 232151
+  },
+  "expected_facts": [
+    "6731",
+    "27",
+    "22",
+    "catalog.json",
+    "seeds",
+    "manifest",
+    "CC0",
+    "scripts",
+    "docs",
+    "test",
+    "finance",
+    "domain"
+  ],
+  "models": [
+    {
+      "model": "Inkling-2-Mini-oQ4h-mtp",
+      "profile": "inkling-oq4h-mtp",
+      "load_s": 0.3,
+      "answer_s": 19.37,
+      "tokens": 700,
+      "tps": 36.1,
+      "recovered": 7,
+      "of": 12,
+      "coverage": 0.583,
+      "missing": [
+        "6731",
+        "27",
+        "22",
+        "manifest",
+        "CC0"
+      ],
+      "excerpt": "1. **What it is:** A JSON data catalog for the \"Net Traffic Control\" app that maps host names to a category (what a name is) and a service/product (whose it is), so Live Traffic / Allowed Sites screens can group and label domains.\n\n2. **Structure:** `catalog.json` (232 KB, v1) is the product; `seeds/` holds source seeds (categories.json, services.json, public-suffix-exceptions.json); `scripts/` is the bulk (6,863 files across analysis/catalog/checks/release/sources); `docs/` (39), `evidence/` (29), `reference/` (7) document it; only 2 test files plus CI workflows.\n\n3. **Data-quality risk:** Th"
+    }
+  ]
+}

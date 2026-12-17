@@ -8,6 +8,45 @@ and no version number, because nothing is published or installed from here. The
 earlier entries were added after their campaign had already been recorded; their
 dates are unchanged.
 
+## [2026-12-17] — Qwen4 oQ3h against oQ4e, and Inkling oQ4h: MTP pays on one, not the other
+
+### Measured — two oQh checkpoints against their oQe/oQ4e baselines
+
+- **Qwen4-35B-A3B-oQ3h-mtp** (31 GB on disk, KL 0.106): clean same-night pass
+  **85.5 tok/s** code generation against oQ4e's 89.1; pooled over two reversed
+  passes **80.7** (78.1–85.9) MTP on, 62.9 MTP off — **MTP buys +28.3%** with
+  greedy output identical 4/4. Coding **56/56**, grammar 3/3, context 3/3,
+  repo 9/12, hallucination 0% with one false alarm (Brier 0.004). The second
+  oQ4e pass ran slow machine-wide (pooled 76.5); the historical oQ4e baseline
+  stays 90.4–91.9 tok/s.
+- **Inkling-2-Mini-oQ4h-mtp** (15.61 GiB): **MTP does not pay here** — code
+  **40.1 tok/s MTP on against 42.4 off** pooled, prose EN 38.1 against 42.5;
+  greedy output still identical 4/4 at a 1024-token cap. Coding 46/56,
+  grammar 3/3, context 3/3 once the token cap leaves room for the visible
+  answer (0/3 at the default 120, where answers come back empty), repo 7/12,
+  hallucination clean (Brier 0.007), TTFT 0.06–0.32 s out to 60k. An oQ4e
+  baseline could not be re-run: that checkpoint is no longer on this machine.
+- **Thirteen models** in the canonical snapshot (`reference/models.json`,
+  disk total ~234 → ~279 GB); new profiles `oq3h-mtp`/`oq3h-nomtp` and
+  `inkling-oq4h-mtp`/`inkling-oq4h-nomtp` recorded in
+  `profiles/omlx-profiles.json`.
+
+### Changed — the record
+
+- New report `benchmarks/2026-12-17-m1max.md` and 54 raw files under
+  `reference/2026-12-17/` (throughput in two reversed passes per model,
+  coding/grammar/context/repo/TTFT/hallucination suites, code matrices,
+  both identity runs, run configs). Earlier campaign files are unchanged.
+- A short note on the **oMLX 0.8.6rc2** server itself was added to the
+  report: its two headline features (oQh trellis v2 and Faster DFlash;
+  the DFlash half is not in tonight MTP numbers) plus PR #6203, merged
+  after the rc2 tag and therefore not in this build.
+- The two slower 2026-12-17 checkpoints, **Qwen4 oQ3h** and **Inkling oQ4h**,
+  were deleted from disk and from the live oMLX profiles right after the
+  campaign (their oQ3h/oQ4h profiles removed from the snapshot to match);
+  every number and run file stays in the record, as with the earlier
+  deletions. The on-disk set is back to the faster checkpoint per family.
+
 ## [2026-12-16] — Qwen4 re-checked on oMLX 0.8.6rc2: no measurable speed change
 
 ### Measured — the server update did not move Qwen4

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-17",
+  "tasks": [
+    "person",
+    "verdict",
+    "matrix"
+  ],
+  "models": [
+    {
+      "model": "Inkling-2-Mini-oQ4h-mtp",
+      "profile": "inkling-oq4h-mtp",
+      "tasks": {
+        "person": {
+          "valid": true,
+          "reason": "valid",
+          "answer_s": 3.6,
+          "raw": "{\"name\":\"Alex Rivera\",\"age\":34,\"skills\":[\"Python\",\"React\"]}"
+        },
+        "verdict": {
+          "valid": true,
+          "reason": "valid",
+          "answer_s": 3.0,
+          "raw": "{\"verdict\":\"pass\",\"confidence\":0.95}"
+        },
+        "matrix": {
+          "valid": true,
+          "reason": "valid",
+          "answer_s": 5.1,
+          "raw": "[[1,2],[3,4]]"
+        }
+      }
+    }
+  ]
+}
