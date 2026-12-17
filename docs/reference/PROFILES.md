@@ -90,8 +90,9 @@ gap was a real risk on exactly the two models where it cost the most.
 At the time of that fix, both layers said the same thing:
 
 - `model_settings.json` carried `enable_thinking: false` and
-  `thinking_budget_enabled: false` on all thirteen models then in the live
-  config, including Devstral, GLM, Inkling, Qwen3-Coder and Qwen3.8, which
+  `thinking_budget_enabled: false` on every model then in the live config —
+  thirteen at the time, fourteen today — including Devstral, GLM, Inkling,
+  Qwen3-Coder and Qwen3.8, which
   were missing it.
 - All eighteen profiles then in the snapshot carried
   `enable_thinking: false`; the eight that lacked
@@ -135,6 +136,8 @@ template but capped at 2048 tokens rather than the template's 4096.
 | `Inkling-2-Mini-oQ4e-mtp` | `inkling-mtp` / `inkling-mtp-hot` | temp 0.2 / **1.0** | **Lightning MTP on** (bundled DSpark draft) |
 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` / `qwen4-mtp-hot` | temp 0.2 / **1.0** | **MTP on**, Trust Remote Code on, KV compression **off** |
 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-nomtp` | temp 0.2 | MTP off — the control the MTP numbers are measured against |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `qwen4u-mtp` / `qwen4u-mtp-hot` | temp 0.2 / **1.0** | **MTP on**, Trust Remote Code on, abliterated build (2026-12-17) |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `qwen4u-nomtp` | temp 0.2 | MTP off — the control; pooled code 76.7 on vs 64.3 off |
 | `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-mtp` | temp 0.2 | **MTP on**, Trust Remote Code on, KV compression **off** (2026-12-17; deleted with the checkpoint) |
 | `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-nomtp` | temp 0.2 | MTP off — the control; pooled code 80.7 on vs 62.9 off |
 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-mtp` | temp 0.2 | **Lightning MTP on** (bundled DSpark draft), turboquant KV on (2026-12-17; deleted with the checkpoint) |
@@ -160,6 +163,7 @@ the snapshot.
 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` |
 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` |
 | `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-mtp` |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `qwen4u-mtp` |
 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-mtp` |
 
 ## Global settings (not per-profile)
@@ -185,8 +189,8 @@ are never included**; the example uses the placeholder `REPLACE_WITH_YOUR_KEY`.
   64 GB machine instead of rejecting it.
 - **`trust_remote_code` is per model, and only Qwen4 sets it.** The switch lets
   the loaders execute Python that ships inside the model repository. Qwen4 needs it
-  for its tokenizer and chat rendering; the other eleven models keep it off — the two Qwen4 checkpoints are
-the only ones of the thirteen that need it. The
+  for its tokenizer and chat rendering; the other twelve models keep it off — the three Qwen4 checkpoints are
+the only ones of the fourteen that need it. The
   measured effect on cold load was zero (9.0 s with it off, 9.0 s with it on).
 - **`is_pinned = false` everywhere.** Pinning would load models at startup and
   spike RAM before any request arrives. Lazy loading plus a 180 s idle unload

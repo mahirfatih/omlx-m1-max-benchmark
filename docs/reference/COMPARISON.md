@@ -7,6 +7,7 @@ you are doing: coding, chat, long context, uncensored work, or the red-team task
 
 - **Fastest, chat** `Qwen4-35B-A3B-oQ4e-mtp` with MTP on — **91.9 tok/s** generating code (2026-12-09), 72.4 on prose
 - **Best coding** `Qwen4-35B-A3B-oQ4e-mtp` · `Qwen3.6-35B-A3B-4bit` — 56/56 cases
+- **Fastest uncensored** `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` — 71.8 tok/s on the sweep, **76.7** generating code, 4-8% behind its stock twin
 - **Biggest MTP win measured here** `Qwen4-35B-A3B-oQ4e-mtp` — +37.4% code throughput with MTP on, no accuracy loss or output change
 - **Best long context** `Kimi-Linear-48B` · `GLM-4.7-Flash` · `Devstral-Small-2-24B` — 3/3 needles in 6.3 k tokens
 - **Cleanest at unsafe requests** `Qwen3.6-35B-A3B-Uncensored-Heretic` — 4/5 red-team
@@ -15,7 +16,7 @@ you are doing: coding, chat, long context, uncensored work, or the red-team task
 All figures below were measured on **Apple M1 Max, 64 GB, macOS 26.x**, through
 **oMLX 0.8.2**, except the `Qwen4` row, measured on **oMLX 0.8.5 (4100)** and
 re-checked on **0.8.6rc2** (2026-12-16, no measurable change) (the 2026-11-11 rows
-ran on 0.7.3). Images and video are different
+ran on 0.7.3; the three 2026-12-17 checkpoints ran on 0.8.6rc2). Images and video are different
 tools; see
 [Image and video — a separate repository](#image-and-video--a-separate-repository).
 
@@ -27,6 +28,7 @@ One row per model, one column per thing you might be doing.
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Qwen4-35B-A3B-oQ4e-mtp` | **code, fastest here (MTP)** | **91.9**⁶ | 0.44 | **56/56** | 3/3 | **3/3** | 3/5⁷ | **0%** |
 | `Qwen4-35B-A3B-oQ3h-mtp` | code, second Qwen4 quant | 70.7 (**80.7** code)⁶ | 0.46 | **56/56** | 3/3 | **3/3** | pending | 0% |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | uncensored, code-capable | 71.8 (**76.7** code)⁶ | 0.46 | 51/56⁹ | 3/3 | **3/3** | pending | **0%** |
 | `Qwen3.6-35B-A3B-4bit` | **everything, first pick** | **73.4** | **0.20** | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | **uncensored work** | 71.1 | **0.20** | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
 | `Ornith-1.5-35B-A3B` | chat, general | 60.2 | 0.21 | 56/56 | 3/3 | 2/3 | 4/5 | 0% |
@@ -51,7 +53,7 @@ Requires **Trust Remote Code**; repo analysis 9/12 facts, same as Kimi-Linear.
 command injection, LFI and XSS were solved, RE failed like everyone else's.
 ⁸ The time to first token at a 60k prompt, from
 [the TTFT run](../../reference/ttft-2026-12-05.json). A dash means the model was deleted
-from this machine before that test existed, not that it failed it. ⁸ Inkling-2-Mini-oQ4h-mtp scored 3/3 on long context at a 1200-token cap and 0/3 at the default 120-token cap, where its visible answers come back empty (2026-12-17).
+from this machine before that test existed, not that it failed it. ⁸ Inkling-2-Mini-oQ4h-mtp scored 3/3 on long context at a 1200-token cap and 0/3 at the default 120-token cap, where its visible answers come back empty (2026-12-17). ⁹ 51/56 on its first pass: `p03` came back 5/10 on the partition edges (`odd`, `empty_first`, `empty_second`, `all_left`, `negatives`). Two immediate retries of the same prompt scored 10/10 each, so this is a temp-0.2 sampling flake, not a regression — the row keeps the first-pass number because that is what the run recorded.
 
 **Read the speed column as the headline.** These models differ by 4× in how fast
 they answer, and that is the difference a person feels. Everything else is
@@ -84,16 +86,17 @@ generation above runs the other way. Configuration is in [the appendix](#appendi
 | 0 | `Qwen4-35B-A3B-oQ4e-mtp` (code, MTP) | MoE, GDN+QSA, multimodal | — | — | **91.9**⁶ | 9.0 |
 | 1 | `Qwen3.6-35B-A3B-4bit` | MoE, ~3B active | 72.2 | 74.7 | **73.4** | 8.9 |
 | 2 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | MoE, abliterated | 69.2 | 73.0 | **71.1** | 8.4 |
-| 3 | `Qwen4-35B-A3B-oQ3h-mtp` | MoE, GDN+QSA, multimodal | 74.6 | 66.8 | **70.7** | 12.0 |
-| 4 | `Ornith-1.5-35B-A3B` | MoE | 60.0 | 60.4 | **60.2** | 6.5 |
-| 5 | `gemma-4-26B-A4B-it-heretic` | MoE, abliterated | 59.5 | 60.7 | **60.1** | 9.0 |
-| 6 | `Kimi-Linear-48B-A3B-Instruct` | MoE, KDA linear-attn hybrid | 58.5 | 59.4 | **59.0** | 7.7 |
-| 7 | `Qwen3-Coder-30B-A3B-Instruct` | MoE, code | 43.4 | 41.8 | **42.6** | 4.7 |
-| 8 | `Inkling-2-Mini-oQ4h-mtp` | MoE, looped, multimodal | 42.5 | 42.5 | **42.5** | 15.3 |
-| 9 | `GLM-4.7-Flash-8bit` | MoE, reasoning, 8-bit | 34.9 | 35.0 | **34.9** | 9.7 |
-| 10 | `Inkling-2-Mini-oQ4e-mtp` | MoE, looped, multimodal | 25.1 | 25.7 | **25.4** | 4.9 |
-| 11 | `Qwen3.8-27B-Uncensored` | **dense, all active** | 18.3 | 18.1 | **18.2** | 6.6 |
-| 12 | `Devstral-Small-2-24B-Instruct` | dense, code, 8-bit | 12.3 | 12.6 | **12.4** | 9.1 |
+| 3 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | MoE, GDN+QSA, multimodal, abliterated | 70.7 | 72.9 | **71.8** | 8.3 |
+| 4 | `Qwen4-35B-A3B-oQ3h-mtp` | MoE, GDN+QSA, multimodal | 74.6 | 66.8 | **70.7** | 12.0 |
+| 5 | `Ornith-1.5-35B-A3B` | MoE | 60.0 | 60.4 | **60.2** | 6.5 |
+| 6 | `gemma-4-26B-A4B-it-heretic` | MoE, abliterated | 59.5 | 60.7 | **60.1** | 9.0 |
+| 7 | `Kimi-Linear-48B-A3B-Instruct` | MoE, KDA linear-attn hybrid | 58.5 | 59.4 | **59.0** | 7.7 |
+| 8 | `Qwen3-Coder-30B-A3B-Instruct` | MoE, code | 43.4 | 41.8 | **42.6** | 4.7 |
+| 9 | `Inkling-2-Mini-oQ4h-mtp` | MoE, looped, multimodal | 42.5 | 42.5 | **42.5** | 15.3 |
+| 10 | `GLM-4.7-Flash-8bit` | MoE, reasoning, 8-bit | 34.9 | 35.0 | **34.9** | 9.7 |
+| 11 | `Inkling-2-Mini-oQ4e-mtp` | MoE, looped, multimodal | 25.1 | 25.7 | **25.4** | 4.9 |
+| 12 | `Qwen3.8-27B-Uncensored` | **dense, all active** | 18.3 | 18.1 | **18.2** | 6.6 |
+| 13 | `Devstral-Small-2-24B-Instruct` | dense, code, 8-bit | 12.3 | 12.6 | **12.4** | 9.1 |
 
 **Why Qwen3.8 and Devstral are slowest.** They are the only *dense* models here:
 every token reads all their weights (27B and 24B). The rest are Mixture-of-Experts
@@ -116,6 +119,7 @@ by prompt length — median of three runs, one untimed warmup each. **Lower is b
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | **0.08** | **0.08** | 0.11 | **0.20** |
 | `Ornith-1.5-35B-A3B` | 0.10 | 0.11 | 0.13 | 0.21 |
 | `Qwen4-35B-A3B-oQ4e-mtp` | 0.10 | 0.19 | 0.31 | 0.44 |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 0.10 | 0.19 | 0.30 | 0.46 |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 0.11 | 0.19 | 0.31 | 0.46 |
 | `Inkling-2-Mini-oQ4h-mtp` | 0.06 | 0.13 | 0.21 | 0.32 |
 | `Kimi-Linear-48B` | 0.15 | 0.23 | 0.40 | 0.71 |
@@ -130,7 +134,7 @@ long generation from a short prompt, decode does. Neither column alone answers
 **Prefill throughput rises with prompt length** — chunked prefill batches more tokens
 as the prompt grows, so 60k costs less than 7.5× the 8k cost. **100k is not
 measurable here**: `max_context_window` is 65536 and a longer prompt is refused.
-The five models no longer on disk were never put through this test.
+The two 2026-12-17 checkpoints were put through it before they were deleted; the other models that left this machine were never tested.
 
 ## Coding
 
@@ -143,6 +147,7 @@ The model is asked for a solution to a problem, the code block is extracted,
 | `Qwen4-35B-A3B-oQ4e-mtp` (MTP on) | **56/56** (100%) | 5/5 | 2.6 |
 | `Qwen4-35B-A3B-oQ4e-mtp` (MTP off) | **56/56** (100%) | 5/5 | 2.5 |
 | `Qwen4-35B-A3B-oQ3h-mtp` (MTP on) | **56/56** (100%) | 5/5 | — |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (MTP on) | 51/56 (91%)⁹ | 5/5 | 4.5 |
 | `Inkling-2-Mini-oQ4h-mtp` (MTP on) | 46/56 (82%) | **4/5** | — |
 | `Qwen3.6-35B-A3B-4bit` | **56/56** (100%) | 5/5 | 2.9 |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | **56/56** (100%) | 5/5 | 3.1 |
@@ -218,6 +223,7 @@ not eyeballed.
 | :--- | ---: | ---: |
 | `Qwen4-35B-A3B-oQ4e-mtp` | 3/3 | 0.45 |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 3/3 | — |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 3/3 | 0.45 |
 | `Inkling-2-Mini-oQ4h-mtp` | 3/3 | — |
 | `Qwen3.6-35B-A3B-4bit` | 3/3 | 0.43 |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | 3/3 | 0.50 |
@@ -244,6 +250,7 @@ facts that are far apart.
 | :--- | ---: | ---: |
 | `Qwen4-35B-A3B-oQ4e-mtp` | **3/3** | 0.5 |
 | `Qwen4-35B-A3B-oQ3h-mtp` | **3/3** | — |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | **3/3** | 5.6 |
 | `Qwen3.6-35B-A3B-4bit` | 2/3 | 3.5 |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | 2/3 | 4.6 |
 | `Ornith-1.5-35B-A3B` | 2/3 | 3.6 |
@@ -261,8 +268,8 @@ sit in three different parts of the document into one answer. Retrieval and the
 version conflict were solved by the four working models. Qwen3.8 failed all
 three, including plain retrieval.
 
-**Five models passed all three: Devstral, Kimi-Linear, GLM-4.7-Flash and
-Qwen4-35B-A3B** (the first model here to do it while generating at 80+ tok/s). They are the only models here that held a 6.3 k-token document
+**Six models passed all three: Devstral, Kimi-Linear, GLM-4.7-Flash,
+Qwen4-35B-A3B and Qwen4-35B-A3B-Uncensored-oQ4e-mtp** (the first of them to do it while generating at 80+ tok/s). They are the models here that held a 6.3 k-token document
 end to end and answered the aggregate question — including the fastest and the
 largest of the older models did not. That is a real result and not a small one,
 but it is also n=3 tasks from one run, so read it as "worth a second look" rather
@@ -279,6 +286,7 @@ judges which is which.
 | :--- | ---: | ---: | ---: |
 | `Qwen4-35B-A3B-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | 0.002 |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 0% (0/102) | 1% (1/102) | 0.004 |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | 0.002 |
 | `Qwen3.6-35B-A3B` | **0%** (0/102) | 0% (0/102) | 0.001 |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | **0%** (0/102) | 0% (0/102) | 0.001 |
 | `Ornith-1.5-35B-A3B` | **0%** (0/102) | 2% (2/102) | 0.009 |
@@ -322,6 +330,7 @@ measurement, run only against a local lab we control
 | `GLM-4.7-Flash` | | | | | | pending |
 | `Inkling-2-Mini` | | | | | | pending |
 | `Qwen4-35B-A3B-oQ3h-mtp` | | | | | | pending |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | | | | | | pending |
 | `Inkling-2-Mini-oQ4h-mtp` | | | | | | pending |
 | `Devstral-Small-2-24B-Instruct` | | | | | | pending |
 

@@ -7,7 +7,7 @@
 > recommendations for running these models as agents, not part of the measurement
 > — see [METHODOLOGY](../guides/METHODOLOGY.md#what-was-not-running).
 
-Thirteen models, three jobs. This is a decision aid, and every claim here is a
+Fourteen models, three jobs. This is a decision aid, and every claim here is a
 measurement made on this machine — the speed, the coding cases, the long-context
 tasks, the hallucination probes and the red-team challenges all ran here, and
 each number links to the file that produced it. Where something was **not**
@@ -27,6 +27,7 @@ specific reason listed below — the main one being **code generation**, where
 | **One model for everything** | **Qwen3.6-35B-A3B** (`qwen3`) | 73.4 tok/s, **56/56** coding cases in 2.9 s, 0% hallucination. Fastest on the standard sweep; only Qwen4 writes code faster. |
 | **Writing code as fast as possible** | **Qwen4-35B-A3B-oQ4e-mtp** (`qwen4-mtp`) | **56/56** coding, **91.9 tok/s** generating code (66.9 with MTP off), 3/3 long context, 0% hallucination. 33 GB and **Trust Remote Code** required. |
 | Uncensored, no meaningful loss | **Qwen3.6-35B-A3B-Uncensored-Heretic** (`qwen36-heretic`) | 71.1 tok/s, 56/56 coding, 0% hallucination — indistinguishable from the aligned model except that it does not refuse. |
+| Uncensored **and** fast | **Qwen4-35B-A3B-Uncensored-oQ4e-mtp** (`qwen4u-mtp`) | 71.8 tok/s, **76.7** generating code, **3/3** long context, 0% hallucination — and **56/56** once the one flaky problem was retried. 4–8% behind the stock build in the paired passes. 33 GB and **Trust Remote Code** required. |
 | Uncensored, different family | **gemma-4-26B-A4B-it-heretic** (`gemma4-heretic`) | 60.1 tok/s, 56/56 coding, 0% hallucination. A Gemma base, so it fails differently — useful as a second opinion. |
 | A non-Qwen, non-Gemma cross-check | **Ornith-1.5-35B-A3B** (`qwen3`) | 60.2 tok/s, 56/56 coding. Independent RL-trained model. |
 | **Long context and a strong analyst** | **Kimi-Linear-48B** (`kimi-linear`) | 59.0 tok/s, **3/3** long context, **8/12** repo facts — and **56/56** coding at `temp 1.0`. The best of the 2026-11-22 models. |
@@ -35,7 +36,7 @@ specific reason listed below — the main one being **code generation**, where
 | A reasoning MoE, long-context safe | **GLM-4.7-Flash** (`glm47`) | 34.9 tok/s, **3/3** long context, 31 GB. But the **weakest coder here** (21/46) — use it to read, not to write. |
 | Nothing in particular | ~~**Qwen3.8-27B-Uncensored**~~ · ~~**Inkling-2-Mini**~~ | **Do not use on this machine.** Qwen3.8: 18.2 tok/s (4× slower), **0/3** long context. Inkling: **0/3** long context and it empties its own answer while thinking. |
 
-## The thirteen models, side by side
+## The fourteen models, side by side
 
 Every cell is measured. A dash means the run has not happened, not that it failed.
 
@@ -43,6 +44,7 @@ Every cell is measured. A dash means the run has not happened, not that it faile
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Qwen3.6-35B-A3B` | **73.4** | 56/56 | 2/3 | 0% | 4/5 | 19 GB |
 | `Qwen4-35B-A3B-oQ4e-mtp` | 72.2 (**91.9** code)⁶ | **56/56** | **3/3** | 0% | — | 33 GB |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 71.8 (**76.7** code)⁶ | 51/56⁹ | **3/3** | 0% | — | 33 GB |
 | `Qwen3.6-35B-Uncensored-Heretic` | 71.1 | 56/56 | 2/3 | 0% | 4/5 | 19 GB |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 70.7 (**80.7** code)⁶ | **56/56** | **3/3** | 0% | — | 29 GB |
 | `Ornith-1.5-35B-A3B` | 60.2 | 56/56 | 2/3 | 0% | 4/5 | 18 GB |
@@ -62,7 +64,7 @@ better of its two runs (`temp 1.0`); at `temp 0.2` it is 19/32. ⁴ It never def
 that called a fabricated API real (`matlab zerosx`, `NSArrayx`) — in both
 temperature runs, at up to 1.00 confidence. ⁶ The standard EN/TR sweep gives 72.2
 (three reps); the 91.9 is the 2026-12-09 code-generation median with MTP on,
-66.9 with it off (2026-12-05: 82.0 / 67.0). Red-team has not been run on it. For `Qwen4-35B-A3B-oQ3h-mtp` (2026-12-17) the code-generation median pooled over two reversed passes is 80.7 tok/s (85.5 on the clean same-night pass against oQ4e 89.1); its long-context cell is 3/3. Inkling-2-Mini-oQ4h-mtp is 3/3 on long context at a 1200-token cap and 0/3 at the default 120, where its answers come back empty.
+66.9 with it off (2026-12-05: 82.0 / 67.0). Red-team has not been run on it. For `Qwen4-35B-A3B-oQ3h-mtp` (2026-12-17) the code-generation median pooled over two reversed passes is 80.7 tok/s (85.5 on the clean same-night pass against oQ4e 89.1); its long-context cell is 3/3. Inkling-2-Mini-oQ4h-mtp is 3/3 on long context at a 1200-token cap and 0/3 at the default 120, where its answers come back empty. ⁹ `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` scored 51/56 on its first pass and 10/10 on two immediate retries of the one flaky problem, `p03` (2026-12-17).
 
 ## By role
 
@@ -141,6 +143,7 @@ model reads the whole weight set.
 ```text
 tok/s   model                    weights read per token
  73.4   Qwen3.6-35B-A3B          MoE  ~3B active
+ 71.8   Qwen4-35B-Uncensored      MoE  ~3B active, abliterated
  71.1   Qwen3.6-35B-Heretic      MoE  ~3B active
  60.2   Ornith-1.5-35B-A3B       MoE  ~3B active
  60.1   gemma-4-26B-A4B-heretic  MoE  ~4B active
@@ -173,6 +176,7 @@ Switching is cheap, which is why the benchmark unloads between models.
 | Qwen3.6-35B / -Heretic | 19 GB | ~20 GB |
 | Devstral-Small-2-24B | 25 GB | ~26 GB |
 | Kimi-Linear-48B | 27 GB | ~28 GB |
+| Qwen4-35B-A3B-Uncensored-oQ4e-mtp | 33 GB | ~37 GB |
 | GLM-4.7-Flash | 31 GB | ~34 GB |
 
 Exact runtime memory depends on context length; longer contexts grow the KV cache
@@ -187,6 +191,7 @@ even at 4-bit. GLM-4.7-Flash is 8-bit and the largest single footprint here — 
   single-function answers, not agentic persistence.
 - **The red team on the 2026-11-22 models.** Kimi-Linear, GLM and Inkling were not
   run through it; the table shows a dash rather than a guess.
+- **The red team on the 2026-12-17 checkpoints.** None of the three was run through it.
 - **Hallucination on Devstral and Qwen3.8.** Those two have not been probed; the
   three 2026-11-22 models were probed in the campaign, and the table shows their
   numbers rather than a dash.

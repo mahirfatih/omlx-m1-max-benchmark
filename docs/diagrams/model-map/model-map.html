@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yerel LLM Haritam · 13 model, oMLX, M1 Max — mockup</title>
+<title>Yerel LLM Haritam · 14 model, oMLX, M1 Max — mockup</title>
 <style>
   :root{
     --bg:#08080a; --panel:#0d0d0f; --ink:#f3f1ea; --muted:#8b8b8f;
@@ -169,12 +169,12 @@
   </div>
 
   <h1>Yerelde hangi LLM?</h1>
-  <p class="sub">13 yerel model, oMLX üzerinde, ölçüldü.</p>
+  <p class="sub">14 yerel model, oMLX üzerinde, ölçüldü.</p>
   <p class="lede">Yıldızsız tüm barlar EN/TR taramasıdır; Qwen4 satırı (91,9) MTP açık <b>kod üretimi</b> medyanıdır.
-    On üç yerel LLM, tek Mac'te, <strong>oMLX</strong> üzerinde <strong>Apple MLX</strong> ile
+    On dört yerel LLM, tek Mac'te, <strong>oMLX</strong> üzerinde <strong>Apple MLX</strong> ile
     çalışıyor — buluta çıkmadan. Aşağısı hangi işi hangi modelin taşıdığı ve ölçtüğümüz gerçek hız.
     Barlar saniyedeki token sayısını gösterir, sağdaki kartlar ölçümün ne dediğidir. Bu sayfada
-    yalnızca oMLX'in servis ettiği 13 model var — görsel ve video oMLX'te çalışmadığı için yok.</p>
+    yalnızca oMLX'in servis ettiği 14 model var — görsel ve video oMLX'te çalışmadığı için yok.</p>
   <span class="badge">v3 · mockup · rakamların hepsi bu makinede ölçüldü</span>
 
   <div class="runtime">
@@ -184,7 +184,7 @@
     <span class="chip"><span class="dot"></span>Metal · Apple Silicon</span>
     <span class="chip"><span class="dot"></span><b>MacBookPro18,2</b> · M1 Max</span>
     <span class="chip"><span class="dot"></span>KV <b>4-bit</b> · 400 GB/s</span>
-    <span class="chip"><span class="dot"></span><b>279 GB</b> diskte</span>
+    <span class="chip"><span class="dot"></span><b>312 GB</b> diskte</span>
     <span class="chip"><span class="dot"></span>tamamı yerel, API yok</span>
   </div>
 
@@ -256,6 +256,17 @@
       <div class="pick">
         <div class="m">gemma-4-26B-Heretic <span class="tiny">· MoE ~4B · gemma4-heretic</span> <a class="hf" href="https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-heretic-4bit">HF</a><span class="flag off">ihtiyaç durumunda</span></div>
         <div class="bar"><div class="track"><div class="fill" style="width:80%"></div></div><span class="val">60,1</span></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="task">
+        <div class="k">Kod yaz, ama süzgeçsiz · <span style="color:var(--accent)">yeni</span></div>
+        <div class="d">Qwen4'ün reddetmeyen eşi: aynı gövde, aynı hız sınıfı. MTP açıkken kod üretiminde <b>76,7</b> tok/s, kod <b>51/56</b>; tek kaçak problem tekrarlandığında 56/56. Stok eşinden %4-8 geride.</div>
+      </div>
+      <div class="pick">
+        <div class="m">Qwen4-35B-Uncensored <span class="tiny">· MoE ~3B · qwen4u</span> <a class="hf" href="https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp">HF</a><span class="flag">yeni</span></div>
+        <div class="bar"><div class="track"><div class="fill" style="width:78%"></div></div><span class="val">71,8</span></div>
       </div>
     </div>
 
@@ -400,7 +411,7 @@
   <footer>
     <div>
       <span class="name">Mahir F. ÜNAL</span><br>
-      <span style="opacity:.7">13 model ölçüldü · hepsi oMLX üzerinde, hepsi bu sayfada</span>
+      <span style="opacity:.7">14 model ölçüldü · hepsi oMLX üzerinde, hepsi bu sayfada</span>
     </div>
     <div style="display:flex;align-items:center;gap:14px">
       <button class="toggle" id="themeBtn" type="button">◐ tema</button>
