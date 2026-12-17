@@ -87,15 +87,22 @@ back to its own default. For **GLM-4.7-Flash that default is *thinking on***, an
 Inkling is the model here that cannot suppress its reasoning trace at all, so the
 gap was a real risk on exactly the two models where it cost the most.
 
-Both layers now say the same thing:
+At the time of that fix, both layers said the same thing:
 
-- `model_settings.json` carries `enable_thinking: false` and
-  `thinking_budget_enabled: false` on all thirteen models, including Devstral,
-  GLM, Inkling, Qwen3-Coder and Qwen3.8, which were missing it.
-- All eighteen profiles carry `enable_thinking: false`; the eight that lacked
+- `model_settings.json` carried `enable_thinking: false` and
+  `thinking_budget_enabled: false` on all thirteen models then in the live
+  config, including Devstral, GLM, Inkling, Qwen3-Coder and Qwen3.8, which
+  were missing it.
+- All eighteen profiles then in the snapshot carried
+  `enable_thinking: false`; the eight that lacked
   `thinking_budget_enabled` (`glm47`, `glm47-hot`, `kimi-linear`,
   `kimi-linear-hot`, `inkling`, `inkling-hot`, `inkling-mtp`,
-  `inkling-mtp-hot`) now carry it too.
+  `inkling-mtp-hot`) gained it too.
+
+Profiles and settings for checkpoints deleted since then (see
+[`MODELS.md`](MODELS.md)) have been removed from the live config and from
+the snapshot in [`../../profiles/omlx-profiles.json`](../../profiles/omlx-profiles.json);
+the tables below are the record of the profiles each campaign ran with.
 
 Verified on the live server: three code requests to `qwen4-mtp` return
 `reasoning_tokens = 0` every time, 165 tokens in 2.0 s warm — 82 tok/s, the same
@@ -128,12 +135,16 @@ template but capped at 2048 tokens rather than the template's 4096.
 | `Inkling-2-Mini-oQ4e-mtp` | `inkling-mtp` / `inkling-mtp-hot` | temp 0.2 / **1.0** | **Lightning MTP on** (bundled DSpark draft) |
 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` / `qwen4-mtp-hot` | temp 0.2 / **1.0** | **MTP on**, Trust Remote Code on, KV compression **off** |
 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-nomtp` | temp 0.2 | MTP off — the control the MTP numbers are measured against |
-| `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-mtp` | temp 0.2 | **MTP on**, Trust Remote Code on, KV compression **off** (2026-12-17) |
+| `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-mtp` | temp 0.2 | **MTP on**, Trust Remote Code on, KV compression **off** (2026-12-17; deleted with the checkpoint) |
 | `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-nomtp` | temp 0.2 | MTP off — the control; pooled code 80.7 on vs 62.9 off |
-| `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-mtp` | temp 0.2 | **Lightning MTP on** (bundled DSpark draft), turboquant KV on (2026-12-17) |
+| `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-mtp` | temp 0.2 | **Lightning MTP on** (bundled DSpark draft), turboquant KV on (2026-12-17; deleted with the checkpoint) |
 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-nomtp` | temp 0.2 | MTP off — and faster here: pooled code 42.4 off vs 40.1 on |
 
 ## Model → profile
+
+The campaign record, including checkpoints deleted from disk since (see
+[`MODELS.md`](MODELS.md)); those rows are no longer in the live config or
+the snapshot.
 
 | Model | Profile |
 | :--- | :--- |
