@@ -50,9 +50,9 @@ izlenebilir.
 > koşu-arası gürültünün içinde. Greedy çıktı hâlâ 4/4 aynı. Ayrıntı:
 > [2026-12-16 raporu](benchmarks/2026-12-16-m1max.md).
 >
-> **Her model diskte değil.** Benchmark bir kayıttır: on bir orijinal modelden beşi önceki
-> kampanyalarda ölçüldü ve sonra yer açmak için silindi. Sayılar ve koşu dosyaları
-> duruyor.
+> **Her model diskte değil.** Benchmark bir kayıttır: on dört modelden yedisi önceki
+> kampanyalarda ölçüldü ve sonra yer açmak için silindi — beşi eski kampanyalardan,
+> ikisi 2026-12-17 sonrası. Sayılar ve koşu dosyaları duruyor.
 
 ---
 
@@ -726,6 +726,7 @@ puanına göre sıralı**, en iyi önce.
 | `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
 | `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
 | `Qwen4-35B-A3B-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | **0.002** |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | **0%** (0/102) | 0% (0/102) | **0.002** |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 0% (0/102) | 1% (1/102) | 0.004 |
 | `Inkling-2-Mini-oQ4h-mtp` | 0% (0/102) | 0% (0/102) | 0.007 |
 
