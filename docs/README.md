@@ -35,7 +35,7 @@ documents explain what they measured.
 
 - [`guides/METHODOLOGY.md`](guides/METHODOLOGY.md) — exactly what was measured, how, and what the numbers mean.
 - [`guides/REPRODUCING.md`](guides/REPRODUCING.md) — from a clean Mac to a fresh report, step by step.
-- [`guides/CHOOSING-A-MODEL.md`](guides/CHOOSING-A-MODEL.md) — which of the thirteen models fits which job.
+- [`guides/CHOOSING-A-MODEL.md`](guides/CHOOSING-A-MODEL.md) — which of the fourteen models fits which job.
 - [`guides/NAMING.md`](guides/NAMING.md) — the file-name rule and the conventions inside a file.
 
 ## Analysis — what the numbers mean
@@ -49,7 +49,7 @@ documents explain what they measured.
 
 ## Reference — what is in it right now
 
-- [`reference/MODELS.md`](reference/MODELS.md) — all thirteen models, sizes, sources, and the uncensored/heretic classification.
+- [`reference/MODELS.md`](reference/MODELS.md) — all fourteen models, sizes, sources, and the uncensored/heretic classification.
 - [`reference/PROFILES.md`](reference/PROFILES.md) — every oMLX profile and setting, with the reasoning, plus the separate `mflux` image profiles and the `mlx-gen` / `VideoX-Fun-mlx` video profiles.
 - [`reference/COMPARISON.md`](reference/COMPARISON.md) — every model against every task on one page: speed, time to first token, coding, format, context, red team, hallucination.
 - [`reference/RESULTS.md`](reference/RESULTS.md) — the measured throughput and time-to-first-token tables, charts, and the raw report location.

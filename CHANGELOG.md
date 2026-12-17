@@ -8,9 +8,9 @@ and no version number, because nothing is published or installed from here. The
 earlier entries were added after their campaign had already been recorded; their
 dates are unchanged.
 
-## [2026-12-17] — Qwen4 oQ3h against oQ4e, and Inkling oQ4h: MTP pays on one, not the other
+## [2026-12-17] — Qwen4 oQ3h, Inkling oQ4h and Qwen4 Uncensored: MTP pays on two of three
 
-### Measured — two oQh checkpoints against their oQe/oQ4e baselines
+### Measured — three checkpoints against their oQe/oQ4e baselines
 
 - **Qwen4-35B-A3B-oQ3h-mtp** (31 GB on disk, KL 0.106): clean same-night pass
   **85.5 tok/s** code generation against oQ4e's 89.1; pooled over two reversed
@@ -26,14 +26,25 @@ dates are unchanged.
   answer (0/3 at the default 120, where answers come back empty), repo 7/12,
   hallucination clean (Brier 0.007), TTFT 0.06–0.32 s out to 60k. An oQ4e
   baseline could not be re-run: that checkpoint is no longer on this machine.
-- **Thirteen models** in the canonical snapshot (`reference/models.json`,
-  disk total ~234 → ~279 GB); new profiles `oq3h-mtp`/`oq3h-nomtp` and
-  `inkling-oq4h-mtp`/`inkling-oq4h-nomtp` recorded in
+- **Qwen4-35B-A3B-Uncensored-oQ4e-mtp** (33 GB, the refusal-ablated twin of oQ4e, from
+  `dsif2012`): pooled over two reversed-order passes it wrote code at **76.7
+  tok/s** (74.4-84.1) against its stock twin's **83.4** measured in the same hour —
+  **-8.1%**, paired gap -5.7% on pass A and -3.9% on pass B. **MTP still pays: +19.3%**
+  (64.3 with it off). Prose pooled EN 70.7 / TR 72.9. Coding **51/56** on the first pass,
+  every miss inside `p03`'s partition edges, and **10/10 twice** on immediate
+  retries — a temp-0.2 flake, and the row keeps 51/56 because that is what the run
+  recorded. Grammar 3/3, long context **3/3**, repo 9/12, hallucination **0%** at Brier
+  0.002, TTFT 0.10-0.46 s, greedy output **identical 4/4** with MTP on and off, cold load
+  8.3 s, 37.0 GB loaded against a 50.1 GB ceiling.
+- **Fourteen models** in the canonical snapshot (`reference/models.json`,
+  disk total ~234 → ~312 GB); new profiles `oq3h-mtp`/`oq3h-nomtp`,
+  `inkling-oq4h-mtp`/`inkling-oq4h-nomtp` and
+  `qwen4u-mtp`/`qwen4u-mtp-hot`/`qwen4u-nomtp` recorded in
   `profiles/omlx-profiles.json`.
 
 ### Changed — the record
 
-- New report `benchmarks/2026-12-17-m1max.md` and 54 raw files under
+- New report `benchmarks/2026-12-17-m1max.md` and 81 raw files under
   `reference/2026-12-17/` (throughput in two reversed passes per model,
   coding/grammar/context/repo/TTFT/hallucination suites, code matrices,
   both identity runs, run configs). Earlier campaign files are unchanged.
@@ -41,6 +52,14 @@ dates are unchanged.
   report: its two headline features (oQh trellis v2 and Faster DFlash;
   the DFlash half is not in tonight MTP numbers) plus PR #6203, merged
   after the rc2 tag and therefore not in this build.
+- The new model was recorded as the **fourteenth**, so every count that said
+  thirteen was swept: both READMEs, MODELS, RESULTS, COMPARISON, CHOOSING-A-MODEL,
+  PROFILES, GLOSSARY, FAQ, the overview pages, BACKGROUND, SECURITY, the reference
+  README and the model-map poster (279 → 312 GB, thirteen → fourteen cards of copy).
+  The four Mermaid charts in each README and the two in RESULTS were **regenerated
+  from `reference/results.json`** rather than hand-edited: they had drifted
+  (the TR chart drew eleven bars for thirteen labels), so their diff is larger than a
+  row swap and the correction is this note, not a silent edit.
 - The two slower 2026-12-17 checkpoints, **Qwen4 oQ3h** and **Inkling oQ4h**,
   were deleted from disk and from the live oMLX profiles right after the
   campaign (their oQ3h/oQ4h profiles removed from the snapshot to match);

@@ -6,12 +6,12 @@
   "archive_report": "benchmarks/2026-11-11-m1max.md",
   "archive_report_sha256": "907e377bb75eedc0cc980c36b38155166cbf45731e80daa6409fe8d0140597c0",
   "latest_report": "benchmarks/2026-12-17-m1max.md",
-  "latest_report_bytes": 16117,
-  "latest_report_sha256": "71a000b8e49e6cb9e9ac832fee38ee92732187a1f0d2e43438f900314472761c",
+  "latest_report_bytes": 25655,
+  "latest_report_sha256": "dd82a527582a9f963c8f56a601d794fe15ef07f48fe480134b652a8eff53d995",
   "results": "reference/results.json",
-  "results_sha256": "0746297e63aae42122cfdbedda45ba92f8485ab35b46ae48fd1d3269b385d14e",
+  "results_sha256": "6cb48c5d95035ab01c14c751e3d42ad0f9b673a325298e9cb42068a850ea44bb",
   "generated": "2026-12-17",
-  "models": 13,
+  "models": 14,
   "challenges": 5,
-  "generated_unix": 1797488211
+  "generated_unix": 1797508110
 }

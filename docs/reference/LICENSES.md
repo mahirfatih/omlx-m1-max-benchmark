@@ -14,7 +14,7 @@ and summarised at the end of this file.
 
 This is a reading of the published terms on Hugging Face, retrieved **2026-12-05**
 (the original six models on 2026-11-12; the 2026-11-22 campaign models then; Qwen4
-on 2026-12-05).
+on 2026-12-05; the three 2026-12-17 checkpoints on 2026-12-17).
 It is a summary, not legal advice; the licence text on each page is the authority.
 
 ## Text models (served by oMLX)
@@ -32,6 +32,9 @@ It is a summary, not legal advice; the licence text on each page is the authorit
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | `moonshotai/Kimi-Linear-48B-A3B-Instruct` | **MIT** | yes | Official Moonshot instruct model; permissive. |
 | `Inkling-2-Mini-oQ4e-mtp` | `thinkingmachines/Inkling-2-Mini` | **Apache-2.0** | yes | Official Thinking Machines model; the oQ quant inherits the base licence. |
 | `Qwen4-35B-A3B-oQ4e-mtp` | `Qwen/Qwen4-35B-A3B` | **Apache-2.0** | yes | Official Qwen base, oQ-quantized by oMLX. Needs **Trust Remote Code**; the quant inherits the base licence. |
+| `Qwen4-35B-A3B-oQ3h-mtp` | `Qwen/Qwen4-35B-A3B` | **Apache-2.0** | yes | Jundot oQ3h quant of the official Qwen base; card declares `license: apache-2.0`. Needs **Trust Remote Code**. |
+| `Inkling-2-Mini-oQ4h-mtp` | `thinkingmachines/Inkling-2-Mini` | **Apache-2.0** | yes | Jundot oQ4h quant of the official Thinking Machines model; card declares `license: apache-2.0`. |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `OpenUncensored/Qwen4-35B-A3B-Uncensored` -> `Qwen/Qwen4-35B-A3B` | **Apache-2.0** | yes | dsif2012 oQ4e quant of a **refusal-ablated** edit of the Qwen base. HF tags `uncensored`, `abliterated`; `license_link` points at the Qwen licence. Inherited licence, removed safety behaviour. |
 
 ## Image and video models (separate tools)
 
