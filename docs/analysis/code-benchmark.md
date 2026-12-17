@@ -80,21 +80,21 @@ five problems:
 | Model (profile) | p01 two-sum | p02 LIS | p03 median | p04 intervals | p05 word-break | Total |
 | :--- | :---: | :---: | :---: | :---: | :---: | ---: |
 | `Qwen4-35B-A3B-oQ3h-mtp` (`oq3h-mtp`) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
-| `Inkling-2-Mini-oQ4h-mtp` (`inkling-oq4h-mtp`) | 12/12 | 10/10 | ❌ | 12/12 | 12/12 | **46/56** |
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (`qwen4u-mtp`) | 12/12 | 10/10 | 5/10 → 10/10 | 12/12 | 12/12 | **51/56** |
+| `Inkling-2-Mini-oQ4h-mtp` (`inkling-oq4h-mtp`) | 12/12 | 10/10 | ❌ | 12/12 | 12/12 | **46/56** |
 
 - **Qwen4 oQ3h joins the perfect-score club.** It matches the oQ4e
   checkpoint 56/56 record (the oQ4e re-run the same night scored 55/56,
   losing only the `p05` `empty_string` edge case) — the cheaper quant did
   not cost correctness on this corpus.
-- **Inkling oQ4h fails the same way its oQ4e predecessor did:** `find_median`
-  is never defined, so `p03` cannot run. The denominator is now stated
-  honestly as 46/56 rather than 46/46 of what it attempted.
 - **The uncensored edit is one flaky problem short of perfect.** It passed 51
   of 56 cases on the first pass, and every miss sat on `p03`'s partition edges
   (`odd`, `empty_first`, `empty_second`, `all_left`, `negatives`). Two
   immediate retries of that one problem scored 10/10, so the table keeps the
   first-pass 51/56 and the retries are recorded beside it.
+- **Inkling oQ4h fails the same way its oQ4e predecessor did:** `find_median`
+  is never defined, so `p03` cannot run. The denominator is now stated
+  honestly as 46/56 rather than 46/46 of what it attempted.
 
 Raw runs: [`../../reference/2026-12-17/coding-qwen4-oq3h.json`](../../reference/2026-12-17/coding-qwen4-oq3h.json),
 [`../../reference/2026-12-17/coding-inkling-oq4h.json`](../../reference/2026-12-17/coding-inkling-oq4h.json)

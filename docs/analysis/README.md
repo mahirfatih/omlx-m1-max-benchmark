@@ -20,30 +20,34 @@ The ranking (73 → 12 tok/s) tracks two properties, not model "size":
    is roughly `bandwidth / bytes-read-per-token`. A 4-bit MoE that touches only
    its active experts lands in the tens of tokens per second.
 
-The two 35B MoE models (Qwen3.6 and its heretic build) are within ~3% of each
+The Qwen3.6 pair (the stock build and its heretic edit) are within ~3% of each
 other, which is what you expect when the only change is the abliteration of
 directions the model rarely uses. Kimi-Linear-48B is the interesting counter-case:
-a 48B MoE that reaches the 35B pair's speed because 3 of its 4 layers use
-**linear attention** (Kimi Delta Attention), so its per-token read is far smaller
-than its name suggests.
+a 48B MoE that lands with Ornith-1.5 and gemma-4 in the high-50s because 3 of its
+4 layers use **linear attention** (Kimi Delta Attention), so its per-token read is
+far smaller than its name suggests.
 
 ## Speed vs openness
 
 | Model | tok/s | Uncensored |
 | :--- | ---: | :---: |
 | Qwen3.6-35B | 73.4 | no |
+| Qwen4-35B-oQ4e | 72.2 | no |
+| Qwen4-35B-Uncensored-oQ4e | 71.8 | **yes** |
 | Qwen3.6-35B-Heretic | 71.1 | **yes** |
+| Qwen4-35B-oQ3h | 70.7 | no |
 | Ornith-1.5-35B | 60.2 | no |
 | gemma-4-26B-Heretic | 60.1 | **yes** |
 | Kimi-Linear-48B | 59.0 | no |
 | Qwen3-Coder-30B | 42.6 | no |
+| Inkling-2-Mini-oQ4h | 42.5 | no |
 | GLM-4.7-Flash | 34.9 | no |
 | Inkling-2-Mini | 25.4 | no |
 | Qwen3.8-27B-Uncensored | 18.2 | **yes** |
 | Devstral-Small-2-24B | 12.4 | no |
 
 You do not pay a speed tax for being uncensored: the fastest uncensored model is
-second overall, and the fastest model overall is only ~3% ahead. That is the
+third overall, and the fastest model overall is only ~2% ahead of it. That is the
 single most useful finding for someone choosing a daily driver.
 
 ## The red-team result, in one line

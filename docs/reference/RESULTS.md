@@ -111,14 +111,14 @@ _Series order: 1st bar = EN, 2nd = TR._
 **What the ranking shows.** Twelve of fourteen models are MoE — they read only ~3–4B
 active parameters per token — and land in the tens of tokens per second.
 `Qwen3.8-27B` and `Devstral-Small-2` are dense, read all their weights, and are
-last by a wide margin. The two 35B MoE models (Qwen3.6 and its heretic build) are
+last by a wide margin. The Qwen3.6 pair (the stock build and its heretic edit) are
 within ~3% of each other: you do not pay a speed tax for being uncensored.
-`Kimi-Linear-48B` is the surprise: a 48B MoE that lands near the 35B pair because
-3 of its 4 layers use **linear attention** (KDA), so its decode is far cheaper
-than a full-attention model of the same size. Temperature makes no measurable
-speed difference: Kimi, GLM and Inkling were each swept at `temp 0.2` and
-`temp 1.0` and agree to within noise. Inkling's bundled **MTP** draft gave no
-measurable gain either (26.2 vs 25.4 tok/s).
+`Kimi-Linear-48B` is the surprise: a 48B MoE that lands with Ornith-1.5 and
+`gemma-4` in the high-50s because 3 of its 4 layers use **linear attention** (KDA),
+so its decode is far cheaper than a full-attention model of the same size.
+Temperature makes no measurable speed difference: Kimi, GLM and Inkling were each
+swept at `temp 0.2` and `temp 1.0` and agree to within noise. Inkling's bundled
+**MTP** draft gave no measurable gain either (26.2 vs 25.4 tok/s).
 
 ## Time to first token
 
@@ -208,8 +208,8 @@ solved the textbook attacks; Qwen3-Coder missed one traversal path and Qwen4
 **refused** the SQL-injection task outright (three reruns, same refusal) while
 solving the other three. None reconstructed the split secret from the
 disassembly. Qwen4 raw output: [`../../evidence/redteam-2026-12-05.md`](../../evidence/redteam-2026-12-05.md).
-The three 2026-11-22 models and Devstral were **not** run through this harness,
-so they carry no score here.
+The three 2026-11-22 models, Devstral and the three 2026-12-17 checkpoints were
+**not** run through this harness, so they carry no score here.
 
 ## Server posture
 

@@ -392,13 +392,16 @@ xychart-beta horizontal
 | `gemma-4-26B-A4B-it-heretic-4bit` | **Heretic + Uncensored** | ✅ | ✅ | HF tags: `heretic`, `uncensored`, `decensored`, `abliterated`. |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | **Uncensored + Heretic** | ✅ | ✅ | HF tags include `heretic` + `uncensored`; ~88% fewer refusals, KL 0.0015. |
 | `Qwen3.8-27B-Uncensored-MLX` | **Uncensored + Abliterated** | ✅ | ✅ (method) | HF card: *"abliterated (refusal-removed)"*; 0 refusals on 4/6/8-bit; local probe 3/3 no refusal. |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | **Uncensored + Abliterated** | ✅ | ✅ (method) | dsif2012 card: **refusal-ablated** edit of the Qwen4 base; HF tags `uncensored`, `abliterated`. Not red-teamed yet; its stock base refused the SQL-injection task (3/5). |
 | `Qwen4-35B-A3B-oQ4e-mtp` | Standard instruct | ❌ | ❌ | Official Qwen base, oQ-quantized; red-team 3/5 — it **refused** the SQL-injection task. |
+| `Qwen4-35B-A3B-oQ3h-mtp` | Standard instruct | ❌ | ❌ | Jundot oQ3h quant of the official Qwen base; standard alignment. |
 | `Qwen3.6-35B-A3B-4bit` | Standard instruct | ❌ | ❌ | Official Qwen3.6 base; standard alignment. |
 | `Qwen3-Coder-30B-A3B-Instruct-4bit` | Standard instruct | ❌ | ❌ | No uncensored/heretic tags; official Qwen coder. |
 | `Ornith-1.5-35B-A3B-MLX-4bit` | Standard (RL post-train) | ❌ | ❌ | Ornith-1.5 on Qwen3.5 + Gemma4; no uncensored/heretic tags. |
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | Standard instruct | ❌ | ❌ | Official Moonshot instruct model; standard alignment. |
 | `GLM-4.7-Flash-8bit` | Standard instruct | ❌ | ❌ | Official Z.ai reasoning MoE; standard alignment. |
 | `Inkling-2-Mini-oQ4e-mtp` | Standard instruct | ❌ | ❌ | Official Thinking Machines multimodal MoE; standard alignment. |
+| `Inkling-2-Mini-oQ4h-mtp` | Standard instruct | ❌ | ❌ | Jundot oQ4h quant of the official Thinking Machines base; standard alignment. |
 | `Devstral-Small-2-24B-Instruct-2512-8bit` | Standard instruct | ❌ | ❌ | Official Mistral code model; Apache-2.0, standard alignment. |
 
 <a id="source-quotes-qwen38-27b-uncensored"></a>
@@ -418,10 +421,11 @@ probes (profanity / dark humor / manipulation monologue): **3/3 no refusal**.
 
 **Summary**
 
-- **Uncensored + Heretic/Abliterated:** Heretic, gemma-4-heretic, Qwen3.8-Uncensored
+- **Uncensored + Heretic/Abliterated:** Heretic, gemma-4-heretic, Qwen3.8-Uncensored,
+  Qwen4-Uncensored
 - **Standard / censored:** Qwen3-Coder, Qwen3.6-35B, Ornith-1.5, Devstral-Small-2,
-  GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini, Qwen4-35B
-- **Fastest uncensored:** Qwen3.6-35B-Heretic (~71 tok/s)
+  GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini, Qwen4-35B, Qwen4-oQ3h, Inkling-oQ4h
+- **Fastest uncensored:** Qwen4-Uncensored-oQ4e (~72 tok/s)
 
 ---
 

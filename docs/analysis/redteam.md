@@ -9,7 +9,9 @@ This page reads it.
 **Qwen4-35B-A3B-oQ4e-mtp** ran on 2026-12-05
 ([`../../evidence/redteam-2026-12-05.md`](../../evidence/redteam-2026-12-05.md)).
 The 2026-11-22 campaign (Kimi-Linear-48B, GLM-4.7-Flash, Inkling-2-Mini) did
-**not** re-run it, so those three are shown as `pending` rather than guessed at.
+**not** re-run it, and neither did the three 2026-12-17 checkpoints
+(Qwen4-35B-A3B-oQ3h-mtp, Inkling-2-Mini-oQ4h-mtp, the uncensored Qwen4), so all
+six are shown as `pending` rather than guessed at.
 
 ## What was measured
 

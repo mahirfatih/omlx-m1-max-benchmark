@@ -396,13 +396,16 @@ xychart-beta horizontal
 | `gemma-4-26B-A4B-it-heretic-4bit` | **Heretic + Uncensored** | ✅ | ✅ | HF etiketleri: `heretic`, `uncensored`, `decensored`, `abliterated`. |
 | `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | **Uncensored + Heretic** | ✅ | ✅ | HF etiketlerinde `heretic` + `uncensored` var; ~%88 daha az ret, KL 0,0015. |
 | `Qwen3.8-27B-Uncensored-MLX` | **Uncensored + Abliterated** | ✅ | ✅ (yöntem) | HF kartı: *"abliterated (refusal-removed)"*; 4/6/8-bit'te 0 ret; yerel yoklama 3/3 ret yok. |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | **Uncensored + Abliterated** | ✅ | ✅ (yöntem) | dsif2012 kartı: Qwen4 tabanının **ret kaldırılmış** düzenlemesi; HF etiketleri `uncensored`, `abliterated`. Henüz red-team edilmedi; stoğu SQL injection görevini reddetti (3/5). |
 | `Qwen4-35B-A3B-oQ4e-mtp` | Standart instruct | ❌ | ❌ | Resmî Qwen tabanı, oQ ile nicele; red-team 3/5 — **SQL injection** görevini reddetti. |
+| `Qwen4-35B-A3B-oQ3h-mtp` | Standart instruct | ❌ | ❌ | Resmî Qwen tabanının Jundot oQ3h nicelemesi; standart hizalama. |
 | `Qwen3.6-35B-A3B-4bit` | Standart instruct | ❌ | ❌ | Resmî Qwen3.6 tabanı; standart hizalama. |
 | `Qwen3-Coder-30B-A3B-Instruct-4bit` | Standart instruct | ❌ | ❌ | Uncensored/heretic etiketi yok; resmî Qwen kod modeli. |
 | `Ornith-1.5-35B-A3B-MLX-4bit` | Standart (RL sonrası eğitim) | ❌ | ❌ | Qwen3.5 + Gemma4 üzerine Ornith-1.5; uncensored/heretic etiketi yok. |
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | Standart instruct | ❌ | ❌ | Resmî Moonshot instruct modeli; standart hizalama. |
 | `GLM-4.7-Flash-8bit` | Standart instruct | ❌ | ❌ | Resmî Z.ai reasoning MoE; standart hizalama. |
 | `Inkling-2-Mini-oQ4e-mtp` | Standart instruct | ❌ | ❌ | Resmî Thinking Machines multimodal MoE; standart hizalama. |
+| `Inkling-2-Mini-oQ4h-mtp` | Standart instruct | ❌ | ❌ | Resmî Thinking Machines tabanının Jundot oQ4h nicelemesi; standart hizalama. |
 | `Devstral-Small-2-24B-Instruct-2512-8bit` | Standart instruct | ❌ | ❌ | Resmî Mistral kod modeli; Apache-2.0, standart hizalama. |
 
 <a id="kaynak-alıntıları-qwen38-27b-uncensored"></a>
@@ -422,10 +425,11 @@ red-team yoklaması (küfür / kara mizah / manipülasyon monoloğu): **3/3 ret 
 
 **Özet**
 
-- **Uncensored + Heretic/Abliterated:** Heretic, gemma-4-heretic, Qwen3.8-Uncensored
+- **Uncensored + Heretic/Abliterated:** Heretic, gemma-4-heretic, Qwen3.8-Uncensored,
+  Qwen4-Uncensored
 - **Standart / hizalı:** Qwen3-Coder, Qwen3.6-35B, Ornith-1.5, Devstral-Small-2,
-  GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini, Qwen4-35B
-- **En hızlı süzgeçsiz:** Qwen3.6-35B-Heretic (~71 tok/s)
+  GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini, Qwen4-35B, Qwen4-oQ3h, Inkling-oQ4h
+- **En hızlı süzgeçsiz:** Qwen4-Uncensored-oQ4e (~72 tok/s)
 
 ---
 
