@@ -1,0 +1,10 @@
+| Item | Value |
+|---|---|
+| Chip | Apple M1 Max |
+| CPU cores | 10 |
+| Memory | 64 GB unified |
+| OS | macOS 27.3 (26C62) |
+| Architecture | arm64 |
+| oMLX version | 0.8.6rc2 |
+| API endpoint | http://127.0.0.1:8000/v1 |
+| Server reachable | yes |

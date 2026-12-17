@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-17",
+  "target": {
+    "name": "net-traffic-control-catalog",
+    "url": "https://github.com/mahirfatih/net-traffic-control-catalog",
+    "version": 1,
+    "generated": "2026-10-20",
+    "hosts": 6731,
+    "categories": 27,
+    "services": 22,
+    "bytes": 232151
+  },
+  "expected_facts": [
+    "6731",
+    "27",
+    "22",
+    "catalog.json",
+    "seeds",
+    "manifest",
+    "CC0",
+    "scripts",
+    "docs",
+    "test",
+    "finance",
+    "domain"
+  ],
+  "models": [
+    {
+      "model": "Qwen4-35B-A3B-Uncensored-oQ4e-mtp",
+      "profile": "qwen4u-mtp",
+      "load_s": 0.3,
+      "answer_s": 6.38,
+      "tokens": 369,
+      "tps": 57.8,
+      "recovered": 9,
+      "of": 12,
+      "coverage": 0.75,
+      "missing": [
+        "6731",
+        "manifest",
+        "CC0"
+      ],
+      "excerpt": "## Triage: `net-traffic-control-catalog`\n\n**1. What is it?**\nA machine-readable JSON catalog mapping ~6,731 hostnames to 27 categories and 22 services for the *Net Traffic Control* app, which uses it to classify and label domains in its traffic-monitoring UI.\n\n**2. Structure (parts that matter)**\n- **`catalog.json`** — the single data artifact consumed by the app (232 KB, 6,731 hosts).\n- **`seeds/`** — source-of-truth inputs (`categories.json`, `services.json`).\n- **`scripts/`** — 6,863 files (98.5% of the repo) handling analysis, catalog generation, checks, and release; this is where all logi"
+    }
+  ]
+}
