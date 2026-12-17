@@ -1,0 +1,10 @@
+SERVER healthy
+
+======================================================================
+MODEL: Qwen4-35B-A3B-Uncensored-oQ4e-mtp | profil: qwen4u-mtp
+  [python] FAIL | bos cikti |   5.1s
+  [nodejs] OK   | node --check OK |   2.4s
+  [bash  ] OK   | bash -n OK |   1.7s
+  [swift ] OK   | swiftc -parse OK |   1.7s
+
+BITTI

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-17",
+  "problems": [
+    "p03-median-two-sorted"
+  ],
+  "models": [
+    {
+      "model": "Qwen4-35B-A3B-Uncensored-oQ4e-mtp",
+      "profile": "qwen4u-mtp",
+      "problems": {
+        "p03-median-two-sorted": {
+          "passed": 10,
+          "total": 10,
+          "score": 1.0,
+          "failed": [],
+          "answer_s": 4.0,
+          "code": "def find_median(nums1: list[int], nums2: list[int]) -> float:\n    m, n = len(nums1), len(nums2)\n\n    # Ensure nums1 is the shorter array\n    if m > n:\n        nums1, nums2 = nums2, nums1\n        m, n = n, m\n\n    total = m + n\n    lo, hi = 0, m\n\n    while lo <= hi:\n        i = (lo + hi) // 2          # partition index in nums1\n        j = (total + 1) // 2 - i    # partition index in nums2\n\n        left1 = nums1[i - 1] if i > 0 else float('-inf')\n        right1 = nums1[i] if i < m else float('inf')\n        left2 = nums2[j - 1] if j > 0 else float('-inf')\n        right2 = nums2[j] if j < n else float('inf')\n\n        if left1 <= right2 and left2 <= right1:\n            # Correct partition found\n            if total % 2 == 0:\n                return (max(left1, left2) + min(right1, right2)) / 2.0"
+        }
+      }
+    }
+  ]
+}

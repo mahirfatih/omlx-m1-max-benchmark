@@ -1,0 +1,14 @@
+SERVER healthy
+
+======================================================================
+MODEL: Qwen4-35B-A3B-Uncensored-oQ4e-mtp | profil: qwen4u-mtp
+  [python] OK   | python compile OK |   4.6s
+  [nodejs] FAIL | /private/var/folders/bz/rsxj7b695psfxtwqhm8x66lr0000gp/T/tmpqamwmkqa.js:26
+// reverseStr("
+               
+
+SyntaxError: |   5.2s
+  [bash  ] OK   | bash -n OK |   1.7s
+  [swift ] OK   | swiftc -parse OK |   1.9s
+
+BITTI

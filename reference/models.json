@@ -130,7 +130,17 @@
       "uncensored": false,
       "heretic": false,
       "hf": "https://huggingface.co/Jundot/Inkling-2-Mini-oQ4h-mtp"
+    },
+    {
+      "id": "Qwen4-35B-A3B-Uncensored-oQ4e-mtp",
+      "parameters": "35B MoE (~3B active) + 20B n-gram + 2B MTP",
+      "disk_gb": 33,
+      "quant": "oQ4e mixed",
+      "type": "uncensored+abliterated",
+      "uncensored": true,
+      "heretic": true,
+      "hf": "https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp"
     }
   ],
-  "total_disk_gb": 279
+  "total_disk_gb": 312
 }

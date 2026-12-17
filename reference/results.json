@@ -11,7 +11,7 @@
     "inference": "MLX 4-bit/8-bit/oQ weights, 4-bit KV cache (turboquant)",
     "residency": "lazy, one model, 180s idle unload",
     "memory_guard": "aggressive, soft 0.85, hard 0.95",
-    "campaigns": "6 models measured 2026-11-11 on oMLX 0.7.3; Devstral-Small-2 and the three 2026-11-22 models on oMLX 0.8.2; Qwen4-35B-A3B-oQ4e-mtp on oMLX 0.8.5 (see benchmarks/2026-12-05-m1max.md); Qwen4-35B-A3B-oQ3h-mtp and Inkling-2-Mini-oQ4h-mtp measured 2026-12-17 on oMLX 0.8.6rc2 (see benchmarks/2026-12-17-m1max.md)"
+    "campaigns": "6 models measured 2026-11-11 on oMLX 0.7.3; Devstral-Small-2 and the three 2026-11-22 models on oMLX 0.8.2; Qwen4-35B-A3B-oQ4e-mtp on oMLX 0.8.5 (see benchmarks/2026-12-05-m1max.md); Qwen4-35B-A3B-oQ3h-mtp and Inkling-2-Mini-oQ4h-mtp measured 2026-12-17 on oMLX 0.8.6rc2 and Qwen4-35B-A3B-Uncensored-oQ4e-mtp the same day (see benchmarks/2026-12-17-m1max.md)"
   },
   "throughput": [
     {
@@ -137,6 +137,21 @@
       "prose_tps": 42.5,
       "code_tps_mtp_on": 40.1,
       "method": "two reversed profile-order passes, three reps each, pooled median (2026-12-17); load_s is the first-request smoke wall time including a 64-token generation"
+    },
+    {
+      "model": "Qwen4-35B-A3B-Uncensored-oQ4e-mtp",
+      "profile": "qwen4u-mtp",
+      "en": 70.7,
+      "tr": 72.9,
+      "avg": 71.8,
+      "load_s": 8.3,
+      "metric": "code_generation_median (avg column); en/tr = pooled prose median over two reversed passes",
+      "mtp": true,
+      "code_tps": 76.7,
+      "prose_tps": 70.7,
+      "code_tps_mtp_off": 64.3,
+      "prose_tps_mtp_off": 65.2,
+      "method": "two reversed profile-order passes, three reps each, pooled median (2026-12-17); same-night stock oQ4e baseline through the same protocol"
     }
   ],
   "disk_gb": {
@@ -152,7 +167,8 @@
     "Inkling-2-Mini-oQ4e-mtp": 16,
     "Qwen4-35B-A3B-oQ4e-mtp": 33,
     "Qwen4-35B-A3B-oQ3h-mtp": 29,
-    "Inkling-2-Mini-oQ4h-mtp": 16
+    "Inkling-2-Mini-oQ4h-mtp": 16,
+    "Qwen4-35B-A3B-Uncensored-oQ4e-mtp": 33
   },
   "redteam": {
     "challenges": [

@@ -1,0 +1,20 @@
+| Model | Weights (GB) | Folder (GB) | Path |
+|---|---:|---:|---|
+| `Qwen4-35B-A3B-oQ4e-mtp` | 32.8 | 32.8 | `/Users/MahirFatih/models/mlx-community/Qwen4-35B-A3B-oQ4e-mtp` |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 32.8 | 32.8 | `/Users/MahirFatih/models/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp` |
+| `Kimi-Linear-48B-A3B-Instruct-4bit` | 25.74 | 25.75 | `/Users/MahirFatih/models/mlx-community/Kimi-Linear-48B-A3B-Instruct-4bit` |
+| `Qwen3.6-35B-A3B-4bit` | 19.0 | 19.03 | `/Users/MahirFatih/models/mlx-community/Qwen3.6-35B-A3B-4bit` |
+| `Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` | 19.0 | 19.02 | `/Users/MahirFatih/models/froggeric/Qwen3.6-35B-A3B-Uncensored-Heretic-MLX-4bit` |
+| `Ornith-1.5-35B-A3B-MLX-4bit` | 18.17 | 18.19 | `/Users/MahirFatih/models/ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit` |
+| `gemma-4-26B-A4B-it-heretic-4bit` | 14.54 | 14.57 | `/Users/MahirFatih/models/mlx-community/gemma-4-26B-A4B-it-heretic-4bit` |
+| `text_encoder` | 10.58 | 10.58 | `/Users/MahirFatih/models/AbstractFramework/wan2.2-ti2v-5b-diffusers-8bit/text_encoder` |
+| `text_encoder` | 7.49 | 7.49 | `/Users/MahirFatih/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/snapshots/e7b7dc27f91deacad38e78976d1f2b499d76a294/text_encoder` |
+| `transformer` | 7.22 | 7.22 | `/Users/MahirFatih/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/snapshots/e7b7dc27f91deacad38e78976d1f2b499d76a294/transformer` |
+| `vae` | 2.63 | 2.63 | `/Users/MahirFatih/.cache/huggingface/hub/models--Wan-AI--Wan2.2-TI2V-5B-Diffusers/snapshots/b8fff7315c768468a5333511427288870b2e9635/vae` |
+| `text_encoder-mlx-4bit` | 2.11 | 2.12 | `/Users/MahirFatih/models/prism-ml/bonsai-image-ternary-4B-mlx-2bit/text_encoder-mlx-4bit` |
+| `text_encoder` | 1.34 | 1.34 | `/Users/MahirFatih/.cache/huggingface/hub/models--Wan-AI--Wan2.2-TI2V-5B-Diffusers/snapshots/b8fff7315c768468a5333511427288870b2e9635/text_encoder` |
+| `transformer-packed-mflux` | 1.33 | 1.33 | `/Users/MahirFatih/models/prism-ml/bonsai-image-ternary-4B-mlx-2bit/transformer-packed-mflux` |
+| `transformer` | 0.33 | 0.33 | `/Users/MahirFatih/.cache/huggingface/hub/models--Wan-AI--Wan2.2-TI2V-5B-Diffusers/snapshots/b8fff7315c768468a5333511427288870b2e9635/transformer` |
+| `vae` | 0.16 | 0.16 | `/Users/MahirFatih/models/prism-ml/bonsai-image-ternary-4B-mlx-2bit/vae` |
+| `vae` | 0.16 | 0.16 | `/Users/MahirFatih/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/snapshots/e7b7dc27f91deacad38e78976d1f2b499d76a294/vae` |
+| **Total (17)** | | **195.5** | |

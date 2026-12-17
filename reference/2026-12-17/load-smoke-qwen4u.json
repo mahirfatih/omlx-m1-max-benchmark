@@ -1,0 +1,30 @@
+{
+ "wall_s": 8.8,
+ "usage": {
+  "prompt_tokens": 30,
+  "completion_tokens": 1,
+  "total_tokens": 31,
+  "input_tokens": 30,
+  "output_tokens": 1,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "model_load_duration": 8.3,
+  "time_to_first_token": 0.43,
+  "total_time": 0.49,
+  "prompt_eval_duration": 0.43,
+  "generation_duration": 0.06,
+  "prompt_tokens_per_second": 69.52,
+  "generation_tokens_per_second": 16.16
+ },
+ "engine_pool": {
+  "model_count": 7,
+  "loaded_count": 1,
+  "final_ceiling": 50128676320,
+  "current_model_memory": 36976251474
+ },
+ "reply": "ready"
+}
