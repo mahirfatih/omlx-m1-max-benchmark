@@ -72,6 +72,28 @@ row per base/hot pair).
   56/56 club is four models at `temp 0.2` plus Kimi-Linear at `temp 1.0`, and
   Qwen3-Coder is not in it.
 
+## The 2026-12-17 campaign
+
+The two oQh checkpoints, each under its MTP-on profile at temp 0.2, on the
+same five problems:
+
+| Model (profile) | p01 two-sum | p02 LIS | p03 median | p04 intervals | p05 word-break | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: | ---: |
+| `Qwen4-35B-A3B-oQ3h-mtp` (`oq3h-mtp`) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
+| `Inkling-2-Mini-oQ4h-mtp` (`inkling-oq4h-mtp`) | 12/12 | 10/10 | ❌ | 12/12 | 12/12 | **46/56** |
+
+- **Qwen4 oQ3h joins the perfect-score club.** It matches the oQ4e
+  checkpoint 56/56 record (the oQ4e re-run the same night scored 55/56,
+  losing only the `p05` `empty_string` edge case) — the cheaper quant did
+  not cost correctness on this corpus.
+- **Inkling oQ4h fails the same way its oQ4e predecessor did:** `find_median`
+  is never defined, so `p03` cannot run. The denominator is now stated
+  honestly as 46/56 rather than 46/46 of what it attempted.
+
+Raw runs: [`../../reference/2026-12-17/coding-qwen4-oq3h.json`](../../reference/2026-12-17/coding-qwen4-oq3h.json)
+and [`../../reference/2026-12-17/coding-inkling-oq4h.json`](../../reference/2026-12-17/coding-inkling-oq4h.json);
+the full campaign is [`../../benchmarks/2026-12-17-m1max.md`](../../benchmarks/2026-12-17-m1max.md).
+
 ## Why the failures are credible
 
 The harness does not trust a model to grade itself. Model output is untrusted
