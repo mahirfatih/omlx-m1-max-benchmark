@@ -27,30 +27,30 @@ anlatır.**
 ## Genel bakış — ne ölçüldü
 
 - [`overview/README.md`](overview/README.md) — benchmark tek sayfada: makine, yöntem, asıl sonuç.
-- [`overview/BACKGROUND.md`](overview/BACKGROUND.md) — oMLX nedir, ve ölçümler neden böyle görünüyor.
+- [`overview/BACKGROUND.md`](overview/BACKGROUND.md) — oMLX nedir ve ölçümler neden böyle görünüyor?
 
 ## Rehberler — üzerinde nasıl çalışırım
 
-- [`guides/METHODOLOGY.md`](guides/METHODOLOGY.md) — tam olarak ne ölçüldü, nasıl, ve sayılar ne demek.
+- [`guides/METHODOLOGY.md`](guides/METHODOLOGY.md) — tam olarak ne ölçüldü, nasıl ölçüldü ve sayılar ne demek.
 - [`guides/REPRODUCING.md`](guides/REPRODUCING.md) — temiz bir Mac'ten yeni bir rapora, adım adım.
 - [`guides/CHOOSING-A-MODEL.md`](guides/CHOOSING-A-MODEL.md) — on dört modelden hangisi hangi işe uyar.
 - [`guides/NAMING.md`](guides/NAMING.md) — dosya adı kuralı ve dosya içindeki konvansiyonlar.
 
 ## Analiz — sayılar ne anlatıyor
 
-- [`analysis/README.md`](analysis/README.md) — sıralama neden böyle, ve ne ölçülmüyor.
+- [`analysis/README.md`](analysis/README.md) — sıralama neden böyle ve ne ölçülmüyor?
 - [`analysis/redteam.md`](analysis/redteam.md) — saldırı yeteneği okuması: web sömürüsü ile tersine mühendislik.
-- [`analysis/net-traffic-control-catalog.md`](analysis/net-traffic-control-catalog.md) — modeller gerçek bir depoda: cevap süresi, decode hızı, ve gerçeklerin ne kadarını buldukları.
+- [`analysis/net-traffic-control-catalog.md`](analysis/net-traffic-control-catalog.md) — modeller gerçek bir depoda: cevap süresi, decode hızı ve gerçeklerin ne kadarını buldukları.
 - [`analysis/code-benchmark.md`](analysis/code-benchmark.md) — modellerin kodu, çalıştırılmış: hangileri gizli vakaları geçiyor, nerede düşüyor.
-- [`analysis/hallucination.md`](analysis/hallucination.md) — 102 dil × 2 yoklama (gerçek bir API ve uydurma eşi): modeller API uyduruyor mu, ve elenen yavaş model.
-- [`analysis/external-benchmarks.md`](analysis/external-benchmarks.md) — baktığımız dış projeler, lisansları, ve onlardan ne aldık.
+- [`analysis/hallucination.md`](analysis/hallucination.md) — 102 dil × 2 yoklama (gerçek bir API ve uydurma eşi): modeller API uyduruyor mu ve yavaş model neden elendi.
+- [`analysis/external-benchmarks.md`](analysis/external-benchmarks.md) — baktığımız dış projeler, lisansları ve onlardan ne aldık.
 
 ## Referans — şu anda içinde ne var
 
-- [`reference/MODELS.md`](reference/MODELS.md) — on dört model, boyutlar, kaynaklar, ve uncensored/heretic sınıflandırması.
+- [`reference/MODELS.md`](reference/MODELS.md) — on dört model, boyutlar, kaynaklar ve uncensored/heretic sınıflandırması.
 - [`reference/PROFILES.md`](reference/PROFILES.md) — her oMLX profili ve ayarı, gerekçesiyle; ayrıca ayrı `mflux` görsel profilleri ve `mlx-gen` / `VideoX-Fun-mlx` video profilleri.
 - [`reference/COMPARISON.md`](reference/COMPARISON.md) — her model, her göreve karşı tek sayfada: hız, ilk token süresi, kod, format, bağlam, red-team, halüsinasyon.
-- [`reference/RESULTS.md`](reference/RESULTS.md) — ölçülmüş hız ve ilk-token tabloları, grafikler, ve ham raporun yeri.
+- [`reference/RESULTS.md`](reference/RESULTS.md) — ölçülmüş hız ve ilk-token tabloları, grafikler ve ham raporun yeri.
 - [`reference/LANGUAGES.md`](reference/LANGUAGES.md) — halüsinasyon testinin yokladığı 102 dillik korpus.
 - [`reference/LICENSES.md`](reference/LICENSES.md) — her modelin kendi kartı ne diyor: hangileri Apache-2.0, hangisi koşullu, hangisi hiç lisans bildirmiyor.
 

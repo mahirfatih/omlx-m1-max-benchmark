@@ -81,7 +81,7 @@ and read ~3B per token, so decode is roughly bandwidth ÷ bytes-read-per-token.
 ## Can I reproduce these numbers?
 
 Yes. The machine, the profiles, the prompts and the commands are all committed;
-the gate `./test/test.sh` runs 20 checks with no model and no network.
+the gate `./test/test.sh` runs 21 checks with no model and no network.
 → [REPRODUCING](guides/REPRODUCING.md)
 
 ## What is *not* measured?
