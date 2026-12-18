@@ -490,8 +490,9 @@ profilleriyle gelir. Üçü de **KV sıkıştırma kapalı** ve **Trust Remote C
 | Kimi-Linear-48B-Instruct | `kimi-linear` |
 | Inkling-2-Mini | `inkling` |
 | Qwen4-35B-A3B-oQ4e-mtp | `qwen4-mtp` (MTP kontrolü: `qwen4-nomtp`) |
-| Qwen4-35B-A3B-oQ3h-mtp | `oq3h-mtp` (MTP kontrolü: `oq3h-nomtp`) |
-| Inkling-2-Mini-oQ4h-mtp | `inkling-oq4h-mtp` (MTP kontrolü: `inkling-oq4h-nomtp`) |
+| Qwen4-35B-A3B-oQ3h-mtp | `oq3h-mtp` (checkpoint ile silindi; MTP kontrolü: `oq3h-nomtp`) |
+| Qwen4-35B-A3B-Uncensored-oQ4e-mtp | `qwen4u-mtp` (MTP kontrolü: `qwen4u-nomtp`) |
+| Inkling-2-Mini-oQ4h-mtp | `inkling-oq4h-mtp` (checkpoint ile silindi; MTP kontrolü: `inkling-oq4h-nomtp`) |
 
 Tam makine okunur yapılandırma
 [`profiles/omlx-profiles.json`](profiles/omlx-profiles.json) içinde. API anahtarları

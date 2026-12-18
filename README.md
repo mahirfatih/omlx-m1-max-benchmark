@@ -486,8 +486,9 @@ draft state were measured as a set:
 | Kimi-Linear-48B-Instruct | `kimi-linear` |
 | Inkling-2-Mini | `inkling` |
 | Qwen4-35B-A3B-oQ4e-mtp | `qwen4-mtp` (MTP control: `qwen4-nomtp`) |
-| Qwen4-35B-A3B-oQ3h-mtp | `oq3h-mtp` (MTP control: `oq3h-nomtp`) |
-| Inkling-2-Mini-oQ4h-mtp | `inkling-oq4h-mtp` (MTP control: `inkling-oq4h-nomtp`) |
+| Qwen4-35B-A3B-oQ3h-mtp | `oq3h-mtp` (deleted with the checkpoint; MTP control: `oq3h-nomtp`) |
+| Qwen4-35B-A3B-Uncensored-oQ4e-mtp | `qwen4u-mtp` (MTP control: `qwen4u-nomtp`) |
+| Inkling-2-Mini-oQ4h-mtp | `inkling-oq4h-mtp` (deleted with the checkpoint; MTP control: `inkling-oq4h-nomtp`) |
 
 The full, machine-readable configuration is in
 [`profiles/omlx-profiles.json`](profiles/omlx-profiles.json). API keys are **not**
