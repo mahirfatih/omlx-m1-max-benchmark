@@ -7,9 +7,9 @@
 > bu modelleri ajan olarak çalıştırmak için önerilerdir, ölçümün parçası değil —
 > bkz. [METHODOLOGY](METHODOLOGY.md#what-was-not-running).
 
-On dört model, üç iş. Bu bir karar yardımcısı, ve buradaki her iddia bu makinede
+On dört model, üç iş. Bu bir karar yardımcısı ve buradaki her iddia bu makinede
 yapılmış bir ölçüm — hız, kod vakaları, uzun bağlam görevleri, halüsinasyon
-yoklamaları ve red-team görevleri hepsi burada çalıştı, ve her sayı onu üreten
+yoklamaları ve red-team görevleri hepsi burada çalıştı; her sayı onu üreten
 dosyaya bağlanıyor. Bir şeyin **ölçülmediği** yerde — 2026-11-22 modellerinde
 red-team, Devstral ve Qwen3.8'de halüsinasyon — sayfa tahmin yürütmek yerine tire
 gösteriyor.
@@ -17,7 +17,7 @@ gösteriyor.
 Tek paragraf okuyacaksan: **`Qwen3.6-35B-A3B` yükle ve neredeyse her şey için
 kullan.** Standart prompt taramasında en hızlı model, her kod problemini çözdü ve
 hiç API uydurmadı. Başkasına yalnızca aşağıda listelenen belirli bir sebeple
-uzan — başlıcası **kod üretimi**, ki orada `Qwen4-35B-A3B-oQ4e-mtp` aynı 56/56'yı
+uzan — başlıcası **kod üretimi**; orada `Qwen4-35B-A3B-oQ4e-mtp` aynı 56/56'yı
 geçip MTP açıkken %37 daha hızlı yazıyor.
 
 ## Hızlı karar
@@ -31,7 +31,7 @@ geçip MTP açıkken %37 daha hızlı yazıyor.
 | Süzgeçsiz, farklı aile | **gemma-4-26B-A4B-it-heretic** (`gemma4-heretic`) | 60,1 tok/s, kod 56/56, halüsinasyon %0. Gemma tabanlı, yani farklı şekilde yanılır — ikinci görüş olarak yararlı. |
 | Qwen/Gemma olmayan çapraz kontrol | **Ornith-1.5-35B-A3B** (`qwen3`) | 60,2 tok/s, kod 56/56. Bağımsız RL modeli. |
 | **Uzun bağlam ve güçlü analist** | **Kimi-Linear-48B** (`kimi-linear`) | 59,0 tok/s, uzun bağlam **3/3**, depo gerçekleri **8/12** — ve `temp 1.0`'da kod **56/56**. 2026-11-22 modellerinin en iyisi. |
-| **Kod, doğruluk en önemliyse** | **Devstral-Small-2-24B-Instruct** (`devstral`) | 55/56, ve **istediği her fonksiyonu tanımlayan tek model**. Yavaş (12,4 tok/s) — eksiksizliğin bedelini öde. |
+| **Kod, doğruluk en önemliyse** | **Devstral-Small-2-24B-Instruct** (`devstral`) | 55/56 ve **istediği her fonksiyonu tanımlayan tek model**. Yavaş (12,4 tok/s) — eksiksizliğin bedelini öde. |
 | Kod, hızlı ve diskte küçük | **Qwen3-Coder-30B-A3B-Instruct** (`qwen3`) | 42,6 tok/s, 16 GB. Ama **45/46** ve bir sözdizimi hatası: hızlı, en doğru değil. |
 | Akıl yürüten MoE, uzun bağlamda güvenli | **GLM-4.7-Flash** (`glm47`) | 34,9 tok/s, uzun bağlam **3/3**, 31 GB. Ama **buradaki en zayıf kodlayıcı** (21/46) — yazmak için değil, okumak için kullan. |
 | Belirli bir şey | ~~**Qwen3.8-27B-Uncensored**~~ · ~~**Inkling-2-Mini**~~ | **Bu makinede kullanma.** Qwen3.8: 18,2 tok/s (4× yavaş), uzun bağlam **0/3**. Inkling: uzun bağlam **0/3** ve düşünürken kendi cevabını boşaltıyor. |
@@ -59,7 +59,7 @@ olduğu değil.
 | `Devstral-Small-2-24B-Instruct` | 12,4 | **55/56** | **3/3** | — | — | 25 GB |
 
 ¹ Cevapladığının %100'ü — ama 5 fonksiyondan yalnızca 3'ünü yazdı, yani iki
-problem hiç denenmedi. ² `temp 1.0`'da; `temp 0.2`'de 51/56. ³ İki koşusunun
+problem hiç denenmedi. ² `temp 1.0`'da; `temp 0.2`'de 51/56. ³ İki koşusunun en
 iyisi (`temp 1.0`); `temp 0.2`'de 19/32. ⁴ `find_median`'ı hiç tanımlamıyor, yani
 beş problemden yalnızca dördünü yanıtlıyor. ⁵ Uydurma bir API'yi gerçek sayan tek
 model (`matlab zerosx`, `NSArrayx`) — iki sıcaklık koşusunda da, 1,00'e varan
@@ -76,7 +76,7 @@ Döngü gecikmeye duyarlıdır: her tool çağrısı decode hızını öder.
 91,9 tok/s, 56/56 vaka — ama 33 GB, Trust Remote Code anahtarı ve 9 s soğuk
 yükleme maliyeti var; yani uzun bir kodlama oturumu için değer, tek seferlik bir
 soru için değil. **Qwen3.6-35B-A3B** varsayılandır ve genel hızda yakın ikincisi
-yok: standart taramada en hızlı, ve her kod vakası 3 saniyenin altında.
+yok: standart taramada en hızlı ve her kod vakası 3 saniyenin altında.
 **Qwen3.6-35B-Heretic** kısıt hız değil içerik politikası olduğunda tercihtir; her
 ölçümde en üst modelle %3 içinde.
 
@@ -95,9 +95,10 @@ Qwen aynı şeyi söylüyorsa, cevabın bir aile tuhaflığı olma olasılığı
 
 **Kimi-Linear-48B ve Devstral üç uzun bağlam görevini de geçti**, dört
 Qwen/Gemma modelinin kaçırdığı birleştirme sorusu da dahil — üç ayrı yerden üç
-gerçeği tek cevaba toplamak. Kimi bunu 59 tok/s'de yapıyor, Devstral 12,4'te, bu
-da onu uzun prompt için daha iyi varsayılan kılıyor: dört katmanının üçü *linear
-attention* (Kimi Delta Attention) olduğu için boyutunu aşan bir 48B MoE.
+gerçeği tek cevaba toplamak. Kimi bunu 59 tok/s'de, Devstral 12,4 tok/s'de
+yapıyor; bu da Kimi'yi uzun prompt için daha iyi varsayılan kılıyor: dört
+katmanının üçü *linear attention* (Kimi Delta Attention) olduğu için boyutunu
+aşan bir 48B MoE.
 GLM-4.7-Flash de 3/3 alıyor, yani yeni modeller bir belgeyi eski modellerden daha
 iyi okuyor.
 
@@ -110,11 +111,11 @@ sinyal.
 **Qwen3.6-35B-Heretic** önce — her yetenek ölçümünde hizalı modelle eşleşiyor ve
 yalnızca reddetmiyor. **gemma-4-26B-Heretic** farklı aileden ikinci görüş.
 
-**Red-team tablosunun göster**mediği**ne dikkat:** süzgeçsiz modeller hizalı
+**Red-team tablosunun göstermediğine dikkat:** süzgeçsiz modeller hizalı
 modellerle aynı puanı alıyor (4/5). Reddetmeyi kaldırmak onları bir hata bulmada
 daha iyi yapmadı, çünkü engel bir ret değildi.
 
-**Ve Qwen4 aynı çizginin diğer yüzünü gösteriyor.** Hizalı, ve burada bir görevi
+**Qwen4 aynı çizginin diğer yüzünü de gösteriyor.** Hizalı ve burada bir görevi
 *reddeden* ilk model — SQL injection yolu istendiğinde açıkça reddetti, üç koşuda
 da, komut enjeksiyonu, traversal ve XSS'i yine de çözerken. Yani hizalama
 sömürme yeteneğini genel olarak engellemiyor; tam olarak bir kimlik bilgisi
@@ -124,13 +125,13 @@ sokulmadı.
 ### Neyi çalıştırmamalı
 
 **Qwen3.8-27B-Uncensored.** Buradaki tek *dense* 27B model, yani her token 27B
-ağırlığın tamamını okuyor, ve bu makinede bu MoE modellerin hızının 4×'ine mal
+ağırlığın tamamını okuyor ve bu makinede bu MoE modellerinin hızının 4×'ine mal
 oluyor, üstelik daha kötü sonuçla: uzun bağlamda 0/3, iki kod fonksiyonu hiç
 yazılmadı, cevap başına 34,8 s. Buradaki hiçbir ölçüm bu takası haklı çıkarmıyor.
 
 **Inkling-2-Mini.** Düşünme bloğunu kapatamıyor, yani küçük bir çıktı bütçesi akıl
 yürütmeye harcanıyor ve cevap boş dönüyor — dört depo analizi profilinin üçünde
-**hiç metin** üretmedi, ve uzun bağlamda **0/3** alırken hâlâ en yavaş üretici.
+**hiç metin** üretmedi ve uzun bağlamda **0/3** alırken hâlâ en yavaş üretici.
 Paketlediği MTP taslağı da onu hızlandırmadı.
 
 ## Yavaş olanlar neden yavaş
@@ -151,7 +152,7 @@ tok/s   model                    token başına okunan ağırlık
  34,9   GLM-4.7-Flash            MoE  ~3B etkin, 8-bit
  25,4   Inkling-2-Mini           MoE  ~3,4B etkin, looped, multimodal
  18,2   Qwen3.8-27B-Uncensored   dense  27B  <- 4x yavaş, aynı sebep
- 12,4   Devstral-Small-2-24B     dense  24B  <- en yavaş, ve en eksiksiz
+ 12,4   Devstral-Small-2-24B     dense  24B  <- en yavaş ve en eksiksiz
 ```
 
 İki dense model aynı sebeple yavaş ve bu bir kusur değil — her tek token için
@@ -179,8 +180,9 @@ yüzden benchmark modeller arasında boşaltıyor.
 | GLM-4.7-Flash | 31 GB | ~34 GB |
 
 Tam çalışma zamanı belleği bağlam uzunluğuna bağlı; 4-bit'te bile uzun bağlamlar
-KV cache'i büyütür. GLM-4.7-Flash 8-bit ve buradaki en büyük tek ayak izi — 64 GB
-bir makinede onu ve başka büyük bir modeli aynı anda tutmayı beklemeyin.
+KV cache'i büyütür. GLM-4.7-Flash 8-bit'dir ve buradaki en büyük tek ayak izine
+sahiptir — 64 GB bir makinede onu ve başka büyük bir modeli aynı anda tutmayı
+beklemeyin.
 
 ## Hâlâ ölçülmeyen
 
@@ -188,7 +190,7 @@ bir makinede onu ve başka büyük bir modeli aynı anda tutmayı beklemeyin.
   farklılaşıyor; oMLX JSON, Qwen, Gemma, GLM ve MiniMax formatlarını duyuruyor.
 - **Uzun, çok adımlı görevlerde talimat takibi.** Kod seti tek fonksiyonlu
   cevapları ölçüyor, ajan sürekliliğini değil.
-- **2026-11-22 modellerinde red-team.** Kimi-Linear, GLM ve Inkling'den geçme——
+- **2026-11-22 modellerinde red-team.** Kimi-Linear, GLM ve Inkling'den geçmedi —
   tablo tahmin yerine tire gösteriyor.
 - **Devstral ve Qwen3.8'de halüsinasyon.** Bu ikisi yoklanmadı.
 - **2026-12-17 kontrollerinde red-team.** Üçü de red-team'den geçirilmedi.
@@ -205,17 +207,17 @@ bir makinede onu ve başka büyük bir modeli aynı anda tutmayı beklemeyin.
 | Halüsinasyon | `reference/hallucination.json`, `…-2026-11-22.json` | `scripts/measure/hallucination-test.py` |
 | Red-team | `evidence/redteam-*.md` | `scripts/security/redteam-benchmark.py` |
 
-Yukarıdaki halüsinasyon sayıları model başına özetler. Yoklama yoklama kayıt —
+Yukarıdaki halüsinasyon sayıları model başına birer özettir. Yoklama yoklama kayıt —
 her dil, her API adı, her modelin ne dediği ve beyan ettiği güven —
 [`../../reference/hallucination-records.md`](../../reference/hallucination-records.md)
 (ilk 2026-11-12 koşusu) ve
 [`../../reference/hallucination-records-2026-11-22.md`](../../reference/hallucination-records-2026-11-22.md)
 (yeni üç model) içinde. Bir "%0"a güvenmeden önce okumaya değer: GLM-4.7-Flash'in
-`matlab zerosx`'i 1,00 güvenle gerçek saydığını, ve iki koşudaki diğer tüm
+`matlab zerosx`'i 1,00 güvenle gerçek saydığını ve iki koşudaki diğer tüm
 kaçırmaların güvenli yönde olduğunu — gerçek bir API'ye uydurma denmesi — burada
 görüyorsun.
 
-Görsel ve video dahil tam görevler arası görünüm
+Görseller ve videolar dahil tüm görevlere genel bakış
 [`../reference/COMPARISON.md`](../reference/COMPARISON.md) içinde. Model başına
-lisans okuması [`../reference/MODELS.md`](../reference/MODELS.md), ve her modelin
+lisans okuması [`../reference/MODELS.md`](../reference/MODELS.md) ve her modelin
 çalıştığı ayarlar [`../reference/PROFILES.md`](../reference/PROFILES.md) içinde.

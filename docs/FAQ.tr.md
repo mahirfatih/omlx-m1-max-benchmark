@@ -6,18 +6,18 @@ Bu kaydın açtığı sorulara kısa cevaplar; her biri ayrıntıyı taşıyan s
 bağlanıyor. Burada commit edilmiş bir koşu dosyasıyla yanıtlanamayan bir soru
 yok — olsaydı bu sayfaya girmezdi.
 
-## Başlık 91,9 tok/s iken tablolar neden 72 gösteriyor?
+## Başlık 91,9 tok/s verirken tablolar neden 72'yi gösteriyor?
 
 Farklı şeyleri ölçüyorlar. **91,9**, `qwen4-mtp`'nin ürettiği 400 token kodun
 üç koşunun medyanı. **72** ise EN/TR taraması: ~220 tokenlık iki cevap; orada
-geçen sürenin çoğu yükleme ve sıralama, decode değil. Qwen4'ün tarama satırı
+geçen sürenin çoğu yükleme ve zamanlama, decode değil. Qwen4'ün tarama satırı
 Qwen3.6-35B'nin 1,2 tok/s gerisinde — koşunun çözebileceğinden küçük bir fark.
 Alıntılanacak sayı kod üretimi olanıdır.
 → [RESULTS](reference/RESULTS.md#throughput)
 
 ## Modeller gerçekten MTP kullanıyor mu, kullandıklarını söylediği şeyi değiştiriyor mu?
 
-Evet, ve hayır. Qwen4 2B'lik bir MTP taslak başlığı taşıyor; açıkken kod üretimi
+Evet ve hayır. Qwen4 2B'lik bir MTP taslak başlığı taşıyor; açıkken kod üretimi
 **91,9 tok/s**, kapalıyken **66,9**. Çıktı değişmiyor: greedy decoding'de dört
 prompt bayt bayt aynı metni ve aynı token sayısını veriyor.
 `scripts/measure/mtp-identity-test.py` bu kontrolü yeniden çalıştırır ve bir
@@ -28,23 +28,23 @@ prompt farklıysa sıfırdan farklı çıkış koduyla biter.
 
 Çünkü MTP tensörleri üç adet ~5 GB'lık shard'a dağılmış ve Hugging Face dosyaları
 bütün olarak indiriyor. **76 MTP tensörünün tamamı** değişti; mimari, tensör
-sayısı, boyutlar ve MTP dışı her bayt değişmedi, ve checkpoint iki revizyonda da
+sayısı, boyutlar ve MTP dışı her bayt değişmedi; checkpoint iki revizyonda da
 **35.220.304.949 bayt**.
 → [MODELS](reference/MODELS.md), [2026-12-09 raporu](../benchmarks/2026-12-09-m1max.md)
 
 ## Neden 100k tokenlık prompt gönderemiyorum?
 
 `max_context_window` **65536**. Daha büyük prompt doğrudan reddediliyor
-(`Prompt is too long: 67568 tokens > 65536 maximum context length`), ve 66 012
+(`Prompt is too long: 67568 tokens > 65536 maximum context length`); 66 012
 zaten sınırın üstünde. Tavana yalnızca prompt sayılıyor — cevap sayılmıyor.
 → [RESULTS](reference/RESULTS.md), [PROFILES](reference/PROFILES.md#long-prompts--context-shrink)
 
 ## On dört modelden yedisi neden diskte yok?
 
-Beşi daha önceki kampanyalarda ölçüldü ve yer açmak için silindi; ikisi daha
-(Qwen4 oQ3h ve Inkling oQ4h) 2026-12-17 kampanyasının hemen ardından silindi. Sayılar, koşu
-dosyaları, transkriptler ve hash'ler hepsi hâlâ commit'li — bir modelin diskten
-ayrılması kaydı değiştirmez.
+Beşi daha önceki kampanyalarda ölçüldü ve yer açmak için silindi; ikisi
+(Qwen4 oQ3h ve Inkling oQ4h) 2026-12-17 kampanyasının hemen ardından silindi.
+Sayılar, koşu dosyaları, transkriptler ve hash'ler hâlâ commit'li — bir modelin
+diskten ayrılması kaydı değiştirmez.
 → [MODELS](reference/MODELS.md)
 
 ## Qwen4 neden Trust Remote Code ister?
@@ -60,7 +60,7 @@ iki durumda da aynı ölçüldü (9,0 s).
 
 Hayır. Her ölçüm yalın oMLX API'sine karşı, aynı anda tek istek ile, yolda hiçbir
 MCP sunucusu olmadan çalıştı. Hiçbir prompt kırpılmadı, hiçbir tool çağrısı
-sıralanmadı. İki araç da bu modelleri *kullanmak* için öneriler; hiçbir sayı
+sıraya sokulmadı. İki araç da bu modelleri *kullanmak* için öneriler; hiçbir sayı
 onlara bağlı değil.
 → [METHODOLOGY](guides/METHODOLOGY.md#what-was-not-running)
 
@@ -82,12 +82,12 @@ başına ~3B okuyor, yani decode kabaca bant genişliği ÷ token başına okuna
 ## Bu sayıları tekrar edebilir miyim?
 
 Evet. Makine, profiller, promptlar ve komutlar hepsi commit'li; kapı
-`./test/test.sh` model ve ağ olmadan 20 kontrol çalıştırıyor.
+`./test/test.sh` model ve ağ olmadan 21 kontrol çalıştırıyor.
 → [REPRODUCING](guides/REPRODUCING.md)
 
 ## *Ölçülmeyen* ne?
 
 Düz metindeki cevap kalitesi, tool-calling güvenilirliği ve gerçek bulmanın
-ötesinde uzun bağlam akıl yürütmesi. İlk token süresi bu listedeydi ve artık
+ötesinde uzun bağlam akıl yürütmesi. İlk token süresi bu listedeydi, artık
 değil.
 → [analysis/README](analysis/README.md#what-is-not-measured)

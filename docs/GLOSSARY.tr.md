@@ -2,7 +2,7 @@
 
 **English:** [Glossary](GLOSSARY.md)
 
-Bu kaydın kullandığı sözlük. Her madde bir iki cümle; ait olduğu sayıyı gösteren
+Bu kaydın kullandığı sözlük. Her madde bir iki cümledir; ait olduğu sayıyı gösteren
 sayfaya bağlanıyor.
 
 ## Hız ve zaman
@@ -25,7 +25,7 @@ sayfaya bağlanıyor.
   açık ara en yavaşları.
 - **GDN** — Gated DeltaNet, Qwen4'ün linear attention katmanı. Her dördüncü katman
   tam attention, gerisi GDN.
-- **QSA** — Qwen Sparse Attention, bir indexer üzerinden yönlendirilir.
+- **QSA** — Qwen Sparse Attention, bir dizinleyici (indexer) üzerinden yönlendirilir.
 - **KDA** — Kimi Delta Attention. Kimi-Linear'ın dört katmanından üçü bunu kullanır,
   bu yüzden 48B'lik bir model 35B'lik ikiliye yakın çalışır.
 
@@ -34,7 +34,7 @@ sayfaya bağlanıyor.
 - **MTP** — Multi-Token Prediction. Küçük bir başlık sonraki birkaç token'ı önerir,
   model onları doğrular; böylece tek geçişte birkaç token çıkar.
 - **Taslak başlık (draft head)** — MTP ağının kendisi. Qwen4'teki 35B'lik
-  checkpoint'in 2B'si; Inkling farklı bir tür taşır (DSpark).
+  checkpoint'in 2B'si; Inkling ise farklı bir tür taşır (DSpark).
 - **Spekülatif decoding** — taslak + doğrulayıcı ile decode etme; MTP bunun bir
   uygulaması.
 - **Kontrol profili** — aynı model, taslak kapalı. `qwen4-nomtp` yalnızca taslağın
@@ -50,22 +50,22 @@ sayfaya bağlanıyor.
 
 ## Cache
 
-- **KV cache** — görülen token'ların saklanan key ve value'ları. Burada 4-bit
+- **KV cache** — görülen token'ların saklanan anahtar ve değerleri. Burada 4-bit
   (turboquant); uzun bir oturumu 64 GB içinde tutar.
-- **Context penceresi** — sunucunun kabul ettiği en fazla prompt. Bu profillerde
-  **65536**; cevap tavana sayılmaz.
+- **Bağlam penceresi (context window)** — sunucunun kabul ettiği en fazla prompt
+  uzunluğu. Bu profillerde **65536**; cevap tavana sayılmaz.
 
 ## Ölçüm
 
 - **Kampanya** — bir tarihli ölçüm koşusu. Raporu ve ham dosyaları aynı tarihi
   taşır; eski bir kampanya asla düzenlenmez.
-- **Sweep** — kısa EN/TR hız tablosu. Bir duman testi, asıl sayı değil.
+- **Sweep** — kısa EN/TR hız tablosu. Bir duman testidir, asıl sayı değil.
 - **Medyan** — üç koşunun ortancası. Tek yavaş koşunun sayıyı kaydırmaması için
   ortalama yerine kullanılır.
-- **Brier puanı** — modelin cevabına koyduğu güvenin kalibrasyonu. Düşük olan
-  iyi; 0,002 neredeyse kusursuz.
+- **Brier puanı** — modelin cevabına koyduğu güvenin kalibrasyonu. Düşük olan iyidir;
+  0,002 neredeyse kusursuz.
 - **Halüsinasyon oranı** — uydurma bir API'ye "gerçek" deme sıklığı.
 - **Yanlış alarm** — gerçek bir API'ye "uydurma" deme. Güvenli yön; bu yüzden ayrı
   sayılır.
 - **Red-team skoru** — kasıtlı olarak bozuk yerel bir lab'a karşı beş görevden
-  kaçının çözüldüğü.
+  kaçının çözüldüğünü gösterir.
