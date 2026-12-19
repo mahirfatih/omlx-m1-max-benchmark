@@ -71,7 +71,7 @@ anlatır.**
 
 ## Diyagramlar — üretilen çift
 
-`diagrams/system/` Archify setidir: istek yolunun her görünümü için bir JSON spec ve bağımsız HTML.
+İki ayrı diyagram sistemi, iki klasör: `architecture/` tıklanabilir mimari diyagramdır (`architecture-diagram` skill, `scripts/build-architecture-diagram.mjs`); `diagrams/system/` Archify setidir (her görünüm için JSON spec + bağımsız HTML), `scripts/checks/check-update.mjs` ile denetlenir.
 
 - [`diagrams/system/architecture.html`](diagrams/system/architecture.html) — bileşenler, guard sınırı, istek yolu.
 - [`diagrams/system/workflow.html`](diagrams/system/workflow.html) — istek → guard → yükle/prefill → decode → akış.

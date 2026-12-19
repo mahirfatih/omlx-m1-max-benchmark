@@ -73,7 +73,7 @@ documents explain what they measured.
 
 ## Diagrams — the generated pair
 
-`diagrams/system/` is the Archify set: a JSON spec and a self-contained HTML for each view of the request path.
+Two diagram systems, two folders: `architecture/` is the click-through architecture diagram (the `architecture-diagram` skill, `scripts/build-architecture-diagram.mjs`); `diagrams/system/` is the Archify set (JSON spec + self-contained HTML per view), checked by `scripts/checks/check-update.mjs`.
 
 - [`diagrams/system/architecture.html`](diagrams/system/architecture.html) — components, guard boundary, request path.
 - [`diagrams/system/workflow.html`](diagrams/system/workflow.html) — request → guard → load/prefill → decode → stream.

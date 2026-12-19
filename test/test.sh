@@ -315,7 +315,7 @@ fi
 
 step "17. Model map — files, PNGs, and HF links agree"
 python3 - <<'PY'
-import json, pathlib, re, struct, sys
+import json, pathlib, re, struct, subprocess, sys
 root = pathlib.Path(".")
 base = root / "docs" / "diagrams" / "model-map"
 for name in ["model-map.html", "model-map-dark.png", "model-map-light.png", "README.md"]:
@@ -337,24 +337,13 @@ missing = [u for u in urls if u not in html]
 assert not missing, f"HF URLs missing from poster: {missing}"
 # self-contained: no external resources
 assert "<script src" not in html and "<link rel=\"stylesheet\"" not in html, "external resource found"
-# system/ diagrams: every Archify spec validates and its delivered HTML is fresh
-import os, subprocess
-archify = os.path.expanduser("~/.agents/skills/archify/bin/archify.mjs")
-sysdir = base.parent / "system"
-specs = sorted(sysdir.glob("*.json"))
-assert specs, "no system/ specs found"
-for spec in specs:
-    d = json.loads(spec.read_text())
-    dtype = d["diagram_type"]
-    r = subprocess.run(["node", archify, "validate", dtype, str(spec), "--quality", "showcase", "--json"],
-                       capture_output=True, text=True)
-    assert r.returncode == 0, f"{spec.name}: archify validate failed: {r.stdout[-300:]}"
-    html_path = sysdir / (spec.stem + ".html")
-    assert html_path.exists(), f"{html_path.name} missing"
-    out = html_path.read_text()
-    assert d["meta"]["title"].split(" — ")[0] in out, f"{html_path.name}: title not in HTML (stale render)"
-    assert "<script src" not in out, f"{html_path.name}: not self-contained"
-print(f"model map OK · {len(urls)} HF links agree · PNG 2000 px · {len(specs)} archify specs validate")
+# system/ diagrams: Archify specs validate with a fresh byte-identical HTML (check-update.mjs),
+# and the architecture-diagram pair is current (build-architecture-diagram.mjs --check).
+r = subprocess.run(["node", "scripts/checks/check-update.mjs"], capture_output=True, text=True)
+assert r.returncode == 0, "check-update failed: " + r.stdout[-400:]
+r = subprocess.run(["node", "scripts/build-architecture-diagram.mjs", "--check"], capture_output=True, text=True)
+assert r.returncode == 0, "architecture diagram stale: " + r.stdout[-300:]
+print(f"model map OK · {len(urls)} HF links agree · PNG 2000 px · check-update green · architecture pair current")
 PY
 step "18. Badges — the numbers in the README headers match the repository"
 python3 - <<'PY'
