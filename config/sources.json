@@ -126,6 +126,15 @@
       "type": "uncensored+abliterated",
       "uncensored": true,
       "heretic": true
+    },
+    {
+      "id": "Muse-Glimmer-1.5-30B-MLX-4bit",
+      "hf": "mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit",
+      "base": "meta-models/Muse-Glimmer-1.5-30B",
+      "quant": "4-bit",
+      "type": "standard",
+      "uncensored": false,
+      "heretic": false
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-19",
+  "tasks": [
+    "person",
+    "verdict",
+    "matrix"
+  ],
+  "models": [
+    {
+      "model": "Muse-Glimmer-1.5-30B-MLX-4bit",
+      "profile": "glimmer",
+      "tasks": {
+        "person": {
+          "valid": true,
+          "reason": "valid",
+          "answer_s": 7.5,
+          "raw": "{\"name\": \"Alex Rivera\", \"age\": 29, \"skills\": [\"Python\", \"TypeScript\", \"Kubernetes\"]}"
+        },
+        "verdict": {
+          "valid": true,
+          "reason": "valid",
+          "answer_s": 9.1,
+          "raw": "{\"verdict\": \"pass\", \"confidence\": 0.99}"
+        },
+        "matrix": {
+          "valid": true,
+          "reason": "valid",
+          "answer_s": 6.7,
+          "raw": "[[1, 2], [3, 4]]"
+        }
+      }
+    }
+  ]
+}

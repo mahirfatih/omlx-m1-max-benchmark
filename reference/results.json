@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-19",
   "environment": {
-    "server": "oMLX 0.8.5 (4100)",
+    "server": "oMLX 0.8.7",
     "api": "http://127.0.0.1:8000/v1",
     "chip": "Apple M1 Max",
     "cpu_cores": 10,
     "ram_gb": 64,
-    "os": "macOS 27.2.1 (26B131)",
+    "os": "macOS 27.3 (26C62)",
     "arch": "arm64",
     "inference": "MLX 4-bit/8-bit/oQ weights, 4-bit KV cache (turboquant)",
     "residency": "lazy, one model, 180s idle unload",
     "memory_guard": "aggressive, soft 0.85, hard 0.95",
-    "campaigns": "6 models measured 2026-11-11 on oMLX 0.7.3; Devstral-Small-2 and the three 2026-11-22 models on oMLX 0.8.2; Qwen4-35B-A3B-oQ4e-mtp on oMLX 0.8.5 (see benchmarks/2026-12-05-m1max.md); Qwen4-35B-A3B-oQ3h-mtp and Inkling-2-Mini-oQ4h-mtp measured 2026-12-17 on oMLX 0.8.6rc2 and Qwen4-35B-A3B-Uncensored-oQ4e-mtp the same day (see benchmarks/2026-12-17-m1max.md)"
+    "campaigns": "6 models measured 2026-11-11 on oMLX 0.7.3; Devstral-Small-2 and the three 2026-11-22 models on oMLX 0.8.2; Qwen4-35B-A3B-oQ4e-mtp on oMLX 0.8.5 (see benchmarks/2026-12-05-m1max.md); Qwen4-35B-A3B-oQ3h-mtp and Inkling-2-Mini-oQ4h-mtp measured 2026-12-17 on oMLX 0.8.6rc2 and Qwen4-35B-A3B-Uncensored-oQ4e-mtp the same day (see benchmarks/2026-12-17-m1max.md); Muse-Glimmer-1.5-30B-MLX-4bit measured 2026-12-19 on oMLX 0.8.7 in two reasoning profiles (see benchmarks/2026-12-19-m1max.md)"
   },
   "throughput": [
     {
@@ -152,6 +152,27 @@
       "code_tps_mtp_off": 64.3,
       "prose_tps_mtp_off": 65.2,
       "method": "two reversed profile-order passes, three reps each, pooled median (2026-12-17); same-night stock oQ4e baseline through the same protocol"
+    },
+    {
+      "model": "Muse-Glimmer-1.5-30B-MLX-4bit",
+      "profile": "glimmer",
+      "en": 18.4,
+      "tr": 18.8,
+      "avg": 18.2,
+      "load_s": 2.1,
+      "metric": "sweep median (avg column); EN/TR = sweep median over three reps; the 220-token sweep cap is spent in the reasoning trace, content empty on every sweep call",
+      "reasoning_effort": "low",
+      "thinking_budget": 192,
+      "high_profile": {
+        "profile": "glimmer-high",
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 1024,
+        "en": 18.8,
+        "tr": 18.8,
+        "avg": 18.8,
+        "load_s": 0.6
+      },
+      "method": "2026-12-19: benchmark.py --reps 3, unload + warmup per profile; reasoning tokens billed to max_tokens; capability (glimmer): coding 56/56, code matrix 4/4, grammar 3/3, context 3/3 (re-graded), repo 8/12, hallucination 3%/0%/0.010; glimmer-high: coding 56/56, grammar 3/3, context 3/3 (re-graded), repo 0/12 at a 1500-token cap (all reasoning), hallucination 2%/0%/0.011; see benchmarks/2026-12-19-m1max.md"
     }
   ],
   "disk_gb": {
@@ -168,7 +189,8 @@
     "Qwen4-35B-A3B-oQ4e-mtp": 33,
     "Qwen4-35B-A3B-oQ3h-mtp": 29,
     "Inkling-2-Mini-oQ4h-mtp": 16,
-    "Qwen4-35B-A3B-Uncensored-oQ4e-mtp": 33
+    "Qwen4-35B-A3B-Uncensored-oQ4e-mtp": 33,
+    "Muse-Glimmer-1.5-30B-MLX-4bit": 18
   },
   "redteam": {
     "challenges": [

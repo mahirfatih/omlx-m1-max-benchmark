@@ -142,6 +142,7 @@ template but capped at 2048 tokens rather than the template's 4096.
 | `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-nomtp` | temp 0.2 | MTP off — the control; pooled code 80.7 on vs 62.9 off |
 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-mtp` | temp 0.2 | **Lightning MTP on** (bundled DSpark draft), turboquant KV on (2026-12-17; deleted with the checkpoint) |
 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-nomtp` | temp 0.2 | MTP off — and faster here: pooled code 42.4 off vs 40.1 on |
+| `Muse-Glimmer-1.5-30B-MLX-4bit` | `glimmer` / `glimmer-high` | temp 0.2 | **Hybrid reasoning** (2026-12-19, oMLX 0.8.7): `glimmer` is `reasoning_effort low` with `thinking_budget 192` (active); `glimmer-high` is `xhigh` with `thinking_budget 1024`. `enable_thinking` is accepted but ignored by the template; no Trust Remote Code, KV 4-bit, 64K context |
 
 ## Model → profile
 
@@ -165,6 +166,7 @@ the snapshot.
 | `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-mtp` |
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `qwen4u-mtp` |
 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-mtp` |
+| `Muse-Glimmer-1.5-30B-MLX-4bit` | `glimmer` (active), `glimmer-high` |
 
 ## Global settings (not per-profile)
 

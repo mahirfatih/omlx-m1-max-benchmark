@@ -1,0 +1,10 @@
+SERVER healthy
+
+======================================================================
+MODEL: Muse-Glimmer-1.5-30B-MLX-4bit | profil: glimmer
+  [python] OK   | python compile OK |   5.8s
+  [nodejs] OK   | node --check OK |   9.1s
+  [bash  ] OK   | bash -n OK |  10.4s
+  [swift ] OK   | swiftc -parse OK |  10.8s
+
+BITTI

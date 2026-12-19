@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-19",
+  "target": {
+    "name": "net-traffic-control-catalog",
+    "url": "https://github.com/mahirfatih/net-traffic-control-catalog",
+    "version": 1,
+    "generated": "2026-10-20",
+    "hosts": 6731,
+    "categories": 27,
+    "services": 22,
+    "bytes": 232151
+  },
+  "expected_facts": [
+    "6731",
+    "27",
+    "22",
+    "catalog.json",
+    "seeds",
+    "manifest",
+    "CC0",
+    "scripts",
+    "docs",
+    "test",
+    "finance",
+    "domain"
+  ],
+  "models": [
+    {
+      "model": "Muse-Glimmer-1.5-30B-MLX-4bit",
+      "profile": "glimmer",
+      "load_s": 0.6,
+      "answer_s": 45.33,
+      "tokens": 614,
+      "tps": 13.5,
+      "recovered": 8,
+      "of": 12,
+      "coverage": 0.667,
+      "missing": [
+        "6731",
+        "manifest",
+        "CC0",
+        "domain"
+      ],
+      "excerpt": "1. **What it is:** A standalone data catalog mapping 6,731 hostnames to 27 categories and 22 services for the Net Traffic Control app's Live Traffic / Allowed Sites labeling.\n\n2. **Structure:** The substance is `catalog.json` (232,151 bytes, version 1, generated 2026-10-20), seeded from `seeds/` (`categories.json`, `services.json`, `public-suffix-exceptions.json`) and built/checked by `scripts/` — split into `analysis/`, `catalog/`, `checks/`, `release/`, and `sources/` — with supporting material in `docs/` (39 files), `evidence/` (29 files), and a thin `test/` containing only `test.sh` plus t"
+    }
+  ]
+}

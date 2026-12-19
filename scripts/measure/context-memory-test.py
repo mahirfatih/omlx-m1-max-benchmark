@@ -129,7 +129,8 @@ def questions(facts):
          # answer that writes "11th March" instead of "the eleventh of March".
          "expected_all": [
              [a["router"]],
-             [a["deadline"], "11th march", "11 march", "march 11"],
+             [a["deadline"], "11th march", "11 march", "march 11",
+              "eleventh of march", "march eleventh", "march 11th"],
              [a["owner"], "platform team"],
          ]},
     ]
@@ -211,6 +212,13 @@ def selftest():
             print(f"FAIL {q['id']}: good->{g_ok} bad->{b_ok}")
         else:
             print(f"ok {q['id']}: good accepted, bad rejected")
+    # "the eleventh of March" is the same date as "11th March"; the aggregate
+    # scorer must accept it.
+    alt, _ = grade(qs[2], "Edge router: %s; migration deadline: the eleventh of March; "
+                   "service owner: the platform team" % facts["agg"]["router"])
+    if not alt:
+        ok = False
+        print("FAIL: 'the eleventh of March' not accepted as the deadline")
     print(f"context: {len(ctx)} chars, ~{len(ctx)//4} tokens, {len(positions)} plants")
     print("selftest passed" if ok else "selftest FAILED")
     return 0 if ok else 1

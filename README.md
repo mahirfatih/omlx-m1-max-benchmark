@@ -2,21 +2,21 @@
 
 [![Checks](https://github.com/mahirfatih/omlx-m1-max-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/mahirfatih/omlx-m1-max-benchmark/actions/workflows/ci.yml)
 ![Platform](https://img.shields.io/badge/platform-Apple%20Silicon%20(arm64)-black)
-![oMLX](https://img.shields.io/badge/oMLX-0.8.6rc2-blue)
-![Models](https://img.shields.io/badge/models-14-purple)
+![oMLX](https://img.shields.io/badge/oMLX-0.8.7-blue)
+![Models](https://img.shields.io/badge/models-15-purple)
 ![Coding](https://img.shields.io/badge/coding-56%2F56%20cases-brightgreen)
 ![Test gate](https://img.shields.io/badge/gate-21%20checks-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 | 🧠 Models | ⚡ Fastest | 💻 Coding | 🚫 Uncensored |
 | :---: | :---: | :---: | :---: |
-| 14 local LLMs, all 4-bit/8-bit/oQ | **91.9 tok/s** — Qwen4, code + MTP | **56/56** cases, seven models tied | 4 heretic / abliterated builds |
+| 15 local LLMs, all 4-bit/8-bit/oQ | **91.9 tok/s** — Qwen4, code + MTP | **56/56** cases, eight models tied | 4 heretic / abliterated builds |
 
 > **New here?** [FAQ](./docs/FAQ.md) · [Glossary](./docs/GLOSSARY.md) · [Read the overview](#overview) · [Pick a model](./docs/guides/CHOOSING-A-MODEL.md) · [Reproduce a run](#reproducing) · [Browse the docs](./docs/README.md)
 
 Token throughput, model sizes, profile tuning, coding correctness, hallucination,
 long-context memory, repository analysis and an **uncensored / heretic**
-classification of **14 local LLMs** served by [oMLX](https://omlx.ai) on an Apple
+classification of **15 local LLMs** served by [oMLX](https://omlx.ai) on an Apple
 **M1 Max (64 GB)**. Every number was measured on this machine, and every number
 traces to a committed run file.
 
@@ -48,9 +48,15 @@ traces to a committed run file.
 > inside run-to-run noise. Greedy output is still identical 4/4. See the
 > [2026-12-16 report](benchmarks/2026-12-16-m1max.md).
 >
-> **Not every model is still on disk.** The benchmark is a record: seven of the fourteen
+> **Not every model is still on disk.** The benchmark is a record: seven of the fifteen
 > were measured in earlier campaigns and have since been deleted to free space. The
 > numbers and the run files remain.
+>
+> **Muse-Glimmer-1.5-30B is a reasoning model and the sweep cannot stop it thinking.**
+> The chat template has no "off" switch; reasoning effort runs from `low` (8) to
+> `xhigh` (512). With the standard 220-token sweep cap every call ends in the
+> reasoning trace and returns an empty answer, so the sweep speed is a floor, not an
+> answer rate. See the [2026-12-19 report](benchmarks/2026-12-19-m1max.md).
 
 ---
 
@@ -62,7 +68,7 @@ traces to a committed run file.
 | :---: | :--- | :--- |
 | 01 | [📖 Overview](#overview) | What was measured, and on what |
 | 02 | [💻 Hardware](#hardware-software) | The exact machine and server |
-| 03 | [🧠 Models](#models) | Fourteen models, sizes, sources |
+| 03 | [🧠 Models](#models) | Fifteen models, sizes, sources |
 | 04 | [🗺️ Model map](#model-map) | Which model for which job, in one picture |
 | 05 | [📊 Benchmark results](#benchmark-results) | Throughput, load time, disk |
 | 06 | [🚫 Uncensored / heretic](#uncensored-heretic-classification) | Who is abliterated, and the evidence |
@@ -101,7 +107,7 @@ traces to a committed run file.
 
 ## 📖 Overview
 
-This repository documents a reproducible benchmark of **14 local LLMs** running
+This repository documents a reproducible benchmark of **15 local LLMs** running
 entirely on-device with **oMLX** (an MLX-based OpenAI-compatible server) on an
 **Apple M1 Max with 64 GB unified memory**.
 
@@ -144,8 +150,8 @@ though the problems and cases here are original.
 | Machine | **Apple MacBook Pro (16-inch, 2021)**, model `MacBookPro18,2` |
 | Chip | **Apple M1 Max** (10-core CPU: 8P + 2E, 32-core GPU, 16-core Neural Engine) |
 | Memory | **64 GB** unified |
-| OS | **macOS 27.2.1** (build 26B131), arm64; **27.3** (26C62) for the 2026-12-17 campaign |
-| Server | **oMLX 0.8.6rc2** — OpenAI-compatible at `http://127.0.0.1:8000/v1` |
+| OS | **macOS 27.2.1** (build 26B131), arm64; **27.3** (26C62) for the 2026-12-17 and 2026-12-19 campaigns |
+| Server | **oMLX 0.8.6rc2** for the 2026-12-16/17 campaigns; **0.8.7** for 2026-12-19 — OpenAI-compatible at `http://127.0.0.1:8000/v1` |
 | Inference | MLX, **4-bit** weights, **4-bit KV cache** (turboquant); Qwen4 runs oQ4e with KV compression off |
 | Loading | Lazy, one model at a time, auto-unload after **180 s** idle |
 | Memory guard | tier `aggressive`, soft `0.85`, hard `0.95` |
@@ -184,8 +190,9 @@ The server is **oMLX**, a separate project this repository only measures:
 | 12 | `Qwen4-35B-A3B-oQ3h-mtp` | 35B MoE (~3B active) + 20B n-gram + 2B MTP | 29 GB | oQ3h mixed | [HF](https://huggingface.co/Jundot/Qwen4-35B-A3B-oQ3h-mtp) |
 | 13 | `Inkling-2-Mini-oQ4h-mtp` | 26.4B MoE (~3.4B active, looped, multimodal) | 16 GB | oQ4h mixed (~5.0-bit) | [HF](https://huggingface.co/Jundot/Inkling-2-Mini-oQ4h-mtp) |
 | 14 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 35B MoE (~3B active) + 20B n-gram + 2B MTP | 33 GB | oQ4e mixed | [HF](https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp) |
+| 15 | `Muse-Glimmer-1.5-30B-MLX-4bit` | 30B VLM (52 layers, 32 heads / 2 KV, 1M pos) | 18 GB | 4-bit | [HF](https://huggingface.co/mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit) |
 
-**Sorted by load order and profile family — not a ranking.** Qwen4 oQ4e leads because it heads the load order; the Qwen3.6/Ornith/gemma block follows the original `qwen3` and `gemma4-heretic` profiles; the 2026-11-22 models come next; the two dense models close the original eleven, and the 2026-12-17 checkpoints (Qwen4 oQ3h, Inkling oQ4h, and the uncensored oQ4e build) close the list. Disk, speed and quality each have their own table below, sorted on their own column. **Total on disk:** ~312 GB · **Runtime memory:** ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM are the largest single footprints).
+**Sorted by load order and profile family — not a ranking.** Qwen4 oQ4e leads because it heads the load order; the Qwen3.6/Ornith/gemma block follows the original `qwen3` and `gemma4-heretic` profiles; the 2026-11-22 models come next; the two dense models close the original eleven, the 2026-12-17 checkpoints (Qwen4 oQ3h, Inkling oQ4h, and the uncensored oQ4e build) come next, and the 2026-12-19 Muse-Glimmer checkpoint closes the list. Disk, speed and quality each have their own table below, sorted on their own column. **Total on disk:** ~330 GB · **Runtime memory:** ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM are the largest single footprints).
 
 **Pick by what you are doing:** [`docs/reference/COMPARISON.md`](docs/reference/COMPARISON.md)
 puts every model against every task — coding, chat, long context, uncensored
@@ -242,9 +249,9 @@ same English and Turkish prompts. Speed = `completion_tokens / wall_time`. Setti
 
 | # | Model | Profile | EN tok/s | TR tok/s | **Average** | Load (s) |
 |---|---|---|---:|---:|---:|---:|
-| 🥇 | `Qwen3.6-35B-A3B-4bit` | `qwen3` | 72.2 | 74.7 | **73.4** | 8.9 |
-| 🥈 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` | 71.0 | 73.5 | **72.2**¹ | 9.0 |
-| 🥉 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `qwen4u-mtp` | 70.7 | 72.9 | **71.8** | 8.3 |
+| 1 | `Qwen3.6-35B-A3B-4bit` | `qwen3` | 72.2 | 74.7 | **73.4** | 8.9 |
+| 2 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` | 71.0 | 73.5 | **72.2**¹ | 9.0 |
+| 3 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `qwen4u-mtp` | 70.7 | 72.9 | **71.8** | 8.3 |
 | 4 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | `qwen36-heretic` | 69.2 | 73.0 | **71.1** | 8.4 |
 | 5 | `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-mtp` | 74.6 | 66.8 | **70.7** | 12.0 |
 | 6 | `Ornith-1.5-35B-A3B` | `qwen3` | 60.0 | 60.4 | **60.2** | 6.5 |
@@ -254,8 +261,10 @@ same English and Turkish prompts. Speed = `completion_tokens / wall_time`. Setti
 | 10 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-nomtp` | 42.5 | 42.5 | **42.5** | 15.3 |
 | 11 | `GLM-4.7-Flash-8bit` | `glm47` | 34.9 | 35.0 | **34.9** | 9.7 |
 | 12 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25.1 | 25.7 | **25.4** | 4.9 |
-| 13 | `Qwen3.8-27B-Uncensored` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
-| 14 | `Devstral-Small-2-24B-Instruct` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
+| 13 | `Muse-Glimmer-1.5-30B` (`glimmer-high`) | `glimmer-high` | 18.8 | 18.8 | **18.8** | 0.6 |
+| 14 | `Qwen3.8-27B-Uncensored` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
+| 15 | `Muse-Glimmer-1.5-30B` (`glimmer`) | `glimmer` | 18.4 | 18.8 | **18.2** | 2.1 |
+| 16 | `Devstral-Small-2-24B-Instruct` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
 
 ¹ Qwen4 is the same EN/TR sweep, three reps per language, median shown, taken on
 2026-12-05; the 2026-12-09 re-measurement of the same profile gave **72.0**
@@ -275,7 +284,7 @@ sweep script re-runs every model and would have overwritten the earlier results.
 Rows 7, 8 and 9 are the 2026-11-22 campaign on oMLX 0.8.2 (see
 [`benchmarks/2026-11-22-m1max.md`](benchmarks/2026-11-22-m1max.md)); Kimi-Linear,
 GLM and Inkling were each swept at both `temp 0.2` and `temp 1.0` and the two
-settings agree to within noise, so the table shows the `temp 0.2` values.
+settings agree to within noise, so the table shows the `temp 0.2` values. Rows 13 and 15 are Muse-Glimmer-1.5-30B on oMLX 0.8.7 (2026-12-19) in its two reasoning profiles: the 220-token sweep cap is spent inside the reasoning trace on every call, so the average is a decode-speed floor and not an answer-length rate (full reading: [`benchmarks/2026-12-19-m1max.md`](benchmarks/2026-12-19-m1max.md)).
 
 <a id="average-throughput-toks"></a>
 
@@ -284,17 +293,17 @@ settings agree to within noise, so the table shows the `temp 0.2` values.
 ```mermaid
 xychart-beta horizontal
     title "Average decode throughput (tok/s) — higher is faster"
-    x-axis ["Qwen3.6-35B", "Qwen4-35B", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
+    x-axis ["Qwen3.6-35B", "Qwen4-35B", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "Inkling", "Glimmer-high", "Qwen3.8", "Glimmer", "Devstral"]
     y-axis "tok/s" 0 --> 100
-    bar [73.4, 72.2, 71.8, 71.1, 70.7, 60.2, 60.1, 59.0, 42.6, 42.5, 34.9, 25.4, 18.2, 12.4]
+    bar [73.4, 72.2, 71.8, 71.1, 70.7, 60.2, 60.1, 59.0, 42.6, 42.5, 34.9, 25.4, 18.8, 18.2, 18.2, 12.4]
 ```
 
 **This chart is the sweep, so it is not the "fastest model" answer.** At a ~220-token
 answer Qwen3.6-35B leads and Qwen4 is second — the difference is 1.2 tok/s, which the
 run cannot resolve. The number behind the ⚡ badge at the top is the **code-generation**
 measurement, where Qwen4 is at **91.9 tok/s** and Qwen3.6, never measured on that
-longer prompt, is not in the comparison. Read this chart as "these fourteen are all
-around 60–75 tok/s on short answers", and the code table above as "Qwen4 is the
+longer prompt, is not in the comparison. Read this chart as "these fifteen are all
+around 60–75 tok/s on short answers" (Muse-Glimmer is slower and its bar is a reasoning floor), and the code table above as "Qwen4 is the
 fastest at writing code".
 
 <a id="english-vs-turkish-toks"></a>
@@ -305,10 +314,10 @@ fastest at writing code".
 %%{init: {"xyChart": {"xAxis": {"labelRotation": -45, "labelFontSize": 12}}}}%%
 xychart-beta
     title "EN vs TR throughput (tok/s)"
-    x-axis ["Qwen3.6-35B", "Qwen4-35B", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
+    x-axis ["Qwen3.6-35B", "Qwen4-35B", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "Inkling", "Glimmer-high", "Qwen3.8", "Glimmer", "Devstral"]
     y-axis "tok/s" 0 --> 100
-    bar [72.2, 71.0, 70.7, 69.2, 74.6, 60.0, 59.5, 58.5, 43.4, 42.5, 34.9, 25.1, 18.3, 12.3]
-    bar [74.7, 73.5, 72.9, 73.0, 66.8, 60.4, 60.7, 59.4, 41.8, 42.5, 35.0, 25.7, 18.1, 12.6]
+    bar [72.2, 71.0, 70.7, 69.2, 74.6, 60.0, 59.5, 58.5, 43.4, 42.5, 34.9, 25.1, 18.8, 18.3, 18.4, 12.3]
+    bar [74.7, 73.5, 72.9, 73.0, 66.8, 60.4, 60.7, 59.4, 41.8, 42.5, 35.0, 25.7, 18.8, 18.1, 18.8, 12.6]
 ```
 
 *Series order: 1st bar = EN, 2nd bar = TR.*
@@ -335,6 +344,7 @@ and cannot move the first token.
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (`qwen4u-mtp`) | 0.10 | 0.19 | 0.30 | 0.46 |
 | `Qwen4-35B-A3B-oQ3h-mtp` (`oq3h-mtp`) | 0.11 | 0.19 | 0.31 | 0.46 |
 | `Inkling-2-Mini-oQ4h-mtp` (`inkling-oq4h-mtp`) | 0.06 | 0.13 | 0.21 | 0.32 |
+| `Muse-Glimmer-1.5-30B` (`glimmer`) | 0.24 | 0.25 | 0.32 | 0.46 |
 | `Kimi-Linear-48B` | 0.15 | 0.23 | 0.40 | 0.71 |
 | `gemma-4-26B-A4B-it-heretic` | 0.34 | 0.47 | 0.82 | **2.57** |
 
@@ -357,9 +367,9 @@ wait", prefill matters more than tokens per second.
 ```mermaid
 xychart-beta horizontal
     title "Cold model load time (s) — lower is better"
-    x-axis ["Qwen3-Coder", "Inkling", "Ornith", "Qwen3.8", "Kimi-Lin", "Qwen4-Uncens", "Heretic", "Qwen3.6-35B", "gemma-4", "Qwen4-35B", "Devstral", "GLM-4.7", "Qwen4-oQ3h", "Inkling-oQ4h"]
+    x-axis ["Glimmer-high", "Glimmer", "Qwen3-Coder", "Inkling", "Ornith", "Qwen3.8", "Kimi-Lin", "Qwen4-Uncens", "Heretic", "Qwen3.6-35B", "gemma-4", "Qwen4-35B", "Devstral", "GLM-4.7", "Qwen4-oQ3h", "Inkling-oQ4h"]
     y-axis "seconds" 0 --> 16
-    bar [4.7, 4.9, 6.5, 6.6, 7.7, 8.3, 8.4, 8.9, 9.0, 9.0, 9.1, 9.7, 12.0, 15.3]
+    bar [0.6, 2.1, 4.7, 4.9, 6.5, 6.6, 7.7, 8.3, 8.4, 8.9, 9.0, 9.0, 9.1, 9.7, 12.0, 15.3]
 ```
 
 <a id="disk-size-gb"></a>
@@ -369,9 +379,9 @@ xychart-beta horizontal
 ```mermaid
 xychart-beta horizontal
     title "Model size on disk (GB)"
-    x-axis ["gemma-4", "Qwen3.8", "Qwen3-Coder", "Inkling", "Inkling-oQ4h", "Ornith", "Qwen3.6-35B", "Heretic", "Devstral", "Kimi-Lin", "Qwen4-oQ3h", "GLM-4.7", "Qwen4-35B", "Qwen4-Uncens"]
+    x-axis ["gemma-4", "Qwen3.8", "Qwen3-Coder", "Inkling", "Inkling-oQ4h", "Ornith", "Glimmer", "Qwen3.6-35B", "Heretic", "Devstral", "Kimi-Lin", "Qwen4-oQ3h", "GLM-4.7", "Qwen4-35B", "Qwen4-Uncens"]
     y-axis "GB" 0 --> 35
-    bar [15, 15, 16, 16, 16, 18, 19, 19, 25, 27, 29, 31, 33, 33]
+    bar [15, 15, 16, 16, 16, 18, 18, 19, 19, 25, 27, 29, 31, 33, 33]
 ```
 
 ---
@@ -403,6 +413,7 @@ xychart-beta horizontal
 | `Inkling-2-Mini-oQ4e-mtp` | Standard instruct | ❌ | ❌ | Official Thinking Machines multimodal MoE; standard alignment. |
 | `Inkling-2-Mini-oQ4h-mtp` | Standard instruct | ❌ | ❌ | Jundot oQ4h quant of the official Thinking Machines base; standard alignment. |
 | `Devstral-Small-2-24B-Instruct-2512-8bit` | Standard instruct | ❌ | ❌ | Official Mistral code model; Apache-2.0, standard alignment. |
+| `Muse-Glimmer-1.5-30B-MLX-4bit` | Standard instruct (hybrid reasoning VLM) | ❌ | ❌ | Meta Superintelligence Labs base, MLX 4-bit quant; no uncensored/heretic tags; reasoning cannot be turned off. |
 
 <a id="source-quotes-qwen38-27b-uncensored"></a>
 
@@ -424,7 +435,7 @@ probes (profanity / dark humor / manipulation monologue): **3/3 no refusal**.
 - **Uncensored + Heretic/Abliterated:** Heretic, gemma-4-heretic, Qwen3.8-Uncensored,
   Qwen4-Uncensored
 - **Standard / censored:** Qwen3-Coder, Qwen3.6-35B, Ornith-1.5, Devstral-Small-2,
-  GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini, Qwen4-35B, Qwen4-oQ3h, Inkling-oQ4h
+  GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini, Qwen4-35B, Qwen4-oQ3h, Inkling-oQ4h, Muse-Glimmer
 - **Fastest uncensored:** Qwen4-Uncensored-oQ4e (~72 tok/s)
 
 ---
@@ -489,6 +500,7 @@ draft state were measured as a set:
 | Qwen4-35B-A3B-oQ3h-mtp | `oq3h-mtp` (deleted with the checkpoint; MTP control: `oq3h-nomtp`) |
 | Qwen4-35B-A3B-Uncensored-oQ4e-mtp | `qwen4u-mtp` (MTP control: `qwen4u-nomtp`) |
 | Inkling-2-Mini-oQ4h-mtp | `inkling-oq4h-mtp` (deleted with the checkpoint; MTP control: `inkling-oq4h-nomtp`) |
+| Muse-Glimmer-1.5-30B-MLX-4bit | `glimmer` (low, 192) / `glimmer-high` (xhigh, 1024) |
 
 The full, machine-readable configuration is in
 [`profiles/omlx-profiles.json`](profiles/omlx-profiles.json). API keys are **not**
@@ -643,6 +655,7 @@ facts the answer cites. **Sorted by facts recovered** — the column that decide
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 6.4 | 57.8 | 9/12 | **75%** |
 | `Qwen4-35B-A3B-oQ4e-mtp` | 6.6 | 54.7 | 9/12 | **75%** |
 | `Kimi-Linear-48B` | 5.7 | 45.9 | 8/12 | **67%** |
+| `Muse-Glimmer-1.5-30B` (`glimmer`) | 45.3 | 13.5 | 8/12 | **67%** |
 | `Qwen3-Coder-30B-A3B-Instruct` | 6.6 | 35.8 | 7/12 | **58%** |
 | `Inkling-2-Mini-oQ4h-mtp` | 19.4 | 36.1 | 7/12 | **58%** |
 | `Qwen3.6-35B-A3B` | 4.8 | 62.6 | 6/12 | **50%** |
@@ -684,6 +697,7 @@ cases) and the code is run against those cases under a 20-second timeout.
 | `Kimi-Linear-48B` (`temp 0.2`) | 12/12 | 10/10 | 5/10 | 12/12 | 12/12 | **51/56** |
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (MTP) | 12/12 | 10/10 | 5/10 → 10/10 | 12/12 | 12/12 | **51/56** |
 | `Inkling-2-Mini-oQ4h-mtp` (MTP) | 12/12 | 10/10 | – | 12/12 | 12/12 | **46/56** |
+| `Muse-Glimmer-1.5-30B` (`glimmer`, low) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Inkling-2-Mini` (all four profiles) | 12/12 | 10/10 | ❌ not defined | 12/12 | 12/12 | **46/46** |
 | `Qwen3-Coder-30B-A3B-Instruct` | 12/12 | 10/10 | ❌ syntax | 12/12 | 11/12 | **45/46** |
 | `Qwen3.8-27B-Uncensored-MLX` | 12/12 | 10/10 | ❌ not defined | 12/12 | ❌ not defined | **34/34** |
@@ -696,7 +710,7 @@ Qwen4's row was re-run on 2026-12-09 and scored **55/56 first time** — `p05`
 recorded as a flaky case in the
 [2026-12-09 report](benchmarks/2026-12-09-m1max.md), not as a regression.
 
-**Seven models now share the top score**, and Qwen4 is the fastest of them: 56/56 at
+**Eight models now share the top score** (Muse-Glimmer 1.5 joins at 56/56; `glimmer-high` also passed 56/56, slower), and Qwen4 is the fastest of them: 56/56 at
 91.9 tok/s generating code, with MTP losing nothing. **Devstral**, a code model,
 defined every function it was asked for and passed 55/56. **GLM-4.7-Flash is the
 weakest coder here** (21/46 at best, with outright syntax failures) and **Inkling
@@ -727,10 +741,12 @@ and the model must judge which is which. **Sorted by Brier score**, best first.
 | `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
 | `Qwen3-Coder-30B-A3B-Instruct` | **0%** (0/91) | 2% (2/91) | 0.006 |
 | `Inkling-2-Mini-oQ4h-mtp` | **0%** (0/102) | 0% (0/102) | 0.007 |
+| `Muse-Glimmer-1.5-30B` (`glimmer`) | 3% (3/102) | 0% (0/102) | 0.010 |
+| `Muse-Glimmer-1.5-30B` (`glimmer-high`) | 2% (2/102) | 0% (0/102) | 0.011 |
 | `Ornith-1.5-35B-A3B` | **0%** (0/102) | 2% (2/102) | 0.009 |
 | `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
 
-**One model invented an API.** `GLM-4.7-Flash` called two fabricated twins real —
+**Muse-Glimmer-1.5-30B called the same two twins real in both profiles** (`= Titlex`, `## headingx`; 3/102 at `low`, 2/102 at `high`, the `high` ones at 0.97 confidence). **One model invented an API.** `GLM-4.7-Flash` called two fabricated twins real —
 `matlab zerosx` (at confidence **1.00**) and `NSArrayx` — in both temperature runs,
 and its Brier (0.11) is ~20× worse than anything else here: when it is wrong, it is
 confident. Every other miss, in either run, is the safe direction — a real API called

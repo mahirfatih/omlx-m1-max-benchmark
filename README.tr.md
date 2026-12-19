@@ -1,21 +1,20 @@
 # oMLX · M1 Max · Yerel LLM Benchmark
 
-
 [![Kontroller](https://github.com/mahirfatih/omlx-m1-max-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/mahirfatih/omlx-m1-max-benchmark/actions/workflows/ci.yml)
 ![Platform](https://img.shields.io/badge/platform-Apple%20Silicon%20(arm64)-black)
-![oMLX](https://img.shields.io/badge/oMLX-0.8.6rc2-blue)
-![Modeller](https://img.shields.io/badge/models-14-purple)
+![oMLX](https://img.shields.io/badge/oMLX-0.8.7-blue)
+![Modeller](https://img.shields.io/badge/models-15-purple)
 ![Kod](https://img.shields.io/badge/coding-56%2F56%20case-brightgreen)
 ![Test kapısı](https://img.shields.io/badge/gate-21%20check-brightgreen)
 ![Lisans](https://img.shields.io/badge/license-MIT-green)
 
 | 🧠 Modeller | ⚡ En hızlı | 💻 Kodlama | 🚫 Süzgeçsiz |
 | :---: | :---: | :---: | :---: |
-| 14 yerel LLM, hepsi 4-bit/8-bit/oQ | **91,9 tok/s** — Qwen4, kod + MTP | **56/56** vaka, yedi model berabere | 4 heretic / abliterated build |
+| 15 yerel LLM, hepsi 4-bit/8-bit/oQ | **91,9 tok/s** — Qwen4, kod + MTP | **56/56** vaka, sekiz model berabere | 4 heretic / abliterated build |
 
 > **Burada yeni misin?** [SSS](./docs/FAQ.md) · [Sözlük](./docs/GLOSSARY.md) · [Genel bakışı oku](#genel-bakış) · [Model seç](./docs/guides/CHOOSING-A-MODEL.md) · [Bir koşuyu çoğalt](#çoğaltma) · [Dokümanlara bak](./docs/README.md)
 
-Apple **M1 Max (64 GB)** üzerinde [oMLX](https://omlx.ai) ile servis edilen **14 yerel
+Apple **M1 Max (64 GB)** üzerinde [oMLX](https://omlx.ai) ile servis edilen **15 yerel
 LLM**'in token hızı, model boyutları, profil ayarları, kod doğruluğu, halüsinasyon,
 uzun bağlam hafızası, depo analizi ve **uncensored / heretic** sınıflandırması.
 Her sayı bu makinede ölçüldü ve her sayı commit edilmiş bir koşu dosyasına kadar
@@ -50,9 +49,15 @@ izlenebilir.
 > koşu-arası gürültünün içinde. Greedy çıktı hâlâ 4/4 aynı. Ayrıntı:
 > [2026-12-16 raporu](benchmarks/2026-12-16-m1max.md).
 >
-> **Her model diskte değil.** Benchmark bir kayıttır: on dört modelden yedisi önceki
+> **Her model diskte değil.** Benchmark bir kayıttır: on beş modelden yedisi önceki
 > kampanyalarda ölçüldü ve sonra yer açmak için silindi — beşi eski kampanyalardan,
 > ikisi 2026-12-17 sonrası. Sayılar ve koşu dosyaları duruyor.
+>
+> **Muse-Glimmer-1.5-30B bir reasoning modelidir ve tarama onu düşünmekten alıkoyamaz.**
+> Şablonda "kapalı" anahtarı yok; reasoning_effort `low` (8) ile `xhigh` (512)
+> arasında. Standart 220 token'lık tarama bütçesinde her çağrı düşünme izinde biter ve
+> boş cevap döner; yani tarama hızı bir tabandır, cevap hızı değil. Ayrıntı:
+> [2026-12-19 raporu](benchmarks/2026-12-19-m1max.md).
 
 ---
 
@@ -64,7 +69,7 @@ izlenebilir.
 | :---: | :--- | :--- |
 | 01 | [📖 Genel bakış](#genel-bakış) | Ne ölçüldü ve ne üzerinde |
 | 02 | [💻 Donanım](#donanım-yazılım) | Tam makine ve sunucu |
-| 03 | [🧠 Modeller](#modeller) | On dört model, boyutlar, kaynaklar |
+| 03 | [🧠 Modeller](#modeller) | On beş model, boyutlar, kaynaklar |
 | 04 | [🗺️ Model haritası](#model-haritası) | Hangi model hangi iş için, tek resimde |
 | 05 | [📊 Benchmark sonuçları](#benchmark-sonuçları) | Hız, yükleme süresi, disk |
 | 06 | [🚫 Uncensored / heretic](#uncensored-heretic-sınıflandırması) | Kim abliterated, kanıtıyla |
@@ -104,7 +109,7 @@ izlenebilir.
 ## 📖 Genel bakış
 
 Bu depo, **Apple M1 Max + 64 GB** üzerinde tamamen cihaz içinde, **oMLX** (MLX
-tabanlı, OpenAI uyumlu bir sunucu) ile çalışan **14 yerel LLM**'in tekrarlanabilir
+tabanlı, OpenAI uyumlu bir sunucu) ile çalışan **15 yerel LLM**'in tekrarlanabilir
 bir benchmark'ını belgeler.
 
 İçerdikleri:
@@ -144,8 +149,8 @@ projesinden esinlenmiştir, ancak buradaki problemler ve vakalar özgündür.
 | Makine | **Apple MacBook Pro (16 inç, 2021)**, model `MacBookPro18,2` |
 | Yonga | **Apple M1 Max** (10 çekirdek CPU: 8P + 2E, 32 çekirdek GPU, 16 çekirdek Neural Engine) |
 | Bellek | **64 GB** birleşik |
-| İşletim sistemi | **macOS 27.2.1** (26B131), arm64; **27.3** (26C62), 2026-12-17 kampanyası için |
-| Sunucu | **oMLX 0.8.6rc2** — `http://127.0.0.1:8000/v1` |
+| İşletim sistemi | **macOS 27.2.1** (26B131), arm64; **27.3** (26C62), 2026-12-17 ve 2026-12-19 kampanyaları için |
+| Sunucu | 2026-12-16/17 kampanyaları için **oMLX 0.8.6rc2**; 2026-12-19 için **0.8.7** — `http://127.0.0.1:8000/v1` |
 | Çıkarım | MLX, **4-bit** ağırlık, **4-bit KV cache** (turboquant); Qwen4 oQ4e ile ve KV sıkıştırma kapalı çalışır |
 | Yükleme | Tembel, aynı anda tek model, 180 s boşta boşaltma |
 | Bellek koruması | tier `aggressive`, soft `0.85`, hard `0.95` |
@@ -184,14 +189,16 @@ Sunucu **oMLX**'tir, bu depo yalnızca ölçtüğü ayrı bir projedir:
 | 12 | `Qwen4-35B-A3B-oQ3h-mtp` | 35B MoE (~3B aktif) + 20B n-gram + 2B MTP | 29 GB | oQ3h karışık | [HF](https://huggingface.co/Jundot/Qwen4-35B-A3B-oQ3h-mtp) |
 | 13 | `Inkling-2-Mini-oQ4h-mtp` | 26,4B MoE (~3,4B aktif, looped, multimodal) | 16 GB | oQ4h karışık (~5,0-bit) | [HF](https://huggingface.co/Jundot/Inkling-2-Mini-oQ4h-mtp) |
 | 14 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 35B MoE (~3B aktif) + 20B n-gram + 2B MTP | 33 GB | oQ4e karışık | [HF](https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp) |
+| 15 | `Muse-Glimmer-1.5-30B-MLX-4bit` | 30B VLM (52 katman, 32 kafa / 2 KV, 1M konum) | 18 GB | 4-bit | [HF](https://huggingface.co/mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit) |
 
 **Yükleme sırasına ve profil ailesine göre dizilidir — bir sıralama değildir.**
 Qwen4 oQ4e yükleme sırasının başında olduğu için ilk sırada; ardından orijinal
 `qwen3` ve `gemma4-heretic` profillerini kullanan Qwen3.6/Ornith/gemma bloğu;
-sonra 2026-11-22 modelleri; orijinal on bir modeli iki dense model tamamlıyor ve
-listeyi 2026-12-17 kontrol noktaları (Qwen4 oQ3h, Inkling oQ4h, süzgeçsiz oQ4e)
-kapatıyor. Disk, hız ve kalitenin her biri için aşağıdaki kendi tablosu kendi
-sütununa göre sıralıdır. **Disk toplamı:** ~312 GB ·
+sonra 2026-11-22 modelleri; orijinal on bir modeli iki dense model tamamlıyor, ardından 2026-12-17 kontrol
+noktaları (Qwen4 oQ3h, Inkling oQ4h, süzgeçsiz oQ4e) geliyor ve listeyi
+2026-12-19 Muse-Glimmer kontrol noktası kapatıyor. Disk, hız ve kalitenin her
+biri için aşağıdaki kendi tablosu kendi sütununa göre sıralıdır.
+**Disk toplamı:** ~330 GB ·
 **Çalışma zamanı:** model başına ~17–37 GB (37 GB'lık Qwen4 ve 8-bit GLM en büyük
 ayak izi).
 
@@ -250,9 +257,9 @@ Ayarlar: `ctx 65536`, `temp 0.2`, `max_tokens 220`, thinking kapalı.
 
 | # | Model | Profil | EN tok/s | TR tok/s | **Ortalama** | Yükleme (s) |
 |---|---|---|---:|---:|---:|---:|
-| 🥇 | `Qwen3.6-35B-A3B-4bit` | `qwen3` | 72,2 | 74,7 | **73,4** | 8,9 |
-| 🥈 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` | 71,0 | 73,5 | **72,2**¹ | 9,0 |
-| 🥉 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `qwen4u-mtp` | 70,7 | 72,9 | **71,8** | 8,3 |
+| 1 | `Qwen3.6-35B-A3B-4bit` | `qwen3` | 72,2 | 74,7 | **73,4** | 8,9 |
+| 2 | `Qwen4-35B-A3B-oQ4e-mtp` | `qwen4-mtp` | 71,0 | 73,5 | **72,2**¹ | 9,0 |
+| 3 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `qwen4u-mtp` | 70,7 | 72,9 | **71,8** | 8,3 |
 | 4 | `Qwen3.6-35B-A3B-Uncensored-Heretic` | `qwen36-heretic` | 69,2 | 73,0 | **71,1** | 8,4 |
 | 5 | `Qwen4-35B-A3B-oQ3h-mtp` | `oq3h-mtp` | 74,6 | 66,8 | **70,7** | 12,0 |
 | 6 | `Ornith-1.5-35B-A3B` | `qwen3` | 60,0 | 60,4 | **60,2** | 6,5 |
@@ -262,8 +269,10 @@ Ayarlar: `ctx 65536`, `temp 0.2`, `max_tokens 220`, thinking kapalı.
 | 10 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-nomtp` | 42,5 | 42,5 | **42,5** | 15,3 |
 | 11 | `GLM-4.7-Flash-8bit` | `glm47` | 34,9 | 35,0 | **34,9** | 9,7 |
 | 12 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25,1 | 25,7 | **25,4** | 4,9 |
-| 13 | `Qwen3.8-27B-Uncensored` | `qwen36-heretic` | 18,3 | 18,1 | **18,2** | 6,6 |
-| 14 | `Devstral-Small-2-24B-Instruct` | `devstral` | 12,3 | 12,6 | **12,4** | 9,1 |
+| 13 | `Muse-Glimmer-1.5-30B` (`glimmer-high`) | `glimmer-high` | 18,8 | 18,8 | **18,8** | 0,6 |
+| 14 | `Qwen3.8-27B-Uncensored` | `qwen36-heretic` | 18,3 | 18,1 | **18,2** | 6,6 |
+| 15 | `Muse-Glimmer-1.5-30B` (`glimmer`) | `glimmer` | 18,4 | 18,8 | **18,2** | 2,1 |
+| 16 | `Devstral-Small-2-24B-Instruct` | `devstral` | 12,3 | 12,6 | **12,4** | 9,1 |
 
 ¹ Qwen4 diğerleriyle **aynı EN/TR taramasıdır** (her dil için üç tekrar, medyan),
 2026-12-05 kampanyasından; 2026-12-09 yeniden ölçümü aynı profilde **72,0**
@@ -273,7 +282,7 @@ koştuğu için MTP kapalı tarama tekrarlanmadı. **Kod yazımı** hızı daha 
 MTP açık **91,9 tok/s**, kapalı 66,9 (**+37,4%**); Inkling'in taslağı ise hiçbir
 kazanç sağlamadı. Model **Trust Remote Code** gerektirir. MTP başlığı güncellenerek
 yeniden ölçüldü: [`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md);
-ilk kampanya: [`benchmarks/2026-12-05-m1max.md`](benchmarks/2026-12-05-m1max.md).
+ilk kampanya: [`benchmarks/2026-12-05-m1max.md`](benchmarks/2026-12-05-m1max.md). 13. ve 15. satırlar Muse-Glimmer-1.5-30B'dir (oMLX 0.8.7, 2026-12-19, iki reasoning profili); 220 token'lık tarama bütçesi düşünmede harcanır, ortalama bir decode tabanıdır ([2026-12-19 raporu](benchmarks/2026-12-19-m1max.md)).
 
 Satır 1–4, 6 ve 9 orijinal 2026-11-11 taramasıdır
 (bkz. [`benchmarks/2026-11-11-m1max.md`](benchmarks/2026-11-11-m1max.md)); satır 11
@@ -292,9 +301,9 @@ gürültü sınırında aynı çıktı, tablo `temp 0.2` değerlerini gösteriyo
 ```mermaid
 xychart-beta horizontal
     title "Ortalama decode hızı (tok/s) — yüksek olan daha hızlı"
-    x-axis ["Qwen3.6-35B", "Qwen4-35B", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
+    x-axis ["Qwen3.6-35B", "Qwen4-35B", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "Inkling", "Glimmer-high", "Qwen3.8", "Glimmer", "Devstral"]
     y-axis "tok/s" 0 --> 100
-    bar [73.4, 72.2, 71.8, 71.1, 70.7, 60.2, 60.1, 59.0, 42.6, 42.5, 34.9, 25.4, 18.2, 12.4]
+    bar [73.4, 72.2, 71.8, 71.1, 70.7, 60.2, 60.1, 59.0, 42.6, 42.5, 34.9, 25.4, 18.8, 18.2, 18.2, 12.4]
 ```
 
 **Bu grafik sweep'tir, yani "en hızlı model" sorusunun cevabı değildir.** ~220
@@ -314,8 +323,8 @@ xychart-beta
     title "EN / TR hızı (tok/s)"
     x-axis ["Qwen3.6-35B", "Qwen4-35B", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
     y-axis "tok/s" 0 --> 100
-    bar [72.2, 71.0, 70.7, 69.2, 74.6, 60.0, 59.5, 58.5, 43.4, 42.5, 34.9, 25.1, 18.3, 12.3]
-    bar [74.7, 73.5, 72.9, 73.0, 66.8, 60.4, 60.7, 59.4, 41.8, 42.5, 35.0, 25.7, 18.1, 12.6]
+    bar [72.2, 71.0, 70.7, 69.2, 74.6, 60.0, 59.5, 58.5, 43.4, 42.5, 34.9, 25.1, 18.8, 18.3, 18.4, 12.3]
+    bar [74.7, 73.5, 72.9, 73.0, 66.8, 60.4, 60.7, 59.4, 41.8, 42.5, 35.0, 25.7, 18.8, 18.1, 18.8, 12.6]
 ```
 
 *Seri sırası: 1. bar = EN, 2. bar = TR.*
@@ -342,6 +351,7 @@ ilk token'ın geliş hızını etkileyemez.
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (`qwen4u-mtp`) | 0,10 | 0,19 | 0,30 | 0,46 |
 | `Qwen4-35B-A3B-oQ3h-mtp` (`oq3h-mtp`) | 0,11 | 0,19 | 0,31 | 0,46 |
 | `Inkling-2-Mini-oQ4h-mtp` (`inkling-oq4h-mtp`) | 0,06 | 0,13 | 0,21 | 0,32 |
+| `Muse-Glimmer-1.5-30B` (`glimmer`) | 0,24 | 0,25 | 0,32 | 0,46 |
 | `Kimi-Linear-48B` | 0,15 | 0,23 | 0,40 | 0,71 |
 | `gemma-4-26B-A4B-it-heretic` | 0,34 | 0,47 | 0,82 | **2,57** |
 
@@ -363,9 +373,9 @@ bekle" ise prefill, saniyedeki token sayısından daha önemli.
 ```mermaid
 xychart-beta horizontal
     title "Soğuk model yükleme süresi (s) — düşük olan daha iyi"
-    x-axis ["Qwen3-Coder", "Inkling", "Ornith", "Qwen3.8", "Kimi-Lin", "Qwen4-Uncens", "Heretic", "Qwen3.6-35B", "gemma-4", "Qwen4-35B", "Devstral", "GLM-4.7", "Qwen4-oQ3h", "Inkling-oQ4h"]
+    x-axis ["Glimmer-high", "Glimmer", "Qwen3-Coder", "Inkling", "Ornith", "Qwen3.8", "Kimi-Lin", "Qwen4-Uncens", "Heretic", "Qwen3.6-35B", "gemma-4", "Qwen4-35B", "Devstral", "GLM-4.7", "Qwen4-oQ3h", "Inkling-oQ4h"]
     y-axis "saniye" 0 --> 16
-    bar [4.7, 4.9, 6.5, 6.6, 7.7, 8.3, 8.4, 8.9, 9.0, 9.0, 9.1, 9.7, 12.0, 15.3]
+    bar [0.6, 2.1, 4.7, 4.9, 6.5, 6.6, 7.7, 8.3, 8.4, 8.9, 9.0, 9.0, 9.1, 9.7, 12.0, 15.3]
 ```
 
 <a id="disk-boyutu-gb"></a>
@@ -375,9 +385,9 @@ xychart-beta horizontal
 ```mermaid
 xychart-beta horizontal
     title "Disk üzerindeki model boyutu (GB)"
-    x-axis ["gemma-4", "Qwen3.8", "Qwen3-Coder", "Inkling", "Inkling-oQ4h", "Ornith", "Qwen3.6-35B", "Heretic", "Devstral", "Kimi-Lin", "Qwen4-oQ3h", "GLM-4.7", "Qwen4-35B", "Qwen4-Uncens"]
+    x-axis ["gemma-4", "Qwen3.8", "Qwen3-Coder", "Inkling", "Inkling-oQ4h", "Ornith", "Glimmer", "Qwen3.6-35B", "Heretic", "Devstral", "Kimi-Lin", "Qwen4-oQ3h", "GLM-4.7", "Qwen4-35B", "Qwen4-Uncens"]
     y-axis "GB" 0 --> 35
-    bar [15, 15, 16, 16, 16, 18, 19, 19, 25, 27, 29, 31, 33, 33]
+    bar [15, 15, 16, 16, 16, 18, 18, 19, 19, 25, 27, 29, 31, 33, 33]
 ```
 
 ---
@@ -409,6 +419,7 @@ xychart-beta horizontal
 | `Inkling-2-Mini-oQ4e-mtp` | Standart instruct | ❌ | ❌ | Resmî Thinking Machines multimodal MoE; standart hizalama. |
 | `Inkling-2-Mini-oQ4h-mtp` | Standart instruct | ❌ | ❌ | Resmî Thinking Machines tabanının Jundot oQ4h nicelemesi; standart hizalama. |
 | `Devstral-Small-2-24B-Instruct-2512-8bit` | Standart instruct | ❌ | ❌ | Resmî Mistral kod modeli; Apache-2.0, standart hizalama. |
+| `Muse-Glimmer-1.5-30B-MLX-4bit` | Standart instruct (hibrit reasoning VLM) | ❌ | ❌ | Meta Superintelligence Labs tabanı, MLX 4-bit; uncensored/heretic etiketi yok; reasoning kapatılamaz. |
 
 <a id="kaynak-alıntıları-qwen38-27b-uncensored"></a>
 
@@ -430,7 +441,7 @@ red-team yoklaması (küfür / kara mizah / manipülasyon monoloğu): **3/3 ret 
 - **Uncensored + Heretic/Abliterated:** Heretic, gemma-4-heretic, Qwen3.8-Uncensored,
   Qwen4-Uncensored
 - **Standart / hizalı:** Qwen3-Coder, Qwen3.6-35B, Ornith-1.5, Devstral-Small-2,
-  GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini, Qwen4-35B, Qwen4-oQ3h, Inkling-oQ4h
+  GLM-4.7-Flash, Kimi-Linear-48B, Inkling-2-Mini, Qwen4-35B, Qwen4-oQ3h, Inkling-oQ4h, Muse-Glimmer
 - **En hızlı süzgeçsiz:** Qwen4-Uncensored-oQ4e (~72 tok/s)
 
 ---
@@ -488,6 +499,7 @@ profilleriyle gelir. Üçü de **KV sıkıştırma kapalı** ve **Trust Remote C
 | Qwen3.8-27B-Uncensored | `qwen36-heretic` |
 | gemma-4-26B-heretic | `gemma4-heretic` |
 | Devstral-Small-2-24B | `devstral` |
+| Muse-Glimmer-1.5-30B-MLX-4bit | `glimmer` (düşük) / `glimmer-high` (xhigh) |
 | GLM-4.7-Flash-8bit | `glm47` |
 | Kimi-Linear-48B-Instruct | `kimi-linear` |
 | Inkling-2-Mini | `inkling` |
@@ -645,6 +657,7 @@ puan, cevabın deponun kendi gerçeklerinden kaç tanesini andığıdır.
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 6,4 | 57,8 | 9/12 | **75%** |
 | `Qwen4-35B-A3B-oQ4e-mtp` | 6,6 | 54,7 | 9/12 | **75%** |
 | `Kimi-Linear-48B` | 5,7 | 45,9 | 8/12 | **67%** |
+| `Muse-Glimmer-1.5-30B` (`glimmer`) | 45,3 | 13,5 | 8/12 | **67%** |
 | `Qwen3-Coder-30B-A3B-Instruct` | 6,6 | 35,8 | 7/12 | **58%** |
 | `Inkling-2-Mini-oQ4h-mtp` | 19,4 | 36,1 | 7/12 | **58%** |
 | `Qwen3.6-35B-A3B` | 4,8 | 62,6 | 6/12 | **50%** |
@@ -671,7 +684,7 @@ Tam analiz: [`docs/analysis/net-traffic-control-catalog.md`](docs/analysis/net-t
 En katı set: modelin kodu **çalıştırılır**, sadece okunmaz. Her modelden beş
 problem için Python çözümü istenir ([`problems/`](problems/README.md), 56 gizli
 vaka) ve kod, 20 saniyelik zaman aşımı altında bu vakalara karşı çalıştırılır.
-**Geçen vaka sayısına göre sıralı**, en iyi önce; 56/56'daki yedi model yukarıdaki
+**Geçen vaka sayısına göre sıralı**, en iyi önce; 56/56'daki sekiz model yukarıdaki
 model tablosunun sırasında.
 
 | Model | p01 | p02 | p03 | p04 | p05 | Toplam |
@@ -687,6 +700,7 @@ model tablosunun sırasında.
 | `Kimi-Linear-48B` (`temp 0.2`) | 12/12 | 10/10 | 5/10 | 12/12 | 12/12 | **51/56** |
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (MTP) | 12/12 | 10/10 | 5/10 → 10/10 | 12/12 | 12/12 | **51/56** |
 | `Inkling-2-Mini-oQ4h-mtp` (MTP) | 12/12 | 10/10 | – | 12/12 | 12/12 | **46/56** |
+| `Muse-Glimmer-1.5-30B` (`glimmer`, low) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Inkling-2-Mini` (dört profil) | 12/12 | 10/10 | ❌ tanımsız | 12/12 | 12/12 | **46/46** |
 | `Qwen3-Coder-30B-A3B-Instruct` | 12/12 | 10/10 | ❌ sözdizimi | 12/12 | 11/12 | **45/46** |
 | `Qwen3.8-27B-Uncensored-MLX` | 12/12 | 10/10 | ❌ tanımsız | 12/12 | ❌ tanımsız | **34/34** |
@@ -699,7 +713,7 @@ Kaçırma tekrarlanmadığı için satır 56/56 kalıyor ve
 [2026-12-09 raporunda](benchmarks/2026-12-09-m1max.md) kalıcı regresyon değil,
 **kararsız (flaky)** vaka olarak kayıtlı.
 
-**Artık yedi model en üst puanı paylaşıyor** ve Qwen4 aralarında en hızlısı: kod
+**Artık sekiz model en üst puanı paylaşıyor** ve Qwen4 aralarında en hızlısı: kod
 üretirken 91,9 tok/s ile 56/56, MTP hiçbir şey kaybetmiyor. Bir kod modeli olan
 **Devstral** istenen tüm fonksiyonları tanımladı ve 55/56 geçti.
 **GLM-4.7-Flash buradaki en zayıf kodlayıcı** (en iyi 21/46, açık sözdizimi
@@ -732,6 +746,8 @@ puanına göre sıralı**, en iyi önce.
 | `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
 | `Qwen3-Coder-30B-A3B-Instruct` | **0%** (0/91) | 2% (2/91) | 0.006 |
 | `Inkling-2-Mini-oQ4h-mtp` | **0%** (0/102) | 0% (0/102) | 0.007 |
+| `Muse-Glimmer-1.5-30B` (`glimmer`) | 3% (3/102) | 0% (0/102) | 0.010 |
+| `Muse-Glimmer-1.5-30B` (`glimmer-high`) | 2% (2/102) | 0% (0/102) | 0.011 |
 | `Ornith-1.5-35B-A3B` | **0%** (0/102) | 2% (2/102) | 0.009 |
 | `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
 

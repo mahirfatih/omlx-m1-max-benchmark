@@ -12,17 +12,19 @@ are preserved verbatim (Turkish, with the full settings dump) in
 [`../../benchmarks/2026-12-09-m1max.md`](../../benchmarks/2026-12-09-m1max.md)
 (the same model re-measured on the revised MTP head) and
 [`../../benchmarks/2026-12-16-m1max.md`](../../benchmarks/2026-12-16-m1max.md)
-(the 0.8.6rc2 recheck: no measurable change).
+(the 0.8.6rc2 recheck: no measurable change) and
+[`../../benchmarks/2026-12-19-m1max.md`](../../benchmarks/2026-12-19-m1max.md)
+(Muse-Glimmer-1.5-30B-MLX-4bit on oMLX 0.8.7, two reasoning profiles).
 
 ## Environment
 
 | Item | Value |
 | :--- | :--- |
-| Server | oMLX `0.8.6rc2` live on 2026-12-16 and 2026-12-17; each run keeps its own version — `0.8.5 (4100)` for 2026-12-05 and 2026-12-09, `0.8.2` for 2026-11-22, `0.7.3` for 2026-11-11 |
+| Server | oMLX `0.8.7` on 2026-12-19; `0.8.6rc2` live on 2026-12-16 and 2026-12-17; each run keeps its own version — `0.8.5 (4100)` for 2026-12-05 and 2026-12-09, `0.8.2` for 2026-11-22, `0.7.3` for 2026-11-11 |
 | Endpoint | `http://127.0.0.1:8000/v1` (loopback only) |
 | Chip | Apple M1 Max (10 cores: 8P + 2E) |
 | Memory | 64 GB unified |
-| OS | macOS 27.2.1 (26B131), arm64; 27.3 (26C62) for the 2026-12-17 campaign |
+| OS | macOS 27.2.1 (26B131), arm64; 27.3 (26C62) for the 2026-12-17 and 2026-12-19 campaigns |
 | Inference | MLX, 4-bit / 8-bit / oQ weights, 4-bit KV cache (turboquant) |
 | Residency | one model, lazy load, 180 s idle unload |
 | Sampling | ctx 65536, temp 0.2, top_p 0.95, top_k 20, rep 1.1, min_p 0.05, presence 0.3, thinking off |
@@ -48,8 +50,8 @@ The 2026-12-16 recheck is [`../../reference/2026-12-16/`](../../reference/2026-1
 ### EN/TR sweep — a short-answer smoke test
 
 Measured 2026-11-11 (the original six), 2026-11-12 (Devstral), 2026-11-22 (the
-three new models and their `*-hot`/MTP variants), 2026-12-05 (Qwen4) and 2026-12-17
-(three same-day checkpoint follow-ups). The
+three new models and their `*-hot`/MTP variants), 2026-12-05 (Qwen4), 2026-12-17
+(three same-day checkpoint follow-ups) and 2026-12-19 (Muse-Glimmer, two profiles). The
 2026-12-09 re-run of this sweep returned 72.0 for `qwen4-mtp` against the 72.2
 below — the difference the table cannot resolve, which is why the code-generation
 median above is the number quoted. Method: unload all models, load
@@ -70,8 +72,10 @@ one, warm up, then one EN and one TR prompt **twice each**; speed =
 | 10 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-nomtp` | 42.5 | 42.5 | **42.5** | 15.3 |
 | 11 | `GLM-4.7-Flash-8bit` | `glm47` | 34.9 | 35.0 | **34.9** | 9.7 |
 | 12 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25.1 | 25.7 | **25.4** | 4.9 |
-| 13 | `Qwen3.8-27B-Uncensored-MLX` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
-| 14 | `Devstral-Small-2-24B-Instruct-2512-8bit` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
+| 13 | `Muse-Glimmer-1.5-30B-MLX-4bit` (`glimmer-high`) | `glimmer-high` | 18.8 | 18.8 | **18.8** | 0.6 |
+| 14 | `Qwen3.8-27B-Uncensored-MLX` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
+| 15 | `Muse-Glimmer-1.5-30B-MLX-4bit` (`glimmer`) | `glimmer` | 18.4 | 18.8 | **18.2** | 2.1 |
+| 16 | `Devstral-Small-2-24B-Instruct-2512-8bit` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
 
 ¹ Qwen4 uses the same EN/TR sweep (three reps per language, median), taken on
 2026-12-05; MTP off is 65.4 EN / 66.4 TR. The 2026-12-09 re-measurement of the
@@ -144,6 +148,7 @@ cannot change how fast the first token arrives.
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 0.10 | 0.19 | 0.30 | 0.46 | — |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 0.11 | 0.19 | 0.31 | 0.46 | — |
 | `Inkling-2-Mini-oQ4h-mtp` | 0.06 | 0.13 | 0.21 | 0.32 | — |
+| `Muse-Glimmer-1.5-30B-MLX-4bit` (`glimmer`) | 0.24 | 0.25 | 0.32 | 0.46 | — |
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | 0.15 | 0.23 | 0.40 | 0.71 | 70,654 tok/s |
 | `gemma-4-26B-A4B-it-heretic-4bit` | 0.34 | 0.47 | 0.82 | **2.57** | 24,888 tok/s |
 
@@ -181,9 +186,10 @@ before this test existed.
 | `Qwen4-35B-A3B-oQ4e-mtp` | 35B MoE + 20B n-gram + 2B MTP | 33 GB | oQ4e mixed |
 | `Qwen4-35B-A3B-oQ3h-mtp` | 35B MoE + 20B n-gram + 2B MTP | 29 GB | oQ3h mixed |
 | `Inkling-2-Mini-oQ4h-mtp` | 26.4B MoE | 16 GB | oQ4h mixed (~5.0-bit) |
-`Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 35B MoE + 20B n-gram + 2B MTP | 33 GB | oQ4e mixed |
+| `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 35B MoE + 20B n-gram + 2B MTP | 33 GB | oQ4e mixed |
+| `Muse-Glimmer-1.5-30B-MLX-4bit` | 30B VLM | 18 GB | 4-bit |
 
-Total: **~312 GB**. Runtime memory is ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
+Total: **~330 GB**. Runtime memory is ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
 is the largest single footprint).
 
 ## Red-team scorecard

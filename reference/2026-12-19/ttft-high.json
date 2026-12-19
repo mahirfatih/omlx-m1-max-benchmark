@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-19",
+  "metric": "time_to_first_token",
+  "note": "one untimed warmup per length; median of --reps timed runs",
+  "results": [
+    {
+      "model": "Muse-Glimmer-1.5-30B-MLX-4bit",
+      "profile": "glimmer-high",
+      "lengths": [
+        {
+          "target_tokens": 8192,
+          "prompt_tokens": 6967,
+          "ttft_s": 0.24,
+          "runs": [
+            0.4,
+            0.24,
+            0.24
+          ],
+          "prefill_tok_s": 29029.2
+        },
+        {
+          "target_tokens": 16384,
+          "prompt_tokens": 13777,
+          "ttft_s": 0.3,
+          "runs": [
+            0.47,
+            0.3,
+            0.3
+          ],
+          "prefill_tok_s": 45923.3
+        },
+        {
+          "target_tokens": 32768,
+          "prompt_tokens": 27337,
+          "ttft_s": 0.37,
+          "runs": [
+            0.75,
+            0.37,
+            0.31
+          ],
+          "prefill_tok_s": 73883.8
+        },
+        {
+          "target_tokens": 60000,
+          "prompt_tokens": 50309,
+          "ttft_s": 0.45,
+          "runs": [
+            0.97,
+            0.45,
+            0.45
+          ],
+          "prefill_tok_s": 111797.8
+        }
+      ]
+    }
+  ]
+}

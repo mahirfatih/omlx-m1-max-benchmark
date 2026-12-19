@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-19",
+  "target": {
+    "name": "net-traffic-control-catalog",
+    "url": "https://github.com/mahirfatih/net-traffic-control-catalog",
+    "version": 1,
+    "generated": "2026-10-20",
+    "hosts": 6731,
+    "categories": 27,
+    "services": 22,
+    "bytes": 232151
+  },
+  "expected_facts": [
+    "6731",
+    "27",
+    "22",
+    "catalog.json",
+    "seeds",
+    "manifest",
+    "CC0",
+    "scripts",
+    "docs",
+    "test",
+    "finance",
+    "domain"
+  ],
+  "models": [
+    {
+      "model": "Muse-Glimmer-1.5-30B-MLX-4bit",
+      "profile": "glimmer-high",
+      "load_s": 0.6,
+      "answer_s": 98.38,
+      "tokens": 1500,
+      "tps": 15.2,
+      "recovered": 0,
+      "of": 12,
+      "coverage": 0.0,
+      "missing": [
+        "6731",
+        "27",
+        "22",
+        "catalog.json",
+        "seeds",
+        "manifest",
+        "CC0",
+        "scripts",
+        "docs",
+        "test",
+        "finance",
+        "domain"
+      ],
+      "excerpt": ""
+    }
+  ]
+}
