@@ -310,8 +310,8 @@ xychart-beta horizontal
 tokenlık cevapta Qwen3.6-35B önde, Qwen4 ikinci — aradaki 1,2 tok/s ölçümün
 çözebileceği bir fark değil. Üstteki ⚡ rozetinin arkasındaki sayı **kod üretimi**
 ölçümüdür: orada Qwen4 **91,9 tok/s**; Qwen3.6 o daha uzun promptta hiç
-ölçülmediği için kıyasta yok. Bu grafiği "on dört model kısa cevapta 60–75 tok/s
-bandında" diye okuyun, kod tablosunu ise "kod yazmada en hızlısı Qwen4" diye.
+ölçülmediği için kıyasta yok. Bu grafiği "on beş model kısa cevapta 60–75 tok/s
+bandında" diye okuyun (Muse-Glimmer daha yavaş ve barı bir reasoning tabanıdır), kod tablosunu ise "kod yazmada en hızlısı Qwen4" diye.
 
 <a id="i̇ngilizce-türkçe-toks"></a>
 

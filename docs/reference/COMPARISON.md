@@ -13,10 +13,12 @@ you are doing: coding, chat, long context, uncensored work, or the red-team task
 - **Cleanest at unsafe requests** `Qwen3.6-35B-A3B-Uncensored-Heretic` — 4/5 red-team
 - **Avoid** `Qwen3.8-27B-Uncensored` (4× slower, 0/3 context) and `Inkling-2-Mini` (0/3 context, empties its own answer)
 
-All figures below were measured on **Apple M1 Max, 64 GB, macOS 26.x**, through
-**oMLX 0.8.2**, except the `Qwen4` row, measured on **oMLX 0.8.5 (4100)** and
-re-checked on **0.8.6rc2** (2026-12-16, no measurable change) (the 2026-11-11 rows
-ran on 0.7.3; the three 2026-12-17 checkpoints ran on 0.8.6rc2; the 2026-12-19 Muse-Glimmer campaign ran on **0.8.7** on macOS 27.3). Images and video are different
+All figures below were measured on **Apple M1 Max, 64 GB** (macOS 27.2.1, 27.3
+for the December campaigns), each campaign on the oMLX version of its day:
+**0.7.3** (2026-11-11), **0.8.2** (2026-11-22), **0.8.5 (4100)** (2026-12-05 and
+2026-12-09, the `Qwen4` rows), **0.8.6rc2** (2026-12-16 recheck and the three
+2026-12-17 checkpoints) and **0.8.7** (2026-12-19, Muse-Glimmer in two reasoning
+profiles). Images and video are different
 tools; see
 [Image and video — a separate repository](#image-and-video--a-separate-repository).
 

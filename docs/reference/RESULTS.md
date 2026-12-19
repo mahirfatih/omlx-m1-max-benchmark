@@ -112,10 +112,12 @@ xychart-beta
 
 _Series order: 1st bar = EN, 2nd = TR._
 
-**What the ranking shows.** Twelve of fourteen models are MoE — they read only ~3–4B
-active parameters per token — and land in the tens of tokens per second.
+**What the ranking shows.** Twelve of the fifteen models are MoE — they read only
+~3–4B active parameters per token — and land in the tens of tokens per second.
 `Qwen3.8-27B` and `Devstral-Small-2` are dense, read all their weights, and are
-last by a wide margin. The Qwen3.6 pair (the stock build and its heretic edit) are
+last by a wide margin; Muse-Glimmer-1.5-30B is the fifteenth, a hybrid-reasoning
+VLM that sits in the same slow band (18.2–18.8 tok/s, a decode floor: its
+220-token sweep cap is spent thinking, so no answer rate can be read from it). The Qwen3.6 pair (the stock build and its heretic edit) are
 within ~3% of each other: you do not pay a speed tax for being uncensored.
 `Kimi-Linear-48B` is the surprise: a 48B MoE that lands with Ornith-1.5 and
 `gemma-4` in the high-50s because 3 of its 4 layers use **linear attention** (KDA),
