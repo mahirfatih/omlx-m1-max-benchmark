@@ -132,7 +132,7 @@ def build_digest(target):
     lines.append("NOTABLE SUBTREES:")
     lines.append("  seeds/: categories.json, services.json, public-suffix-exceptions.json")
     lines.append("  scripts/: analysis/, catalog/, checks/, release/, sources/")
-    lines.append("  docs/: overview/, guides/, reference/, analysis/, architecture/, security/, testing/")
+    lines.append("  docs/: overview/, guides/, reference/, analysis/, model-map/, security/, testing/")
     lines.append("  test/: test.sh (offline gate), .github/workflows/{ci,release}.yml")
     lines.append("")
     lines.append("README (excerpt):")

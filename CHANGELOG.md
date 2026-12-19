@@ -436,8 +436,8 @@ an entry describes and when it landed are not the same thing here.
 
 ### Added — documentation (2026-11-12)
 
-- `docs/` tree: overview, guides, reference, architecture, diagrams, testing,
-  security.
+- `docs/` tree: overview, guides, reference, analysis, model-map, testing,
+  security, release.
 - `docs/guides/METHODOLOGY.md`, `REPRODUCING.md`, `CHOOSING-A-MODEL.md`.
 - `docs/reference/MODELS.md`, `PROFILES.md`, `RESULTS.md`.
 - `README.tr.md` — Turkish overview.
