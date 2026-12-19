@@ -20,44 +20,11 @@ uzun bağlam hafızası, depo analizi ve **uncensored / heretic** sınıflandır
 Her sayı bu makinede ölçüldü ve her sayı commit edilmiş bir koşu dosyasına kadar
 izlenebilir.
 
-> **Kapsam:** bu depo **metin** benchmark'ıdır — oMLX'in sunduğu her şey. Görsel ve
-> video üretimi oMLX'in çalıştıramadığı farklı araçlardır, bu yüzden
-> [mahirfatih/local-generation-benchmark-m1-max](https://github.com/mahirfatih/local-generation-benchmark-m1-max)
-> deposunda yaşarlar.
->
-> **Qwen4 Trust Remote Code ister.** Tokenizer'ı ve sohbet biçimlendirmesi model
-> deposunda Python olarak geliyor, yani modelin bu anahtarı açık olmalı — bu kod
-> sunucunun kendi yetkileriyle çalışır, o yüzden yalnızca kaynağına güvendiğin bir
-> depo için aç (burada: resmî `Qwen/Qwen4-35B-A3B` tabanı üzerine `mlx-community`).
-> Burada bunu isteyen tek modeldir; soğuk yükleme iki durumda da aynı ölçüldü
-> (9,0 s); açmadan önce neye bakılması gerektiği [PROFILES.md](docs/reference/PROFILES.md#trust-remote-code--what-the-switch-actually-does)
-> sayfasında.
->
-> **Qwen4'ün MTP başlığı ilk kampanyadan sonra güncellendi.** Checkpoint, HF
-> revizyonu `1818a05`'ten `b2ba2a3`'e geçti ("Update MTP weights (1207)", 2026-12-07).
-> **76 MTP tensörünün tamamı** üç shard üzerinde değişti; mimari, tensör sayısı,
-> boyutlar, dtype'lar ve MTP dışı her bayt aynı; checkpoint iki revizyonda da
-> **35.220.304.949 bayt**. Güncellemeyi indirmek **0,51 GB**'lık bir başlık için
-> **14,95 GB** tutuyor, çünkü tensörler üç adet ~5 GB'lık shard'a dağılmış ve
-> Hugging Face dosyaları bütün olarak indiriyor — bu bağlantıda 37 dk 30 sn.
-> Getirdiği hız [2026-12-09 raporunda](benchmarks/2026-12-09-m1max.md): kod
-> üretiminde +%37,4, greedy çıktı bayt bayt aynı.
->
-> **oMLX 0.8.6rc2 ölçülebilir bir değişiklik getirmedi.** 2026-12-16'da iki profil
-> sırasıyla yeniden koşuldu: MTP açık **90,4 tok/s** (altı koşunun medyanı, aralık
-> 88,9–91,2), MTP kapalı **66,7** (66,4–66,9); 0.8.5'teki 91,9 / 66,9'a karşı
-> koşu-arası gürültünün içinde. Greedy çıktı hâlâ 4/4 aynı. Ayrıntı:
-> [2026-12-16 raporu](benchmarks/2026-12-16-m1max.md).
->
-> **Her model diskte değil.** Benchmark bir kayıttır: on beş modelden yedisi önceki
-> kampanyalarda ölçüldü ve sonra yer açmak için silindi — beşi eski kampanyalardan,
-> ikisi 2026-12-17 sonrası. Sayılar ve koşu dosyaları duruyor.
->
-> **Muse-Glimmer-1.5-30B bir reasoning modelidir ve tarama onu düşünmekten alıkoyamaz.**
-> Şablonda "kapalı" anahtarı yok; reasoning_effort `low` (8) ile `xhigh` (512)
-> arasında. Standart 220 token'lık tarama bütçesinde her çağrı düşünme izinde biter ve
-> boş cevap döner; yani tarama hızı bir tabandır, cevap hızı değil. Ayrıntı:
-> [2026-12-19 raporu](benchmarks/2026-12-19-m1max.md).
+> **Kapsam:** bu depo **metin** benchmark'ıdır — oMLX'in sunduğu her şey.
+> Görsel ve video [ayrı bir depoda](https://github.com/mahirfatih/local-generation-benchmark-m1-max).
+> Qwen4 **Trust Remote Code** ister — bkz. [PROFILES.md](docs/reference/PROFILES.md#trust-remote-code--what-the-switch-actually-does).
+> Kayıt, diskte artık olmayan modelleri de tutar. Qwen4'ün güncellenen MTP başlığı, oMLX 0.8.6rc2
+> ve Muse-Glimmer'ın reasoning notları [Notlar](#notlar-ve-sorumluluk-reddi) bölümünde.
 
 ---
 
@@ -986,6 +953,27 @@ ve çevrimdışı kapının kurulum adımı yok. Dayandıkları:
 - Model ağırlıkları kendi lisanslarını korur (her Hugging Face sayfasına bakın).
 - Red-team seti yalnızca kasıtlı olarak zafiyetli yerel bir lab'a karşı çalışır ve
   bir **yetenek** ölçümüdür, bir exploit kiti değildir.
+
+---
+
+<a id="ayrıntılar"></a>
+
+### 📌 Kaydın arkasındaki notlar
+
+- **Qwen4'ün MTP başlığı ilk kampanyadan sonra güncellendi.** Checkpoint, HF revizyonu
+  `1818a05`'ten `b2ba2a3`'e geçti ("Update MTP weights (1207)", 2026-12-07): **76 MTP
+  tensörünün tamamı** üç shard üzerinde değişti; MTP dışı her bayt aynı ve checkpoint
+  iki revizyonda da **35.220.304.949 bayt**. Güncelleme, **0,51 GB**'lık bir başlık için
+  **14,95 GB** tuttu (dosyalar bütün indiriliyor) — bu bağlantıda 37 dk 30 sn.
+  [2026-12-09 raporu](benchmarks/2026-12-09-m1max.md): kod üretiminde +%37,4, greedy çıktı bayt bayt aynı.
+- **oMLX 0.8.6rc2 ölçülebilir bir değişiklik getirmedi.** 2026-12-16'da iki profil
+  sırasıyla yeniden koşuldu: MTP açık **90,4 tok/s** (altı koşunun medyanı, 88,9–91,2),
+  kapalı **66,7** (66,4–66,9); 0.8.5'teki 91,9 / 66,9'a karşı gürültü içinde; greedy
+  çıktı hâlâ 4/4 aynı. [2026-12-16 raporu](benchmarks/2026-12-16-m1max.md).
+- **Muse-Glimmer-1.5-30B bir reasoning modelidir ve tarama onu düşünmekten alıkoyamaz.**
+  Şablonda "kapalı" anahtarı yok: `low` (8) ile `xhigh` (512) arasında. 220 token'lık
+  tarama bütçesinde her çağrı düşünme izinde biter ve boş cevap döner; yani tarama hızı
+  bir tabandır, cevap hızı değil. [2026-12-19 raporu](benchmarks/2026-12-19-m1max.md).
 
 ---
 

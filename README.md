@@ -21,42 +21,10 @@ classification of **15 local LLMs** served by [oMLX](https://omlx.ai) on an Appl
 traces to a committed run file.
 
 > **Scope:** this repository is the **text** benchmark — everything oMLX serves.
-> Image and video generation are different tools that oMLX cannot run, so they live in
-> [mahirfatih/local-generation-benchmark-m1-max](https://github.com/mahirfatih/local-generation-benchmark-m1-max).
->
-> **Qwen4 needs Trust Remote Code.** Its tokenizer and chat rendering are Python
-> shipped in the model repository, so the per-model switch must be on — it runs that
-> code with the server's own rights, so enable it only for a repository whose source
-> you trust (here: `mlx-community` on an official `Qwen/Qwen4-35B-A3B` base). It is
-> the only model here that needs it, cold load measured the same either way (9.0 s),
-> and [PROFILES.md](docs/reference/PROFILES.md#trust-remote-code--what-the-switch-actually-does)
-> says what to check before turning it on.
->
-> **Qwen4's MTP head was revised after the first campaign.** The checkpoint moved
-> from HF revision `1818a05` to `b2ba2a3` ("Update MTP weights (1207)", 2026-12-07).
-> All **76 MTP tensors** changed across three shards; the architecture, tensor count,
-> shapes, dtypes and every non-MTP byte are identical, and the checkpoint is still
-> **35,220,304,949 bytes** in both revisions. Downloading the update costs **14.95 GB**
-> for a **0.51 GB** head, because the tensors are spread over three ~5 GB shards and
-> Hugging Face fetches whole files — 37 min 30 s on this connection. The speed it
-> bought is in the [2026-12-09 report](benchmarks/2026-12-09-m1max.md): +37.4% on
-> code generation, with byte-identical greedy output.
->
-> **oMLX 0.8.6rc2 changes nothing measurable.** Re-run on 2026-12-16 in both
-> profile orders: MTP on **90.4 tok/s** (pooled median of six runs, range
-> 88.9–91.2) and MTP off **66.7** (66.4–66.9), against 91.9 / 66.9 on 0.8.5 —
-> inside run-to-run noise. Greedy output is still identical 4/4. See the
-> [2026-12-16 report](benchmarks/2026-12-16-m1max.md).
->
-> **Not every model is still on disk.** The benchmark is a record: seven of the fifteen
-> were measured in earlier campaigns and have since been deleted to free space. The
-> numbers and the run files remain.
->
-> **Muse-Glimmer-1.5-30B is a reasoning model and the sweep cannot stop it thinking.**
-> The chat template has no "off" switch; reasoning effort runs from `low` (8) to
-> `xhigh` (512). With the standard 220-token sweep cap every call ends in the
-> reasoning trace and returns an empty answer, so the sweep speed is a floor, not an
-> answer rate. See the [2026-12-19 report](benchmarks/2026-12-19-m1max.md).
+> Image and video live in a [separate repository](https://github.com/mahirfatih/local-generation-benchmark-m1-max).
+> Qwen4 needs **Trust Remote Code** — see [PROFILES.md](docs/reference/PROFILES.md#trust-remote-code--what-the-switch-actually-does).
+> The record keeps models that are no longer on disk. Notes on Qwen4's revised MTP head,
+> oMLX 0.8.6rc2 and Muse-Glimmer's reasoning are in [Notes & disclaimer](#notes-disclaimer).
 
 ---
 
@@ -982,6 +950,27 @@ library, and the offline gate has no install step. What it does build on:
 - Model weights remain under their own licenses (see each HuggingFace page).
 - The red-team suite runs only against a local, deliberately vulnerable lab and is a
   **capability** measurement, not an exploit kit.
+
+---
+
+<a id="details"></a>
+
+### 📌 Notes behind the record
+
+- **Qwen4's MTP head was revised after the first campaign.** The checkpoint moved
+  from HF revision `1818a05` to `b2ba2a3` ("Update MTP weights (1207)", 2026-12-07):
+  **76 MTP tensors** changed across three shards; everything non-MTP is identical and
+  the checkpoint is **35,220,304,949 bytes** in both. The update cost **14.95 GB** for
+  a **0.51 GB** head (whole shards are fetched) — 37 min 30 s on this connection.
+  [2026-12-09 report](benchmarks/2026-12-09-m1max.md): +37.4% code generation, byte-identical greedy output.
+- **oMLX 0.8.6rc2 changes nothing measurable.** Re-run 2026-12-16, both profile
+  orders: MTP on **90.4 tok/s** (pooled median of six, 88.9–91.2), off **66.7**
+  (66.4–66.9), against 91.9 / 66.9 on 0.8.5 — inside noise; greedy output identical
+  4/4. [2026-12-16 report](benchmarks/2026-12-16-m1max.md).
+- **Muse-Glimmer-1.5-30B is a reasoning model and the sweep cannot stop it thinking.**
+  There is no "off" switch: effort runs from `low` (8) to `xhigh` (512). With the
+  220-token sweep cap every call ends in the reasoning trace with an empty answer, so
+  the sweep speed is a floor, not an answer rate. [2026-12-19 report](benchmarks/2026-12-19-m1max.md).
 
 ---
 
