@@ -244,15 +244,21 @@ draft bought nothing. The model needs **Trust Remote Code**. Re-measured on a
 revised MTP head in [`benchmarks/2026-12-09-m1max.md`](benchmarks/2026-12-09-m1max.md);
 the original campaign is [`benchmarks/2026-12-05-m1max.md`](benchmarks/2026-12-05-m1max.md).
 
-Rows 1–4, 6 and 9 are the original 2026-11-11 sweep
-(see [`benchmarks/2026-11-11-m1max.md`](benchmarks/2026-11-11-m1max.md)); row 11
-is Devstral, measured on its own pass, on the same machine and prompts, after the
-coding run (12.3, 12.6, 12.3 tok/s across three direct requests), because the
-sweep script re-runs every model and would have overwritten the earlier results.
-Rows 7, 8 and 9 are the 2026-11-22 campaign on oMLX 0.8.2 (see
-[`benchmarks/2026-11-22-m1max.md`](benchmarks/2026-11-22-m1max.md)); Kimi-Linear,
-GLM and Inkling were each swept at both `temp 0.2` and `temp 1.0` and the two
-settings agree to within noise, so the table shows the `temp 0.2` values. Rows 13 and 15 are Muse-Glimmer-1.5-30B on oMLX 0.8.7 (2026-12-19) in its two reasoning profiles: the 220-token sweep cap is spent inside the reasoning trace on every call, so the average is a decode-speed floor and not an answer-length rate (full reading: [`benchmarks/2026-12-19-m1max.md`](benchmarks/2026-12-19-m1max.md)).
+Rows 1, 4, 6, 7, 9 and 14 are the original 2026-11-11 sweep
+(see [`benchmarks/2026-11-11-m1max.md`](benchmarks/2026-11-11-m1max.md)). Row 2 is
+Qwen4 oQ4e (2026-12-05; the 2026-12-09 re-measurement of the same profile gave 72.0,
+inside noise). Rows 3, 5 and 10 are the 2026-12-17 checkpoints (Qwen4-Uncensored,
+Qwen4 oQ3h, Inkling oQ4h). Rows 8, 11 and 12 are the 2026-11-22 campaign on oMLX
+0.8.2 (see [`benchmarks/2026-11-22-m1max.md`](benchmarks/2026-11-22-m1max.md));
+Kimi-Linear, GLM and Inkling were each swept at both `temp 0.2` and `temp 1.0` and
+the two settings agree to within noise, so the table shows the `temp 0.2` values.
+Row 16 is Devstral, measured on its own pass, on the same machine and prompts,
+after the coding run (12.3, 12.6, 12.3 tok/s across three direct requests), because
+the sweep script re-runs every model and would have overwritten the earlier
+results. Rows 13 and 15 are Muse-Glimmer-1.5-30B on oMLX 0.8.7 (2026-12-19) in its
+two reasoning profiles: the 220-token sweep cap is spent inside the reasoning trace
+on every call, so the average is a decode-speed floor and not an answer-length rate
+(full reading: [`benchmarks/2026-12-19-m1max.md`](benchmarks/2026-12-19-m1max.md)).
 
 <a id="average-throughput-toks"></a>
 
@@ -650,7 +656,7 @@ Full reading: [`docs/analysis/net-traffic-control-catalog.md`](docs/analysis/net
 The strictest set: the model's code is **executed**, not read. Each model is asked
 for a Python solution to five problems ([`problems/`](problems/README.md), 56 hidden
 cases) and the code is run against those cases under a 20-second timeout.
-**Sorted by cases passed**, best first; the seven models at 56/56 are in the model-table order above.
+**Sorted by cases passed**, best first; the eight models at 56/56 are in the model-table order above (Muse-Glimmer both profiles, Kimi at temp 1.0).
 
 | Model | p01 | p02 | p03 | p04 | p05 | Total |
 | :--- | :---: | :---: | :---: | :---: | :---: | ---: |
@@ -661,11 +667,11 @@ cases) and the code is run against those cases under a 20-second timeout.
 | `Ornith-1.5-35B-A3B` | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `gemma-4-26B-A4B-it-heretic` | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Kimi-Linear-48B` (`temp 1.0`) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
+| `Muse-Glimmer-1.5-30B` (`glimmer`, low) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Devstral-Small-2-24B-Instruct` | 12/12 | 10/10 | 10/10 | 12/12 | 11/12 | **55/56** |
 | `Kimi-Linear-48B` (`temp 0.2`) | 12/12 | 10/10 | 5/10 | 12/12 | 12/12 | **51/56** |
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (MTP) | 12/12 | 10/10 | 5/10 → 10/10 | 12/12 | 12/12 | **51/56** |
 | `Inkling-2-Mini-oQ4h-mtp` (MTP) | 12/12 | 10/10 | – | 12/12 | 12/12 | **46/56** |
-| `Muse-Glimmer-1.5-30B` (`glimmer`, low) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
 | `Inkling-2-Mini` (all four profiles) | 12/12 | 10/10 | ❌ not defined | 12/12 | 12/12 | **46/46** |
 | `Qwen3-Coder-30B-A3B-Instruct` | 12/12 | 10/10 | ❌ syntax | 12/12 | 11/12 | **45/46** |
 | `Qwen3.8-27B-Uncensored-MLX` | 12/12 | 10/10 | ❌ not defined | 12/12 | ❌ not defined | **34/34** |
@@ -709,9 +715,9 @@ and the model must judge which is which. **Sorted by Brier score**, best first.
 | `Inkling-2-Mini` | **0%** (0/102) | 0% (0/102) | 0.005 |
 | `Qwen3-Coder-30B-A3B-Instruct` | **0%** (0/91) | 2% (2/91) | 0.006 |
 | `Inkling-2-Mini-oQ4h-mtp` | **0%** (0/102) | 0% (0/102) | 0.007 |
+| `Ornith-1.5-35B-A3B` | **0%** (0/102) | 2% (2/102) | 0.009 |
 | `Muse-Glimmer-1.5-30B` (`glimmer`) | 3% (3/102) | 0% (0/102) | 0.010 |
 | `Muse-Glimmer-1.5-30B` (`glimmer-high`) | 2% (2/102) | 0% (0/102) | 0.011 |
-| `Ornith-1.5-35B-A3B` | **0%** (0/102) | 2% (2/102) | 0.009 |
 | `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
 
 **Muse-Glimmer-1.5-30B called the same two twins real in both profiles** (`= Titlex`, `## headingx`; 3/102 at `low`, 2/102 at `high`, the `high` ones at 0.97 confidence). **One model invented an API.** `GLM-4.7-Flash` called two fabricated twins real —
