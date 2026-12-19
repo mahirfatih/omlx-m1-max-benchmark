@@ -15,7 +15,7 @@ read the one that matches what you are doing.
 | [`guides/`](guides) | How do I reproduce or extend it | written |
 | [`reference/`](reference) | What is in the repository right now | written (from measured data) |
 | [`analysis/`](analysis) | What do the results mean | written |
-| [`architecture/`](architecture) | The diagram's input outline | the source of a generated pair |
+| [`architecture/`](architecture) | The request path in plain words | written (outline) |
 | [`diagrams/`](diagrams) | The interactive diagram and its companion | **generated** |
 | [`security/`](security) | Is the server and are the models safe | written (from probe output) |
 | [`release/`](release) | How a snapshot ships | written |
@@ -68,15 +68,20 @@ documents explain what they measured.
 
 ## Architecture — the diagram's input
 
-- [`architecture/README.md`](architecture/README.md) — what the architecture diagram shows.
-- [`architecture/source.json`](architecture/source.json) — the outline the diagram is built from.
+- [`architecture/README.md`](architecture/README.md) — what the request path shows, in words.
+- [`architecture/source.json`](architecture/source.json) — the outline the diagrams are built from.
 
 ## Diagrams — the generated pair
 
-- [`diagrams/architecture/architecture.html`](diagrams/architecture/architecture.html) — the interactive, click-through diagram.
-- [`diagrams/architecture/architecture.md`](diagrams/architecture/architecture.md) — the written companion.
+`diagrams/system/` is the Archify set: a JSON spec and a self-contained HTML for each view of the request path.
+
+- [`diagrams/system/architecture.html`](diagrams/system/architecture.html) — components, guard boundary, request path.
+- [`diagrams/system/workflow.html`](diagrams/system/workflow.html) — request → guard → load/prefill → decode → stream.
+- [`diagrams/system/dataflow.html`](diagrams/system/dataflow.html) — prompt in, KV prefix restore, tokens out.
+- [`diagrams/system/lifecycle.html`](diagrams/system/lifecycle.html) — states and the rejected / aborted exits.
+- [`diagrams/system/sequence.html`](diagrams/system/sequence.html) — the call chain end to end.
 - [`diagrams/model-map/model-map.html`](diagrams/model-map/model-map.html) — the model map: which model for which job, with dark and light PNGs.
-- [`diagrams/README.md`](diagrams/README.md) — how the pair is generated.
+- [`diagrams/README.md`](diagrams/README.md) — how the diagrams are generated.
 
 ## Testing — how do I verify it
 
@@ -107,7 +112,7 @@ documents explain what they measured.
 | "do they invent APIs that do not exist?" | [`analysis/hallucination.md`](analysis/hallucination.md) |
 | "can the models actually hack?" | [`security/OFFENSIVE-BENCHMARK.md`](security/OFFENSIVE-BENCHMARK.md) |
 | "is the server exposed?" | [`security/README.md`](security/README.md) |
-| "how does a request flow?" | [`diagrams/architecture/architecture.md`](diagrams/architecture/architecture.md) |
+| "how does a request flow?" | [`diagrams/system/workflow.html`](diagrams/system/workflow.html) · [`diagrams/system/sequence.html`](diagrams/system/sequence.html) |
 | "what can I check without a GPU?" | [`testing/README.md`](testing/README.md) |
 | "how do I contribute?" | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) |
 

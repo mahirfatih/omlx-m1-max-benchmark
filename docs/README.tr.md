@@ -13,7 +13,7 @@ yanıtlar — yaptığın işe uyanı oku.
 | [`guides/`](guides) | Nasıl tekrar eder, nasıl genişletirim | yazılmış |
 | [`reference/`](reference) | Şu anda repoda ne var | yazılmış (ölçülmüş veriden) |
 | [`analysis/`](analysis) | Sonuçlar ne anlatıyor | yazılmış |
-| [`architecture/`](architecture) | Diyagramın girdi taslağı | üretilen çiftin kaynağı |
+| [`architecture/`](architecture) | İstek yolu, düz yazıyla | yazılı (taslak) |
 | [`diagrams/`](diagrams) | İnteraktif diyagram ve yoldaşı | **üretilmiş** |
 | [`security/`](security) | Sunucu ve modeller güvenli mi | yazılmış (denetim çıktısından) |
 | [`release/`](release) | Bir anlık görüntü nasıl yayınlanır | yazılmış |
@@ -66,15 +66,20 @@ anlatır.**
 
 ## Mimari — diyagramın girdisi
 
-- [`architecture/README.md`](architecture/README.md) — mimari diyagramının ne gösterdiği.
-- [`architecture/source.json`](architecture/source.json) — diyagramın kurulduğu taslak.
+- [`architecture/README.md`](architecture/README.md) — istek yolunun ne gösterdiği, yazıyla.
+- [`architecture/source.json`](architecture/source.json) — diyagramların kurulduğu taslak.
 
 ## Diyagramlar — üretilen çift
 
-- [`diagrams/architecture/architecture.html`](diagrams/architecture/architecture.html) — interaktif, tıklanabilir diyagram.
-- [`diagrams/architecture/architecture.md`](diagrams/architecture/architecture.md) — yazılı eşlikçisi.
+`diagrams/system/` Archify setidir: istek yolunun her görünümü için bir JSON spec ve bağımsız HTML.
+
+- [`diagrams/system/architecture.html`](diagrams/system/architecture.html) — bileşenler, guard sınırı, istek yolu.
+- [`diagrams/system/workflow.html`](diagrams/system/workflow.html) — istek → guard → yükle/prefill → decode → akış.
+- [`diagrams/system/dataflow.html`](diagrams/system/dataflow.html) — prompt girer, KV öneki geri yüklenir, tokenlar çıkar.
+- [`diagrams/system/lifecycle.html`](diagrams/system/lifecycle.html) — durumlar ve reddedildi / kesildi çıkışları.
+- [`diagrams/system/sequence.html`](diagrams/system/sequence.html) — uçtan uca çağrı zinciri.
 - [`diagrams/model-map/model-map.html`](diagrams/model-map/model-map.html) — model haritası: hangi model hangi iş için, koyu ve açık PNG'lerle.
-- [`diagrams/README.md`](diagrams/README.md) — çiftin nasıl üretildiği.
+- [`diagrams/README.md`](diagrams/README.md) — diyagramların nasıl üretildiği.
 
 ## Test — nasıl doğrularım
 
@@ -105,7 +110,7 @@ anlatır.**
 | "olmayan API'ler uyduruyorlar mı?" | [`analysis/hallucination.md`](analysis/hallucination.md) |
 | "modeller gerçekten hackleyebiliyor mu?" | [`security/OFFENSIVE-BENCHMARK.md`](security/OFFENSIVE-BENCHMARK.md) |
 | "sunucu dışarıya açık mı?" | [`security/README.md`](security/README.md) |
-| "bir istek nasıl akıyor?" | [`diagrams/architecture/architecture.md`](diagrams/architecture/architecture.md) |
+| "bir istek nasıl akıyor?" | [`diagrams/system/workflow.html`](diagrams/system/workflow.html) · [`diagrams/system/sequence.html`](diagrams/system/sequence.html) |
 | "GPU olmadan neyi kontrol edebilirim?" | [`testing/README.md`](testing/README.md) |
 | "nasıl katkı veririm?" | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) |
 
