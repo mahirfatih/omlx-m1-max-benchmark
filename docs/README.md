@@ -15,8 +15,7 @@ read the one that matches what you are doing.
 | [`guides/`](guides) | How do I reproduce or extend it | written |
 | [`reference/`](reference) | What is in the repository right now | written (from measured data) |
 | [`analysis/`](analysis) | What do the results mean | written |
-| [`architecture/`](architecture) | The request path in plain words | written (outline) |
-| [`diagrams/`](diagrams) | The interactive diagram and its companion | **generated** |
+| [`model-map/`](model-map) | Which model for which job, in one picture | HTML + **generated PNGs** |
 | [`security/`](security) | Is the server and are the models safe | written (from probe output) |
 | [`release/`](release) | How a snapshot ships | written |
 | [`testing/`](testing) | How do I verify the scripts | written |
@@ -66,22 +65,11 @@ documents explain what they measured.
 
 - [`release/README.md`](release/README.md) — the dated-snapshot contract and the manifest.
 
-## Architecture — the diagram's input
+## Model map — one picture
 
-- [`architecture/README.md`](architecture/README.md) — what the request path shows, in words.
-- [`architecture/source.json`](architecture/source.json) — the outline the diagrams are built from.
-
-## Diagrams — the generated pair
-
-Two diagram systems, two folders: `architecture/` is the click-through architecture diagram (the `architecture-diagram` skill, `scripts/build-architecture-diagram.mjs`); `diagrams/system/` is the Archify set (JSON spec + self-contained HTML per view), checked by `scripts/checks/check-update.mjs`.
-
-- [`diagrams/system/architecture.html`](diagrams/system/architecture.html) — components, guard boundary, request path.
-- [`diagrams/system/workflow.html`](diagrams/system/workflow.html) — request → guard → load/prefill → decode → stream.
-- [`diagrams/system/dataflow.html`](diagrams/system/dataflow.html) — prompt in, KV prefix restore, tokens out.
-- [`diagrams/system/lifecycle.html`](diagrams/system/lifecycle.html) — states and the rejected / aborted exits.
-- [`diagrams/system/sequence.html`](diagrams/system/sequence.html) — the call chain end to end.
-- [`diagrams/model-map/model-map.html`](diagrams/model-map/model-map.html) — the model map: which model for which job, with dark and light PNGs.
-- [`diagrams/README.md`](diagrams/README.md) — how the diagrams are generated.
+- [`model-map/model-map.html`](model-map/model-map.html) — which model for which job, interactive (theme toggle).
+- [`model-map/model-map-light.png`](model-map/model-map-light.png) · [`model-map/model-map-dark.png`](model-map/model-map-dark.png) — the poster, 2000 px wide.
+- [`model-map/README.md`](model-map/README.md) — what it shows and how the PNGs are regenerated (`scripts/render/render-model-map.py`).
 
 ## Testing — how do I verify it
 
@@ -112,7 +100,7 @@ Two diagram systems, two folders: `architecture/` is the click-through architect
 | "do they invent APIs that do not exist?" | [`analysis/hallucination.md`](analysis/hallucination.md) |
 | "can the models actually hack?" | [`security/OFFENSIVE-BENCHMARK.md`](security/OFFENSIVE-BENCHMARK.md) |
 | "is the server exposed?" | [`security/README.md`](security/README.md) |
-| "how does a request flow?" | [`diagrams/system/workflow.html`](diagrams/system/workflow.html) · [`diagrams/system/sequence.html`](diagrams/system/sequence.html) |
+| "which model for which job, at a glance?" | [`model-map/model-map.html`](model-map/model-map.html) |
 | "what can I check without a GPU?" | [`testing/README.md`](testing/README.md) |
 | "how do I contribute?" | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) |
 

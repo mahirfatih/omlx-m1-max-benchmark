@@ -315,9 +315,9 @@ fi
 
 step "17. Model map — files, PNGs, and HF links agree"
 python3 - <<'PY'
-import json, pathlib, re, struct, subprocess, sys
+import json, pathlib, re, struct, sys
 root = pathlib.Path(".")
-base = root / "docs" / "diagrams" / "model-map"
+base = root / "docs" / "model-map"
 for name in ["model-map.html", "model-map-dark.png", "model-map-light.png", "README.md"]:
     assert (base / name).exists(), f"missing {name}"
 html = (base / "model-map.html").read_text()
@@ -337,13 +337,7 @@ missing = [u for u in urls if u not in html]
 assert not missing, f"HF URLs missing from poster: {missing}"
 # self-contained: no external resources
 assert "<script src" not in html and "<link rel=\"stylesheet\"" not in html, "external resource found"
-# system/ diagrams: Archify specs validate with a fresh byte-identical HTML (check-update.mjs),
-# and the architecture-diagram pair is current (build-architecture-diagram.mjs --check).
-r = subprocess.run(["node", "scripts/checks/check-update.mjs"], capture_output=True, text=True)
-assert r.returncode == 0, "check-update failed: " + r.stdout[-400:]
-r = subprocess.run(["node", "scripts/build-architecture-diagram.mjs", "--check"], capture_output=True, text=True)
-assert r.returncode == 0, "architecture diagram stale: " + r.stdout[-300:]
-print(f"model map OK · {len(urls)} HF links agree · PNG 2000 px · check-update green · architecture pair current")
+print(f"model map OK · {len(urls)} HF links agree · PNG 2000 px")
 PY
 step "18. Badges — the numbers in the README headers match the repository"
 python3 - <<'PY'

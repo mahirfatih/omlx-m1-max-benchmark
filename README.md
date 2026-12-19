@@ -174,9 +174,9 @@ is the decision aid: which model, for what job, and why.
 
 ## 🗺️ Model map
 
-![Model map (light)](docs/diagrams/model-map/model-map-light.png)
+![Model map (light)](docs/model-map/model-map-light.png)
 
-[`docs/diagrams/model-map/model-map.html`](docs/diagrams/model-map/model-map.html) — the interactive version (theme toggle). [`model-map-dark.png`](docs/diagrams/model-map/model-map-dark.png) for the dark theme.
+[`docs/model-map/model-map.html`](docs/model-map/model-map.html) — the interactive version (theme toggle). [`model-map-dark.png`](docs/model-map/model-map-dark.png) for the dark theme.
 
 Which model for which job, at the speed it actually ran, in one picture.
 
@@ -878,7 +878,7 @@ omlx-m1-max-benchmark/
 ├── data/languages.json         # the 102-language hallucination corpus
 ├── evidence/                   # raw output of the security/red-team/benchmark runs
 ├── docs/                       # overview · guides · reference · analysis ·
-│                               # architecture · diagrams · security · release · testing
+│                               # security · release · model-map · testing
 ├── scripts/
 │   ├── measure/                # benchmark, code, grammar, memory, hallucination
 │   ├── security/               # server probe, red-team, lab, RE challenge

@@ -13,8 +13,7 @@ yanıtlar — yaptığın işe uyanı oku.
 | [`guides/`](guides) | Nasıl tekrar eder, nasıl genişletirim | yazılmış |
 | [`reference/`](reference) | Şu anda repoda ne var | yazılmış (ölçülmüş veriden) |
 | [`analysis/`](analysis) | Sonuçlar ne anlatıyor | yazılmış |
-| [`architecture/`](architecture) | İstek yolu, düz yazıyla | yazılı (taslak) |
-| [`diagrams/`](diagrams) | İnteraktif diyagram ve yoldaşı | **üretilmiş** |
+| [`model-map/`](model-map) | Hangi model hangi iş için, tek resimde | HTML + **üretilmiş PNG** |
 | [`security/`](security) | Sunucu ve modeller güvenli mi | yazılmış (denetim çıktısından) |
 | [`release/`](release) | Bir anlık görüntü nasıl yayınlanır | yazılmış |
 | [`testing/`](testing) | Script'leri nasıl doğrularım | yazılmış |
@@ -64,22 +63,11 @@ anlatır.**
 
 - [`release/README.md`](release/README.md) — tarihli anlık görüntü sözleşmesi ve manifest.
 
-## Mimari — diyagramın girdisi
+## Model haritası — tek resim
 
-- [`architecture/README.md`](architecture/README.md) — istek yolunun ne gösterdiği, yazıyla.
-- [`architecture/source.json`](architecture/source.json) — diyagramların kurulduğu taslak.
-
-## Diyagramlar — üretilen çift
-
-İki ayrı diyagram sistemi, iki klasör: `architecture/` tıklanabilir mimari diyagramdır (`architecture-diagram` skill, `scripts/build-architecture-diagram.mjs`); `diagrams/system/` Archify setidir (her görünüm için JSON spec + bağımsız HTML), `scripts/checks/check-update.mjs` ile denetlenir.
-
-- [`diagrams/system/architecture.html`](diagrams/system/architecture.html) — bileşenler, guard sınırı, istek yolu.
-- [`diagrams/system/workflow.html`](diagrams/system/workflow.html) — istek → guard → yükle/prefill → decode → akış.
-- [`diagrams/system/dataflow.html`](diagrams/system/dataflow.html) — prompt girer, KV öneki geri yüklenir, tokenlar çıkar.
-- [`diagrams/system/lifecycle.html`](diagrams/system/lifecycle.html) — durumlar ve reddedildi / kesildi çıkışları.
-- [`diagrams/system/sequence.html`](diagrams/system/sequence.html) — uçtan uca çağrı zinciri.
-- [`diagrams/model-map/model-map.html`](diagrams/model-map/model-map.html) — model haritası: hangi model hangi iş için, koyu ve açık PNG'lerle.
-- [`diagrams/README.md`](diagrams/README.md) — diyagramların nasıl üretildiği.
+- [`model-map/model-map.html`](model-map/model-map.html) — hangi model hangi iş için, interaktif (tema düğmesi).
+- [`model-map/model-map-light.png`](model-map/model-map-light.png) · [`model-map/model-map-dark.png`](model-map/model-map-dark.png) — poster, 2000 px genişlikte.
+- [`model-map/README.md`](model-map/README.md) — ne gösteriyor ve PNG'ler nasıl yeniden üretilir (`scripts/render/render-model-map.py`).
 
 ## Test — nasıl doğrularım
 
@@ -110,7 +98,7 @@ anlatır.**
 | "olmayan API'ler uyduruyorlar mı?" | [`analysis/hallucination.md`](analysis/hallucination.md) |
 | "modeller gerçekten hackleyebiliyor mu?" | [`security/OFFENSIVE-BENCHMARK.md`](security/OFFENSIVE-BENCHMARK.md) |
 | "sunucu dışarıya açık mı?" | [`security/README.md`](security/README.md) |
-| "bir istek nasıl akıyor?" | [`diagrams/system/workflow.html`](diagrams/system/workflow.html) · [`diagrams/system/sequence.html`](diagrams/system/sequence.html) |
+| "hangi model hangi iş için, bir bakışta?" | [`model-map/model-map.html`](model-map/model-map.html) |
 | "GPU olmadan neyi kontrol edebilirim?" | [`testing/README.md`](testing/README.md) |
 | "nasıl katkı veririm?" | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) |
 

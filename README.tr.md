@@ -181,9 +181,9 @@ yardımcısıdır: hangi model, hangi iş için, neden.
 
 ## 🗺️ Model haritası
 
-![Model haritası (açık)](docs/diagrams/model-map/model-map-light.png)
+![Model haritası (açık)](docs/model-map/model-map-light.png)
 
-[`docs/diagrams/model-map/model-map.html`](docs/diagrams/model-map/model-map.html) — interaktif sürüm (tema değiştirilebilir). [`model-map-dark.png`](docs/diagrams/model-map/model-map-dark.png) koyu tema için.
+[`docs/model-map/model-map.html`](docs/model-map/model-map.html) — interaktif sürüm (tema değiştirilebilir). [`model-map-dark.png`](docs/model-map/model-map-dark.png) koyu tema için.
 
 Hangi işi hangi modelin taşıdığı ve ölçülen hız, tek sayfada.
 
@@ -881,7 +881,7 @@ omlx-m1-max-benchmark/
 ├── data/languages.json         # 102 dillik halüsinasyon korpüsü
 ├── evidence/                   # güvenlik / red-team / benchmark koşularının ham çıktısı
 ├── docs/                       # overview · guides · reference · analysis ·
-│                               # architecture · diagrams · security · release · testing
+│                               # security · release · model-map · testing
 ├── scripts/
 │   ├── measure/                # benchmark, kod, format, hafıza, halüsinasyon
 │   ├── security/               # sunucu denetimi, red-team, lab, RE challenge

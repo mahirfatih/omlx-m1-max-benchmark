@@ -78,7 +78,7 @@ def encode(path, w, bpp, rows):
     open(path, "wb").write(png)
 
 DEFAULT_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                              "..", "..", "docs", "diagrams", "model-map")
+                              "..", "..", "docs", "model-map")
 
 
 def main():
