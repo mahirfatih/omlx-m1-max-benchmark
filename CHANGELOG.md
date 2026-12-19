@@ -8,6 +8,47 @@ and no version number, because nothing is published or installed from here. The
 earlier entries were added after their campaign had already been recorded; their
 dates are unchanged.
 
+## [2026-12-19] — Muse-Glimmer-1.5-30B: a hybrid-reasoning VLM, and the reasoning budget is the story
+
+### Measured — one checkpoint, two reasoning profiles, on oMLX 0.8.7
+
+- **Muse-Glimmer-1.5-30B-MLX-4bit** (`mlx-community`, 4-bit affine, 18.2 GB on disk,
+  20.49 GB resident, 52 layers, VLM): the **fifteenth model**, measured in two
+  profiles — `glimmer` (reasoning_effort `low`, thinking_budget 192) and
+  `glimmer-high` (`xhigh`, 1024), both 64K context, temp 0.2, KV 4-bit.
+- Decode **18.4 / 18.8 tok/s** (EN / TR, low) and **18.8 / 18.8** (high); cold load
+  2.1 s / 0.6 s; TTFT 0.24 / 0.25 / 0.32 / 0.46 s at 8k / 16k / 32k / 60k (low).
+  The chat template cannot switch reasoning off, so the **220-token sweep cap is
+  spent in the reasoning trace**: every sweep call ends `finish_reason=length`
+  with an empty content, and the sweep speed is a decode floor, not an answer rate.
+- Coding **56/56** in both profiles (code matrix 4/4 at low), format 3/3,
+  long-context **3/3** in both (the scorer now accepts "the eleventh of March",
+  which the run answered but was graded 2/3 for), repository analysis **8/12**
+  (low) and **0/12** at a 1500-token cap (high: all reasoning, empty answer),
+  hallucination **3% / 2%** (the same two fabricated twins, `= Titlex` and
+  `## headingx`), Brier 0.010 / 0.011. No Trust Remote Code; vision input and
+  red-team were not run.
+- New profiles `glimmer` (active) and `glimmer-high` and a `glimmer` global
+  template in `profiles/omlx-profiles.json`; reports and 26 raw files under
+  `benchmarks/2026-12-19-m1max.md` and `reference/2026-12-19/`.
+
+### Changed — the record
+
+- **Fifteen models** in the canonical snapshot (`reference/models.json`, disk total
+  ~312 → ~330 GB); `reference/results.json` gains the Muse-Glimmer row (with the
+  high profile nested) and `reference/huggingface.json` / `config/sources.json`
+  the verified upstream (`meta-models/Muse-Glimmer-1.5-30B`).
+- Every count that said fourteen was swept: README (EN + TR), MODELS, RESULTS,
+  COMPARISON, CHOOSING-A-MODEL (EN + TR), PROFILES, GLOSSARY, FAQ, the overview
+  pages, BACKGROUND, the docs and reference READMEs, SECURITY, the model-map
+  poster (HTML + both PNGs, 15 cards) — plus the GUIDE/analysis pages that stop
+  at the previous campaign (code-benchmark, hallucination,
+  net-traffic-control-catalog, redteam).
+- `scripts/measure/context-memory-test.py`: the aggregate scorer accepts "the
+  eleventh of March" (and the other word forms of the date); a selftest covers it.
+  The 2026-12-19 context JSON/Markdown were re-graded 3/3.
+- `manifest.json` now pins the 2026-12-19 report as `latest_report`.
+
 ## [2026-12-17] — Qwen4 oQ3h, Inkling oQ4h and Qwen4 Uncensored: MTP pays on two of three
 
 ### Measured — three checkpoints against their oQe/oQ4e baselines

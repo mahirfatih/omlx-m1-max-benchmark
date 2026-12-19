@@ -33,7 +33,7 @@ anlatır.**
 
 - [`guides/METHODOLOGY.md`](guides/METHODOLOGY.md) — tam olarak ne ölçüldü, nasıl ölçüldü ve sayılar ne demek.
 - [`guides/REPRODUCING.md`](guides/REPRODUCING.md) — temiz bir Mac'ten yeni bir rapora, adım adım.
-- [`guides/CHOOSING-A-MODEL.md`](guides/CHOOSING-A-MODEL.md) — on dört modelden hangisi hangi işe uyar.
+- [`guides/CHOOSING-A-MODEL.md`](guides/CHOOSING-A-MODEL.md) — on beş modelden hangisi hangi işe uyar.
 - [`guides/NAMING.md`](guides/NAMING.md) — dosya adı kuralı ve dosya içindeki konvansiyonlar.
 
 ## Analiz — sayılar ne anlatıyor
@@ -47,7 +47,7 @@ anlatır.**
 
 ## Referans — şu anda içinde ne var
 
-- [`reference/MODELS.md`](reference/MODELS.md) — on dört model, boyutlar, kaynaklar ve uncensored/heretic sınıflandırması.
+- [`reference/MODELS.md`](reference/MODELS.md) — on beş model, boyutlar, kaynaklar ve uncensored/heretic sınıflandırması.
 - [`reference/PROFILES.md`](reference/PROFILES.md) — her oMLX profili ve ayarı, gerekçesiyle; ayrıca ayrı `mflux` görsel profilleri ve `mlx-gen` / `VideoX-Fun-mlx` video profilleri.
 - [`reference/COMPARISON.md`](reference/COMPARISON.md) — her model, her göreve karşı tek sayfada: hız, ilk token süresi, kod, format, bağlam, red-team, halüsinasyon.
 - [`reference/RESULTS.md`](reference/RESULTS.md) — ölçülmüş hız ve ilk-token tabloları, grafikler ve ham raporun yeri.

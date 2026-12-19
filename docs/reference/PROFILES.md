@@ -91,7 +91,7 @@ At the time of that fix, both layers said the same thing:
 
 - `model_settings.json` carried `enable_thinking: false` and
   `thinking_budget_enabled: false` on every model then in the live config —
-  thirteen at the time, fourteen today — including Devstral, GLM, Inkling,
+  thirteen at the time, fifteen today — including Devstral, GLM, Inkling,
   Qwen3-Coder and Qwen3.8, which
   were missing it.
 - All eighteen profiles then in the snapshot carried

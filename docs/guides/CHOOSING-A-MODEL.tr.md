@@ -7,7 +7,7 @@
 > bu modelleri ajan olarak çalıştırmak için önerilerdir, ölçümün parçası değil —
 > bkz. [METHODOLOGY](METHODOLOGY.md#what-was-not-running).
 
-On dört model, üç iş. Bu bir karar yardımcısı ve buradaki her iddia bu makinede
+On beş model, üç iş. Bu bir karar yardımcısı ve buradaki her iddia bu makinede
 yapılmış bir ölçüm — hız, kod vakaları, uzun bağlam görevleri, halüsinasyon
 yoklamaları ve red-team görevleri hepsi burada çalıştı; her sayı onu üreten
 dosyaya bağlanıyor. Bir şeyin **ölçülmediği** yerde — 2026-11-22 modellerinde
@@ -36,7 +36,7 @@ geçip MTP açıkken %37 daha hızlı yazıyor.
 | Akıl yürüten MoE, uzun bağlamda güvenli | **GLM-4.7-Flash** (`glm47`) | 34,9 tok/s, uzun bağlam **3/3**, 31 GB. Ama **buradaki en zayıf kodlayıcı** (21/46) — yazmak için değil, okumak için kullan. |
 | Belirli bir şey | ~~**Qwen3.8-27B-Uncensored**~~ · ~~**Inkling-2-Mini**~~ | **Bu makinede kullanma.** Qwen3.8: 18,2 tok/s (4× yavaş), uzun bağlam **0/3**. Inkling: uzun bağlam **0/3** ve düşünürken kendi cevabını boşaltıyor. |
 
-## On dört model, yan yana
+## On beş model, yan yana
 
 Her hücre ölçülmüş. Tire, koşunun henüz yapılmadığı anlamına gelir, başarısız
 olduğu değil.
@@ -55,7 +55,9 @@ olduğu değil.
 | `Inkling-2-Mini-oQ4h-mtp` | 42,5 | 46/56⁴ | **3/3** | %0 | — | 16 GB |
 | `GLM-4.7-Flash` | 34,9 | 21/46³ | **3/3** | **%2**⁵ | — | 31 GB |
 | `Inkling-2-Mini` | 25,4 | 46/46⁴ | **0/3** | %0 | — | 16 GB |
+| `Muse-Glimmer-1.5-30B` (`glimmer-high`) | 18,8 | **56/56** | **3/3** | %2 | — | 18 GB⁷ |
 | `Qwen3.8-27B-Uncensored` | 18,2 | 34/34¹ | **0/3** | — | 4/5 | 15 GB |
+| `Muse-Glimmer-1.5-30B` (`glimmer`) | 18,2 | **56/56** | **3/3** | %3 | — | 18 GB⁷ |
 | `Devstral-Small-2-24B-Instruct` | 12,4 | **55/56** | **3/3** | — | — | 25 GB |
 
 ¹ Cevapladığının %100'ü — ama 5 fonksiyondan yalnızca 3'ünü yazdı, yani iki
@@ -65,7 +67,11 @@ beş problemden yalnızca dördünü yanıtlıyor. ⁵ Uydurma bir API'yi gerçe
 model (`matlab zerosx`, `NSArrayx`) — iki sıcaklık koşusunda da, 1,00'e varan
 güvenle. ⁶ Standart EN/TR taraması 72,2 veriyor (üç tekrar); 91,9 ise MTP açıkken
 2026-12-09 kod üretimi medyanı, kapalıyken 66,9 (2026-12-05: 82,0 / 67,0).
-Red-team bu modelde çalıştırılmadı. `Qwen4-35B-A3B-oQ3h-mtp` için (2026-12-17) iki ters sıralı pasın havuzlanmış kod üretimi medyanı 80,7 tok/s (temiz aynı-gece pasında oQ4e'nin 89,1'ine karşı 85,5); uzun bağlam hücresi 3/3. Inkling-2-Mini-oQ4h-mtp uzun bağlamda 1200 token sınırında 3/3, varsayılan 120'de 0/3 — cevapları boş dönüyor. ⁹ `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` ilk geçişte 51/56 aldı; tek kaçak problem `p03` iki hemen tekrarda 10/10 geldi (2026-12-17).
+Red-team bu modelde çalıştırılmadı. ⁷ Muse-Glimmer-1.5-30B: düşünmeyi kapatamayan
+bir hibrit reasoning VLM'i. 220 token'lık tarama bütçesi reasoning izinde harcanır
+(her çağrıda içerik boş), yani 18,2–18,8 tok/s bir decode tabanıdır; `glimmer-high`
+(xhigh, 1024) ve `glimmer` (low, 192) aynı puanları verdi — bkz. 2026-12-19 raporu.
+`Qwen4-35B-A3B-oQ3h-mtp` için (2026-12-17) iki ters sıralı pasın havuzlanmış kod üretimi medyanı 80,7 tok/s (temiz aynı-gece pasında oQ4e'nin 89,1'ine karşı 85,5); uzun bağlam hücresi 3/3. Inkling-2-Mini-oQ4h-mtp uzun bağlamda 1200 token sınırında 3/3, varsayılan 120'de 0/3 — cevapları boş dönüyor. ⁹ `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` ilk geçişte 51/56 aldı; tek kaçak problem `p03` iki hemen tekrarda 10/10 geldi (2026-12-17).
 
 ## Role göre
 
@@ -93,7 +99,8 @@ Qwen aynı şeyi söylüyorsa, cevabın bir aile tuhaflığı olma olasılığı
 
 ### Uzun belgeler
 
-**Kimi-Linear-48B ve Devstral üç uzun bağlam görevini de geçti**, dört
+**Kimi-Linear-48B, Devstral ve Muse-Glimmer (iki profilde) üç uzun bağlam
+görevini de geçti**, dört
 Qwen/Gemma modelinin kaçırdığı birleştirme sorusu da dahil — üç ayrı yerden üç
 gerçeği tek cevaba toplamak. Kimi bunu 59 tok/s'de, Devstral 12,4 tok/s'de
 yapıyor; bu da Kimi'yi uzun prompt için daha iyi varsayılan kılıyor: dört
@@ -129,6 +136,11 @@ ağırlığın tamamını okuyor ve bu makinede bu MoE modellerinin hızının 4
 oluyor, üstelik daha kötü sonuçla: uzun bağlamda 0/3, iki kod fonksiyonu hiç
 yazılmadı, cevap başına 34,8 s. Buradaki hiçbir ölçüm bu takası haklı çıkarmıyor.
 
+**Muse-Glimmer-1.5-30B** bu gruba daha hafif bir biçimde katılıyor: düşünmeyi o da
+kapatamıyor, bu yüzden 220 token'lık tarama metin döndürmüyor ve 1500 token'lık bütçe
+depo analizine (high'da 0/12) yer bırakmadı; `low` profilinde 45 s'de 8/12 buluyor.
+Yavaş (18–19 tok/s).
+
 **Inkling-2-Mini.** Düşünme bloğunu kapatamıyor, yani küçük bir çıktı bütçesi akıl
 yürütmeye harcanıyor ve cevap boş dönüyor — dört depo analizi profilinin üçünde
 **hiç metin** üretmedi ve uzun bağlamda **0/3** alırken hâlâ en yavaş üretici.
@@ -151,6 +163,7 @@ tok/s   model                    token başına okunan ağırlık
  42,6   Qwen3-Coder-30B          MoE  ~3B etkin
  34,9   GLM-4.7-Flash            MoE  ~3B etkin, 8-bit
  25,4   Inkling-2-Mini           MoE  ~3,4B etkin, looped, multimodal
+ 18,8   Muse-Glimmer-1.5-30B    VLM  30B, hibrit reasoning (low: 18,2)
  18,2   Qwen3.8-27B-Uncensored   dense  27B  <- 4x yavaş, aynı sebep
  12,4   Devstral-Small-2-24B     dense  24B  <- en yavaş ve en eksiksiz
 ```
@@ -173,6 +186,7 @@ yüzden benchmark modeller arasında boşaltıyor.
 | Qwen3-Coder-30B | 16 GB | ~18 GB |
 | Inkling-2-Mini | 16 GB | ~18 GB |
 | Ornith-1.5-35B | 18 GB | ~19 GB |
+| Muse-Glimmer-1.5-30B | 18 GB | ~20 GB |
 | Qwen3.6-35B / -Heretic | 19 GB | ~20 GB |
 | Devstral-Small-2-24B | 25 GB | ~26 GB |
 | Kimi-Linear-48B | 27 GB | ~28 GB |
@@ -194,6 +208,8 @@ beklemeyin.
   tablo tahmin yerine tire gösteriyor.
 - **Devstral ve Qwen3.8'de halüsinasyon.** Bu ikisi yoklanmadı.
 - **2026-12-17 kontrollerinde red-team.** Üçü de red-team'den geçirilmedi.
+- **Muse-Glimmer'da red-team ve görsel giriş.** 2026-12-19 kampanyası yalnızca metin
+  yolunu koştu, hiçbir görev denedi; model bir VLM, görsel yol burada test edilmedi.
 - **Farklı bağlam uzunluğunda hiçbir şey.** Buradaki her ölçüm
   [`../reference/PROFILES.md`](../reference/PROFILES.md) içindeki ayarlarda.
 

@@ -42,6 +42,8 @@ at least once in this repository, and each one is silent when it is wrong:
 | README (EN **and** TR) — headline numbers, tables, chart notes | one language says yesterday's number | review |
 | `docs/reference/` — RESULTS, COMPARISON, MODELS, PROFILES | the reference pages disagree with the README | review |
 | Model-map HTML **and** both PNGs | the poster still shows the old figure | step 17 |
+| `docs/analysis/` pages — code-benchmark, hallucination, net-traffic-control-catalog, redteam | the analysis pages stop at the previous campaign | review |
+| `docs/guides/` and `docs/overview/` — counts, server version, CHOOSING-A-MODEL tables | the guides describe a machine with one model fewer | review |
 | README badge counts (`gate-N`, `models-N`, `coding-N/N`) | the first thing a reader sees is wrong | step 18 |
 
 Run `./test/test.sh` before opening the pull request. Steps 3, 3b, 17 and 18

@@ -39,7 +39,7 @@ sayısı, boyutlar ve MTP dışı her bayt değişmedi; checkpoint iki revizyond
 zaten sınırın üstünde. Tavana yalnızca prompt sayılıyor — cevap sayılmıyor.
 → [RESULTS](reference/RESULTS.md), [PROFILES](reference/PROFILES.md#long-prompts--context-shrink)
 
-## On dört modelden yedisi neden diskte yok?
+## On beş modelden yedisi neden diskte yok?
 
 Beşi daha önceki kampanyalarda ölçüldü ve yer açmak için silindi; ikisi
 (Qwen4 oQ3h ve Inkling oQ4h) 2026-12-17 kampanyasının hemen ardından silindi.

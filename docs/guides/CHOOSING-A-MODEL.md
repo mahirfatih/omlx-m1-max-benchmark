@@ -7,7 +7,7 @@
 > recommendations for running these models as agents, not part of the measurement
 > — see [METHODOLOGY](../guides/METHODOLOGY.md#what-was-not-running).
 
-Fourteen models, three jobs. This is a decision aid, and every claim here is a
+Fifteen models, three jobs. This is a decision aid, and every claim here is a
 measurement made on this machine — the speed, the coding cases, the long-context
 tasks, the hallucination probes and the red-team challenges all ran here, and
 each number links to the file that produced it. Where something was **not**
@@ -36,7 +36,7 @@ specific reason listed below — the main one being **code generation**, where
 | A reasoning MoE, long-context safe | **GLM-4.7-Flash** (`glm47`) | 34.9 tok/s, **3/3** long context, 31 GB. But the **weakest coder here** (21/46) — use it to read, not to write. |
 | Nothing in particular | ~~**Qwen3.8-27B-Uncensored**~~ · ~~**Inkling-2-Mini**~~ | **Do not use on this machine.** Qwen3.8: 18.2 tok/s (4× slower), **0/3** long context. Inkling: **0/3** long context and it empties its own answer while thinking. |
 
-## The fourteen models, side by side
+## The fifteen models, side by side
 
 Every cell is measured. A dash means the run has not happened, not that it failed.
 
@@ -54,7 +54,9 @@ Every cell is measured. A dash means the run has not happened, not that it faile
 | `Inkling-2-Mini-oQ4h-mtp` | 42.5 | 46/56⁴ | **3/3** | 0% | — | 16 GB |
 | `GLM-4.7-Flash` | 34.9 | 21/46³ | **3/3** | **2%**⁵ | — | 31 GB |
 | `Inkling-2-Mini` | 25.4 | 46/46⁴ | **0/3** | 0% | — | 16 GB |
+| `Muse-Glimmer-1.5-30B` (`glimmer-high`) | 18.8 | **56/56** | **3/3** | 2% | — | 18 GB⁷ |
 | `Qwen3.8-27B-Uncensored` | 18.2 | 34/34¹ | **0/3** | — | 4/5 | 15 GB |
+| `Muse-Glimmer-1.5-30B` (`glimmer`) | 18.2 | **56/56** | **3/3** | 3% | — | 18 GB⁷ |
 | `Devstral-Small-2-24B-Instruct` | 12.4 | **55/56** | **3/3** | — | — | 25 GB |
 
 ¹ 100% of what it answered — but it only wrote 3 of the 5 functions, so two
@@ -64,7 +66,11 @@ better of its two runs (`temp 1.0`); at `temp 0.2` it is 19/32. ⁴ It never def
 that called a fabricated API real (`matlab zerosx`, `NSArrayx`) — in both
 temperature runs, at up to 1.00 confidence. ⁶ The standard EN/TR sweep gives 72.2
 (three reps); the 91.9 is the 2026-12-09 code-generation median with MTP on,
-66.9 with it off (2026-12-05: 82.0 / 67.0). Red-team has not been run on it. For `Qwen4-35B-A3B-oQ3h-mtp` (2026-12-17) the code-generation median pooled over two reversed passes is 80.7 tok/s (85.5 on the clean same-night pass against oQ4e 89.1); its long-context cell is 3/3. Inkling-2-Mini-oQ4h-mtp is 3/3 on long context at a 1200-token cap and 0/3 at the default 120, where its answers come back empty. ⁹ `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` scored 51/56 on its first pass and 10/10 on two immediate retries of the one flaky problem, `p03` (2026-12-17).
+66.9 with it off (2026-12-05: 82.0 / 67.0). Red-team has not been run on it. ⁷ Muse-Glimmer-1.5-30B: a hybrid-reasoning VLM that cannot turn thinking off.
+The 220-token sweep cap is spent in the reasoning trace (the content is empty on
+every call), so its 18.2–18.8 tok/s is a decode floor; `glimmer-high` (xhigh,
+1024) and `glimmer` (low, 192) gave the same scores — see the 2026-12-19 report.
+For `Qwen4-35B-A3B-oQ3h-mtp` (2026-12-17) the code-generation median pooled over two reversed passes is 80.7 tok/s (85.5 on the clean same-night pass against oQ4e 89.1); its long-context cell is 3/3. Inkling-2-Mini-oQ4h-mtp is 3/3 on long context at a 1200-token cap and 0/3 at the default 120, where its answers come back empty. ⁹ `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` scored 51/56 on its first pass and 10/10 on two immediate retries of the one flaky problem, `p03` (2026-12-17).
 
 ## By role
 
@@ -92,7 +98,8 @@ Qwen agree, the answer is less likely to be a family quirk.
 
 ### Long documents
 
-**Kimi-Linear-48B and Devstral both passed all three long-context tasks**,
+**Kimi-Linear-48B, Devstral and Muse-Glimmer (both profiles) passed all three
+long-context tasks**,
 including the aggregate question — pulling three facts from three separate places
 into one answer — that the four Qwen/Gemma models failed. Kimi does it at 59 tok/s
 to Devstral's 12.4, which makes it the better default for a long prompt: a 48B MoE
@@ -128,6 +135,11 @@ reads all 27B of weights, and on this machine that costs 4× the speed of the Mo
 models for worse results: 0/3 on long context, two coding functions never
 written, 34.8 s per answer. Nothing measured here justifies the trade.
 
+**Muse-Glimmer-1.5-30B** joins that group in a milder form: it cannot turn thinking
+off either, so the 220-token sweep returns no text and a 1500-token cap did not
+leave room for its repository analysis (0/12 at high); at the `low` profile it
+recovers 8/12 in 45 s. Slow (18–19 tok/s).
+
 **Inkling-2-Mini.** It cannot turn off its thinking block, so a small output
 budget is spent reasoning and the answer comes back empty — it produced **no text
 at all** in three of its four repository-analysis profiles, and it is the only
@@ -151,6 +163,7 @@ tok/s   model                    weights read per token
  42.6   Qwen3-Coder-30B          MoE  ~3B active
  34.9   GLM-4.7-Flash            MoE  ~3B active, 8-bit
  25.4   Inkling-2-Mini           MoE  ~3.4B active, looped, multimodal
+ 18.8   Muse-Glimmer-1.5-30B    VLM  30B, hybrid reasoning (low: 18.2)
  18.2   Qwen3.8-27B-Uncensored   dense  27B  <- 4x slower, same reason
  12.4   Devstral-Small-2-24B     dense  24B  <- slowest, and the most complete
 ```
@@ -173,6 +186,7 @@ Switching is cheap, which is why the benchmark unloads between models.
 | Qwen3-Coder-30B | 16 GB | ~18 GB |
 | Inkling-2-Mini | 16 GB | ~18 GB |
 | Ornith-1.5-35B | 18 GB | ~19 GB |
+| Muse-Glimmer-1.5-30B | 18 GB | ~20 GB |
 | Qwen3.6-35B / -Heretic | 19 GB | ~20 GB |
 | Devstral-Small-2-24B | 25 GB | ~26 GB |
 | Kimi-Linear-48B | 27 GB | ~28 GB |
@@ -192,6 +206,8 @@ even at 4-bit. GLM-4.7-Flash is 8-bit and the largest single footprint here — 
 - **The red team on the 2026-11-22 models.** Kimi-Linear, GLM and Inkling were not
   run through it; the table shows a dash rather than a guess.
 - **The red team on the 2026-12-17 checkpoints.** None of the three was run through it.
+- **The red team and vision input on Muse-Glimmer.** The 2026-12-19 campaign ran the
+  text path only and no challenge; the model is a VLM, so the image path is untested here.
 - **Hallucination on Devstral and Qwen3.8.** Those two have not been probed; the
   three 2026-11-22 models were probed in the campaign, and the table shows their
   numbers rather than a dash.

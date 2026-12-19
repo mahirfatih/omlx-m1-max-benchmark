@@ -40,7 +40,7 @@ is already over the line. Only the prompt counts towards the ceiling — the rep
 does not.
 → [RESULTS](reference/RESULTS.md), [PROFILES](reference/PROFILES.md#long-prompts--context-shrink)
 
-## Why are seven of the fourteen models not on disk?
+## Why are seven of the fifteen models not on disk?
 
 Five were measured in earlier campaigns and deleted to free space, and two more
 (Qwen4 oQ3h and Inkling oQ4h) right after their 2026-12-17 campaign. The numbers,

@@ -86,6 +86,23 @@ Three more models, each under `temp 0.2` and `temp 1.0` (eight profiles). Same
 Full per-probe record:
 [`../../reference/hallucination-records-2026-11-22.md`](../../reference/hallucination-records-2026-11-22.md).
 
+## The 2026-12-19 campaign — Muse-Glimmer-1.5-30B-MLX-4bit
+
+One checkpoint, both reasoning profiles, same corpus and caps raised to 1024
+(`glimmer`) and 1500 (`glimmer-high`) so the answer had room to start:
+
+| Model | Answered | Accuracy | Hallucination | False alarm | Brier | Overconfident + wrong |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Muse-Glimmer-1.5-30B` (`glimmer`) | 204/204 | 98% (201/204) | 3% (3/102) | 0% (0/102) | 0.010 | 0 |
+| `Muse-Glimmer-1.5-30B` (`glimmer-high`) | 204/204 | 99% (202/204) | 2% (2/102) | 0% (0/102) | 0.011 | 2 |
+
+Both profiles called the same two fabricated twins real — `= Titlex` (asciidoc)
+and `## headingx` (markdown) — at 0.45 confidence at `low` and 0.97 at `high`
+(the two overconfident-wrong of that run); `low` also called `dox` (smalltalk)
+real at 0.55. No real API was called fake. Raw:
+[`../../reference/2026-12-19/halluc-low.json`](../../reference/2026-12-19/halluc-low.json) and
+[`halluc-high.json`](../../reference/2026-12-19/halluc-high.json).
+
 ## The 2026-12-17 campaign
 
 Four checkpoints, same 102-language corpus, 204 probes each, under their

@@ -9,7 +9,7 @@ either protocol can use it as a drop-in backend.
 - Website: <https://omlx.ai>
 - Source: <https://github.com/jundot/omlx>
 - Licence: Apache 2.0 · Apple Silicon · macOS 15+
-- This benchmark used **oMLX 0.8.5** for the 2026-12-05 and 2026-12-09 campaigns and **0.8.6rc2** for the 2026-12-16 recheck and the 2026-12-17 campaign (0.8.2 for 2026-11-22, 0.7.3 for 2026-11-11).
+- This benchmark used **oMLX 0.8.5** for the 2026-12-05 and 2026-12-09 campaigns, **0.8.6rc2** for the 2026-12-16 recheck and the 2026-12-17 campaign, and **0.8.7** for the 2026-12-19 Muse-Glimmer campaign (0.8.2 for 2026-11-22, 0.7.3 for 2026-11-11).
 
 ## Why oMLX, and not Ollama or LM Studio
 
@@ -40,7 +40,7 @@ Three properties of the setup shape the results:
   This is the single biggest reason the 35B MoE models beat the 27B *dense*
   model: the MoE activates only ~3B parameters per token, while the dense model
   reads all 27B weights per token.
-- **Mixture-of-Experts.** Twelve of the fourteen models are MoE: the total parameter
+- **Mixture-of-Experts.** Twelve of the fifteen models are MoE: the total parameter
   count is large but the **active** count per token is small (~3–4B). Throughput
   tracks the active count and the bandwidth, not the total count.
 - **Stable sampling.** All runs use `temperature 0.2`, `top_p 0.95`,

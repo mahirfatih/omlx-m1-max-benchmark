@@ -31,10 +31,27 @@ row per base/hot pair).
 | `GLM-4.7-Flash` (`glm47-hot`) | 12/12 | 5/10 | ❌ | 3/12 | 1/12 | **21/46** |
 | `Inkling-2-Mini` (`inkling`, all variants) | 12/12 | 10/10 | ❌ | 12/12 | 12/12 | **46/46** |
 
+## The 2026-12-19 campaign — Muse-Glimmer-1.5-30B-MLX-4bit (oMLX 0.8.7)
+
+A hybrid-reasoning VLM that cannot turn thinking off; the cap was raised so the
+answer could start (2048 tokens at `glimmer`, 4096 at `glimmer-high`).
+
+| Model (profile) | p01 two-sum | p02 LIS | p03 median | p04 intervals | p05 word-break | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: | ---: |
+| `Muse-Glimmer-1.5-30B` (`glimmer`, low) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
+| `Muse-Glimmer-1.5-30B` (`glimmer-high`, xhigh) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
+
+Both profiles pass all 56 cases; the high profile costs 2.3–3.8× the time per
+problem (9.9–23.4 s against 32.5–88.5 s). Raw:
+[`../../reference/2026-12-19/code-low.json`](../../reference/2026-12-19/code-low.json) and
+[`code-high.json`](../../reference/2026-12-19/code-high.json).
+
 ## What the numbers mean
 
 - **Four of six models were perfect.** The three general Qwen3.6/Ornith models and
   gemma-4 solved all 56 cases. On this corpus, "can it code" does not separate them.
+  The 2026-12-17 and 2026-12-19 checkpoints raised the count of perfect runs
+  further (Qwen4 oQ3h, Qwen4 oQ4e and Muse-Glimmer both profiles among them).
 - **The failures are load failures, not wrong answers.** A ❌ is a problem whose
   code never ran: the module failed to import, so no case could be attempted and
   the total drops (46, 34). The harness reports this as an error, not as a

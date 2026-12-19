@@ -7,17 +7,19 @@ Benchmark'ın tek sayfası ve sayıları okumak için gereken arka plan.
 
 ## Tek paragraflık hâli
 
-On dört yerel LLM — yedi 4-bit MLX build'i, iki 8-bit ve beş oQ karışık
+On beş yerel LLM — sekiz 4-bit MLX build'i, iki 8-bit ve beş oQ karışık
 hassasiyette — [oMLX](https://omlx.ai) **0.8.5** (2026-11-22 kampanyası için 0.8.2,
 2026-11-11 için 0.7.3) ile ve 2026-12-16'da **0.8.6rc2** üzerinde yeniden
-denetlendi (2026-12-17 kampanyası da rc2 üzerinde koştu). **Apple M1 Max**, **64 GB**
-birleşik bellek ve **macOS 27.2.1** (2026-12-17 kampanyası için 27.3) üzerinde
+denetlendi (2026-12-17 kampanyası da rc2 üzerinde koştu; 2026-12-19 Muse-Glimmer
+kampanyası **0.8.7** üzerinde). **Apple M1 Max**, **64 GB**
+birleşik bellek ve **macOS 27.2.1** (2026-12-17 ve 2026-12-19 kampanyaları için 27.3) üzerinde
 servis edildi. Her model boşaltıldı, istek üzerine yüklendi ve ısındırıldı;
 sonra aynı İngilizce ve Türkçe prompt iki kez soruldu. Hız `completion_tokens /
 geçen süre` olarak hesaplandı. Standart taramada en hızlı model **Qwen3.6-35B-A3B** idi (**73,4 tok/s** ortalama);
 **Qwen4-35B-A3B-oQ4e-mtp** kodu daha da hızlı yazıyor (**91,9 tok/s**, MTP açık,
 2026-12-09'da yeniden ölçüldü), en yavaşı **Devstral-Small-2**
-(**12,4 tok/s**). Tüm sayılar [`../reference/RESULTS.md`](../reference/RESULTS.md)
+(**12,4 tok/s**). Muse-Glimmer-1.5-30B (2026-12-19) aynı yavaş bantta: **18,2–18,8 tok/s**
+ve 220 token'lık taraması cevap yerine reasoning izinde harcanıyor. Tüm sayılar [`../reference/RESULTS.md`](../reference/RESULTS.md)
 içinde.
 
 ## Bu neden var

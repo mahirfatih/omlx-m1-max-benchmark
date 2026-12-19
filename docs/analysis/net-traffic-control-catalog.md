@@ -100,6 +100,24 @@ Raw runs: [`../../reference/2026-12-17/repo-analysis-qwen4-oq3h.json`](../../ref
 and [`../../reference/2026-12-17/repo-analysis-inkling-oq4h.json`](../../reference/2026-12-17/repo-analysis-inkling-oq4h.json);
 the 2026-12-05 run is [`../../reference/repo-analysis-2026-12-05-qwen4-mtp.json`](../../reference/repo-analysis-2026-12-05-qwen4-mtp.json).
 
+## Results — 2026-12-19
+
+One checkpoint, both reasoning profiles at oMLX 0.8.7, the same digest and task:
+
+| Model (profile) | Answer (s) | Tokens | tok/s | Facts recovered | Score |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `Muse-Glimmer-1.5-30B` (`glimmer`, 1500 cap) | 45.3 | 614 | 13.5 | 8/12 | **67%** |
+| `Muse-Glimmer-1.5-30B` (`glimmer-high`, 1500 cap) | 98.4 | 1500 | 15.2 | 0/12 | **0%** |
+
+`glimmer` misses `6731` (it writes the count as "6,731"), `manifest`, `CC0`
+and `domain`. `glimmer-high` spends the whole 1500-token cap in the reasoning
+trace and returns an empty answer — that is the cap, not a recall failure (a
+4096-cap trial reached 3232 tokens and answered). A reasoning model needs
+`max_tokens` to cover both.
+
+Raw runs: [`../../reference/2026-12-19/repo-low.json`](../../reference/2026-12-19/repo-low.json)
+and [`repo-high.json`](../../reference/2026-12-19/repo-high.json).
+
 ## Reading the 2026-11-11 and 2026-11-22 results
 
 **The fastest answer was not the best one.** Ornith-1.5 wrote 366 tokens in
