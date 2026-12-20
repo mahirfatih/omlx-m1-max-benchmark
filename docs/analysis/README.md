@@ -17,8 +17,9 @@ The ranking (73 → 12 tok/s) tracks two properties, not model "size":
    only ~3–4B parameters to produce a token. Qwen3.8-27B and Devstral-Small-2 are
    **dense** — they read all 27B/24B — and are last by a wide margin;
    Muse-Glimmer-1.5-30B is a hybrid-reasoning VLM that runs at the same slow pace.
-   (The sweep shows 73 → 12 tok/s for the other fourteen; Muse-Glimmer's 18.2–18.8
-   is a decode floor, because its 220-token cap is spent thinking.)
+   (The sweep runs 73 → 12 tok/s across the MoE and dense models; Muse-Glimmer's
+   18.2–18.8 sits in the same slow band — its 220-token cap is spent thinking, so
+   the number is a decode floor, not an answer rate.)
 2. **Memory bandwidth per byte read.** On a bandwidth-bound machine, decode speed
    is roughly `bandwidth / bytes-read-per-token`. A 4-bit MoE that touches only
    its active experts lands in the tens of tokens per second.
