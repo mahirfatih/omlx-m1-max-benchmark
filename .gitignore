@@ -24,3 +24,6 @@ secrets.json
 # Machine-specific
 *.log
 .wrongstack
+
+# Security scan reports (alnur/polycheck git hooks)
+reports/
