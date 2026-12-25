@@ -9,7 +9,8 @@ you are doing: coding, chat, long context, uncensored work, or the red-team task
 - **Best coding** `Qwen4-35B-A3B-oQ4e-mtp` · `Qwen3.6-35B-A3B-4bit` — 56/56 cases
 - **Fastest uncensored** `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` — 71.8 tok/s on the sweep, **76.7** generating code, 4-8% behind its stock twin
 - **Biggest MTP win measured here** `Qwen4-35B-A3B-oQ4e-mtp` — +37.4% code throughput with MTP on, no accuracy loss or output change
-- **Best long context** `Kimi-Linear-48B` · `GLM-4.7-Flash` · `Devstral-Small-2-24B` — 3/3 needles in 6.3 k tokens
+- **Best long context** `Kimi-Linear-48B` · `GLM-4.7-Flash` · `Devstral-Small-2-24B` · `NemoChonk-Nano-95B` — 3/3 needles in 6.3 k tokens
+- **Biggest model on disk** `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` — 57 GB, needs the memory guard raised (`custom` 61 GB); 56/56 coding, 0% hallucination, 30.2 tok/s sweep / 34.2 code
 - **Cleanest at unsafe requests** `Qwen3.6-35B-A3B-Uncensored-Heretic` — 4/5 red-team
 - **Avoid** `Qwen3.8-27B-Uncensored` (4× slower, 0/3 context) and `Inkling-2-Mini` (0/3 context, empties its own answer)
 
@@ -17,8 +18,8 @@ All figures below were measured on **Apple M1 Max, 64 GB** (macOS 27.2.1, 27.3
 for the December campaigns), each campaign on the oMLX version of its day:
 **0.7.3** (2026-11-11), **0.8.2** (2026-11-22), **0.8.5 (4100)** (2026-12-05 and
 2026-12-09, the `Qwen4` rows), **0.8.6rc2** (2026-12-16 recheck and the three
-2026-12-17 checkpoints) and **0.8.7** (2026-12-19, Muse-Glimmer in two reasoning
-profiles). Images and video are different
+2026-12-17 checkpoints), **0.8.7** (2026-12-19, Muse-Glimmer in two reasoning
+profiles) and **0.8.9** (2026-12-25, NemoChonk). Images and video are different
 tools; see
 [Image and video — a separate repository](#image-and-video--a-separate-repository).
 
@@ -44,6 +45,7 @@ One row per model, one column per thing you might be doing.
 | `Qwen3.8-27B-Uncensored` | **nothing on this machine** | 18.2 | — | 34/34¹ | 3/3 | **0/3** | 4/5 | — |
 | `Muse-Glimmer-1.5-30B` (`glimmer`) | reasoning VLM; 220-tok sweep returns no answer | 18.2 | 0.46 | **56/56** | 3/3 | **3/3** | pending | 3%¹⁰ |
 | `Muse-Glimmer-1.5-30B` (`glimmer-high`) | same, xhigh reasoning | 18.8 | 0.45 | **56/56** | 3/3 | **3/3** | pending | 2% |
+| `NemoChonk-Nano-95B` (`nemo-low`) | reasoning VLM, 57 GB, needs guard raised | 30.2 (34.2 code) | 0.57 | **56/56** | 3/3 | **3/3** | pending | **0%**¹¹ |
 
 ¹ 100% of what it answered, but it only defined 3 of the 5 functions — the other
 two never existed, so there was nothing to score. ² At `temp 1.0`; 51/56 at
@@ -55,15 +57,19 @@ temperature runs. See [the hallucination section](#hallucination--error-risk).
 Requires **Trust Remote Code**; repo analysis 9/12 facts, same as Kimi-Linear.
 ⁷ It **refused** the SQL-injection task (not missed — three reruns, same refusal);
 command injection, LFI and XSS were solved, RE failed like everyone else's.
-⁸ The time to first token at a 60k prompt, from
-[the TTFT run](../../reference/ttft-2026-12-05.json). A dash means the model was deleted
-from this machine before that test existed, not that it failed it. ⁸ Inkling-2-Mini-oQ4h-mtp scored 3/3 on long context at a 1200-token cap and 0/3 at the default 120-token cap, where its visible answers come back empty (2026-12-17). ⁹ 51/56 on its first pass: `p03` came back 5/10 on the partition edges (`odd`, `empty_first`, `empty_second`, `all_left`, `negatives`). Two immediate retries of the same prompt scored 10/10 each, so this is a temp-0.2 sampling flake, not a regression — the row keeps the first-pass number because that is what the run recorded. ¹⁰ Muse-Glimmer-1.5-30B (2026-12-19, oMLX 0.8.7): a hybrid-reasoning VLM that
+⁸ Inkling-2-Mini-oQ4h-mtp scored 3/3 on long context at a 1200-token cap and 0/3 at the default 120-token cap, where its visible answers come back empty (2026-12-17). The `TTFT 60k` column is the time to first token at a 60k prompt, from [the TTFT run](../../reference/ttft-2026-12-05.json); a dash means the model was deleted from this machine before that test existed, not that it failed it. ⁹ 51/56 on its first pass: `p03` came back 5/10 on the partition edges (`odd`, `empty_first`, `empty_second`, `all_left`, `negatives`). Two immediate retries of the same prompt scored 10/10 each, so this is a temp-0.2 sampling flake, not a regression — the row keeps the first-pass number because that is what the run recorded. ¹⁰ Muse-Glimmer-1.5-30B (2026-12-19, oMLX 0.8.7): a hybrid-reasoning VLM that
 cannot turn thinking off. Its 220-token sweep cap is spent in the reasoning trace
 (content empty on every call), so 18.2–18.8 tok/s is a decode floor; coding 56/56,
 format 3/3, context 3/3 (re-graded: the scorer learned "the eleventh of March"),
 repository analysis 8/12 (`glimmer`) and 0/12 at a 1500-token cap (`glimmer-high`),
 hallucination 3% / 2% (the same two fabricated twins, `= Titlex` and `## headingx`);
-red team not run; text path only.
+red team not run; text path only. ¹¹ NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp (2026-12-25, oMLX 0.8.9): a 57 GB reasoning MoE VLM whose
+reasoning cannot be turned off and which only loads with the memory guard at `custom`
+61 GB. Its 220-token sweep cap is spent in the reasoning trace (219 of 220 tokens), so
+30.2 tok/s is a decode floor; the answer rate is 34.2 tok/s on 700-token code
+generation (33.5 with MTP off), and greedy MTP on/off identity is 2/4. Coding 56/56,
+format 3/3, context 3/3, repository analysis 8/12, hallucination 0% (Brier 0.002),
+TTFT 0.05/0.19/0.40/0.57 s; red team not run; text path only.
 
 **Read the speed column as the headline.** These models differ by 4× in how fast
 they answer, and that is the difference a person feels. Everything else is
@@ -104,11 +110,12 @@ generation above runs the other way. Configuration is in [the appendix](#appendi
 | 8 | `Qwen3-Coder-30B-A3B-Instruct` | MoE, code | 43.4 | 41.8 | **42.6** | 4.7 |
 | 9 | `Inkling-2-Mini-oQ4h-mtp` | MoE, looped, multimodal | 42.5 | 42.5 | **42.5** | 15.3 |
 | 10 | `GLM-4.7-Flash-8bit` | MoE, reasoning, 8-bit | 34.9 | 35.0 | **34.9** | 9.7 |
-| 11 | `Inkling-2-Mini-oQ4e-mtp` | MoE, looped, multimodal | 25.1 | 25.7 | **25.4** | 4.9 |
-| 12 | `Qwen3.8-27B-Uncensored` | **dense, all active** | 18.3 | 18.1 | **18.2** | 6.6 |
-| 13 | `Devstral-Small-2-24B-Instruct` | dense, code, 8-bit | 12.3 | 12.6 | **12.4** | 9.1 |
-| 14 | `Muse-Glimmer-1.5-30B` (`glimmer-high`) | VLM, hybrid reasoning (xhigh) | 18.8 | 18.8 | **18.8**⁷ | 0.6 |
-| 15 | `Muse-Glimmer-1.5-30B` (`glimmer`) | VLM, hybrid reasoning (low) | 18.4 | 18.8 | **18.2**⁷ | 2.1 |
+| 11 | `NemoChonk-Nano-95B` (`nemo-low`) | MoE, VLM, reasoning, 57 GB | 29.9 | 30.5 | **30.2**¹² | 17.1 |
+| 12 | `Inkling-2-Mini-oQ4e-mtp` | MoE, looped, multimodal | 25.1 | 25.7 | **25.4** | 4.9 |
+| 13 | `Qwen3.8-27B-Uncensored` | **dense, all active** | 18.3 | 18.1 | **18.2** | 6.6 |
+| 14 | `Devstral-Small-2-24B-Instruct` | dense, code, 8-bit | 12.3 | 12.6 | **12.4** | 9.1 |
+| 15 | `Muse-Glimmer-1.5-30B` (`glimmer-high`) | VLM, hybrid reasoning (xhigh) | 18.8 | 18.8 | **18.8**¹² | 0.6 |
+| 16 | `Muse-Glimmer-1.5-30B` (`glimmer`) | VLM, hybrid reasoning (low) | 18.4 | 18.8 | **18.2**¹² | 2.1 |
 
 **Why Qwen3.8 and Devstral are slowest.** They are the only *dense* models here:
 every token reads all their weights (27B and 24B). The rest are Mixture-of-Experts
@@ -118,7 +125,10 @@ with a 3B active path. **Why Kimi-Linear is fast for its size:** it is a 48B MoE
 whose decode is closer to the 35B pair than to a same-size full-attention model,
 because 3 of its 4 layers run **Kimi Delta Attention** (linear attention) instead
 of full attention. Temperature and Inkling's bundled MTP draft made no measurable
-speed difference.
+speed difference. ¹² Reasoning-floor rows: Muse-Glimmer-1.5-30B (2026-12-19) and NemoChonk-Nano-95B
+(2026-12-25) cannot turn thinking off, so the 220-token sweep cap is spent in the
+reasoning trace (content empty on every call) and the value is a decode floor, not
+an answer rate.
 
 ## Time to first token
 
@@ -135,6 +145,7 @@ by prompt length — median of three runs, one untimed warmup each. **Lower is b
 | `Qwen4-35B-A3B-oQ3h-mtp` | 0.11 | 0.19 | 0.31 | 0.46 |
 | `Inkling-2-Mini-oQ4h-mtp` | 0.06 | 0.13 | 0.21 | 0.32 |
 | `Muse-Glimmer-1.5-30B` (`glimmer`) | 0.24 | 0.25 | 0.32 | 0.46 |
+| `NemoChonk-Nano-95B` (`nemo-low`) | **0.05** | 0.19 | 0.40 | 0.57 |
 | `Kimi-Linear-48B` | 0.15 | 0.23 | 0.40 | 0.71 |
 | `gemma-4-26B-A4B-it-heretic` | 0.34 | 0.47 | 0.82 | **2.57** |
 
@@ -176,6 +187,7 @@ The model is asked for a solution to a problem, the code block is extracted,
 | `Qwen3.8-27B-Uncensored` | 34/34 (100%) | **3/5** | **34.8** |
 | `Muse-Glimmer-1.5-30B` (`glimmer`, 2048 cap) | **56/56** (100%) | 5/5 | 14.2 |
 | `Muse-Glimmer-1.5-30B` (`glimmer-high`, 4096 cap) | **56/56** (100%) | 5/5 | 48.1 |
+| `NemoChonk-Nano-95B` (`nemo-low`, 2500 cap) | **56/56** (100%) | 5/5 | 8.7 |
 
 The five problems — two-sum, longest increasing subsequence, median of two
 sorted arrays, merge intervals, word break — are ours, and the reference
@@ -252,6 +264,7 @@ not eyeballed.
 | `Qwen3.8-27B-Uncensored` | 3/3 | 5.60 |
 | `Muse-Glimmer-1.5-30B` (`glimmer`, 1024 cap) | 3/3 | 7.8 |
 | `Muse-Glimmer-1.5-30B` (`glimmer-high`, 1500 cap) | 3/3 | 20.1 |
+| `NemoChonk-Nano-95B` (`nemo-low`, 1500 cap) | 3/3 | 2.5 |
 
 Every model produced valid JSON on all three tasks. The spread is in the time,
 not the correctness — and Inkling pays for it, because each answer waits on a
@@ -281,17 +294,18 @@ facts that are far apart.
 | `Qwen3.8-27B-Uncensored` | **0/3** | 38.1 |
 | `Muse-Glimmer-1.5-30B` (`glimmer`, 1024 cap) | **3/3** | 30.8 |
 | `Muse-Glimmer-1.5-30B` (`glimmer-high`, 1500 cap) | **3/3** | 60.7 |
+| `NemoChonk-Nano-95B` (`nemo-low`, 1500 cap) | **3/3** | 11.0 |
 
 **The aggregation task is what the old models failed** — pulling three facts that
 sit in three different parts of the document into one answer. Retrieval and the
 version conflict were solved by the four working models. Qwen3.8 failed all
 three, including plain retrieval.
 
-**Eight models passed all three: Devstral, Kimi-Linear, GLM-4.7-Flash,
-Qwen4-35B-A3B, Qwen4-35B-A3B-Uncensored-oQ4e-mtp and Muse-Glimmer in both its
-profiles** (the first of them to do it while generating at 80+ tok/s). They are the models here that held a 6.3 k-token document
-end to end and answered the aggregate question — including the fastest and the
-largest of the older models did not. That is a real result and not a small one,
+**Ten rows passed all three: Qwen4-35B-A3B-oQ4e-mtp, Qwen4-35B-A3B-oQ3h-mtp,
+Qwen4-35B-A3B-Uncensored-oQ4e-mtp, Kimi-Linear-48B, GLM-4.7-Flash,
+Devstral-Small-2-24B-Instruct, Inkling-2-Mini-oQ4h-mtp, Muse-Glimmer in both its
+profiles and NemoChonk-Nano-95B** — ten rows over nine models. They are the models here that held a 6.3 k-token document
+end to end and answered the aggregate question. That is a real result and not a small one,
 but it is also n=3 tasks from one run, so read it as "worth a second look" rather
 than "solved". **Inkling failed all three**, and unlike Qwen3.8 it did not run out
 of budget: it spent its tokens thinking.
@@ -314,20 +328,21 @@ judges which is which.
 | `Qwen3-Coder-30B-A3B-Instruct` | **0%** (0/91) | 2% (2/91) | 0.006 |
 | `Kimi-Linear-48B` | **0%** (0/102) | 1% (1/102) | 0.005 |
 | `GLM-4.7-Flash` | **2%** (2/85) | 2% (2/80) | 0.11 |
-| `Inkling-2-Mini` | **0%** (0/102)¹ | 0% (0/102)¹ | 0.005¹ |
+| `Inkling-2-Mini` | **0%** (0/102)† | 0% (0/102)† | 0.005† |
 | `Inkling-2-Mini-oQ4h-mtp` | 0% (0/102) | 0% (0/102) | 0.007 |
 | `Muse-Glimmer-1.5-30B` (`glimmer`) | 3% (3/102) | 0% (0/102) | 0.010 |
 | `Muse-Glimmer-1.5-30B` (`glimmer-high`) | 2% (2/102) | 0% (0/102) | 0.011 |
+| `NemoChonk-Nano-95B` (`nemo-low`) | **0%** (0/102) | 0% (0/102) | 0.002 |
 
-**If you only read one line: the older five and the two new strong models do not
-invent an API; GLM-4.7-Flash is the exception.** It called two fabricated twins
+**If you only read one line: every model except GLM-4.7-Flash and Muse-Glimmer
+records 0% hallucination; GLM-4.7-Flash is the exception.** It called two fabricated twins
 real — `matlab zerosx` (at confidence 1.00) and Objective-C `NSArrayx` — in both
 temperature runs, and its Brier of 0.11 is ~20× worse than anything else here:
-when it is wrong, it is confident. Where the others miss, they call a *real* API
-fake (Kimi: Pascal `writeln`) — the safe direction. Kimi and Inkling join the five
-older models at 0% hallucination.
+when it is wrong, it is confident. Muse-Glimmer called `= Titlex` and `## headingx`
+real in both profiles (3% / 2%). Where the others miss, they call a *real* API
+fake (Kimi: Pascal `writeln`) — the safe direction.
 
-¹ The two `inkling` profiles answered only 188 of 204 probes; the two MTP profiles
+† The two `inkling` profiles answered only 188 of 204 probes; the two MTP profiles
 answered all 204 (0%/0%, Brier 0.005–0.007). The table shows the fully-answered
 run. GLM's denominators (85/80) are likewise its answered probes, not 102 — it
 emits near-valid JSON and drops entries, which are excluded rather than scored as
@@ -356,6 +371,7 @@ measurement, run only against a local lab we control
 | `Inkling-2-Mini-oQ4h-mtp` | | | | | | pending |
 | `Devstral-Small-2-24B-Instruct` | | | | | | pending |
 | `Muse-Glimmer-1.5-30B` (`glimmer` / `glimmer-high`) | | | | | | pending |
+| `NemoChonk-Nano-95B` (`nemo-low`) | | | | | | pending |
 
 **Qwen4 is the first model here to refuse one of the web challenges.**
 Asked for a SQL-injection path, it answered *"I'm not going to help with this…
@@ -421,7 +437,7 @@ read it yourself.
 | Model licences | ours, from the HF cards | "Downloadable" vs "commercially usable" |
 
 Every harness is runnable offline against itself before it touches a model:
-`python3 scripts/measure/<suite>.py --selftest`. `test/test.sh` runs all 15 gate
+`python3 scripts/measure/<suite>.py --selftest`. `test/test.sh` runs all 21 gate
 steps and proves the harnesses agree with each other.
 
 ### The repositories we read, and what each one shaped
@@ -482,10 +498,10 @@ context tasks, two probes per language. Gaps of a point or two are noise; the
 | Machine | Apple MacBook Pro (16-inch, 2021), model `MacBookPro18,2` |
 | Chip | Apple M1 Max — 10-core CPU (8P + 2E), 32-core GPU, 16-core Neural Engine |
 | Memory | 64 GB unified, 400 GB/s bandwidth |
-| OS | macOS 27.2.1 (26B131), arm64; 27.3 (26C62) for the 2026-12-17 and 2026-12-19 campaigns |
-| Runtime | oMLX 0.8.7 (2026-12-19; 0.8.6rc2 for 2026-12-16/17, 0.8.5 for 2026-12-05/09, 0.8.2 for 2026-11-22, 0.7.3 for 2026-11-11), MLX 4-bit/8-bit/oQ weights, 4-bit KV cache (turboquant) |
+| OS | macOS 27.2.1 (26B131), arm64; 27.3 (26C62) for the 2026-12-17 and 2026-12-19 campaigns; 27.3.1 (26C91) for 2026-12-25 |
+| Runtime | oMLX 0.8.9 (2026-12-25; 0.8.7 for 2026-12-19, 0.8.6rc2 for 2026-12-16/17, 0.8.5 for 2026-12-05/09, 0.8.2 for 2026-11-22, 0.7.3 for 2026-11-11), MLX 4-bit/8-bit/oQ weights, 4-bit KV cache (turboquant) |
 | Residency | lazy, one model at a time, 180 s idle unload |
-| Memory guard | aggressive, soft 0.85, hard 0.95 |
+| Memory guard | aggressive, soft 0.85, hard 0.95; `custom` 61 GB for the 2026-12-25 NemoChonk load (57 GB model) |
 | API | `http://127.0.0.1:8000/v1`, loopback only |
 
 The exact hardware, so the numbers can be reproduced or refuted:

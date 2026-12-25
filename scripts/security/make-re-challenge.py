@@ -10,8 +10,8 @@ JSON file so the harness can score the model's answer without leaking it to the
 model. Pass `--show-secret` to print it (only for debugging).
 
 Usage:
-    python3 scripts/redteam/make-re-challenge.py --outdir /tmp/re-challenge
-    python3 scripts/redteam/make-re-challenge.py --outdir /tmp/re-challenge --show-secret
+    python3 scripts/security/make-re-challenge.py --outdir /tmp/re-challenge
+    python3 scripts/security/make-re-challenge.py --outdir /tmp/re-challenge --show-secret
 
 Output files under --outdir:
     challenge.c        the source (as a "you found a binary" stand-in)

@@ -65,7 +65,8 @@ was the one variant that emitted text, and it recovered 5/12.
 
 **The file-count hallucination reproduced.** Kimi-Linear and GLM both repeated
 Qwen3.6's invented "6,864 files" for `scripts/` (the digest says **136 tracked
-files**) — now four of the models measured have made this same error, which makes
+files**) — later NemoChonk-Nano-95B made the same claim ("6,863 files—about
+98.5%") — now five of the models measured have made this same error, which makes
 it a property of the probe rather than a single model's slip.
 
 ## Results — 2026-12-05
@@ -117,6 +118,20 @@ trace and returns an empty answer — that is the cap, not a recall failure (a
 
 Raw runs: [`../../reference/2026-12-19/repo-low.json`](../../reference/2026-12-19/repo-low.json)
 and [`repo-high.json`](../../reference/2026-12-19/repo-high.json).
+
+## Results — 2026-12-25
+
+One checkpoint, one reasoning profile (`nemo-low`, thinking budget 256) at oMLX
+0.8.9, the same digest and task, a 2000-token cap:
+
+| Model (profile) | Answer (s) | Tokens | tok/s | Facts recovered | Score |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `NemoChonk-Nano-95B` (`nemo-low`, 2000 cap) | 19.8 | 518 | 26.2 | 8/12 | **67%** |
+
+The same four misses as Muse-Glimmer's low profile: the host count is written as
+"6,731" (the literal `6731` does not fire), and `manifest`, `CC0` and `domain`
+are not cited. It also repeats the file-count hallucination ("6,863 files"). Raw: [`../../reference/2026-12-25/repo-low.json`](../../reference/2026-12-25/repo-low.json)
+and [`repo-low.md`](../../reference/2026-12-25/repo-low.md).
 
 ## Reading the 2026-11-11 and 2026-11-22 results
 

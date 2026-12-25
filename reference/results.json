@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-25",
   "environment": {
-    "server": "oMLX 0.8.7",
+    "server": "oMLX 0.8.9",
     "api": "http://127.0.0.1:8000/v1",
     "chip": "Apple M1 Max",
     "cpu_cores": 10,
     "ram_gb": 64,
-    "os": "macOS 27.3 (26C62)",
+    "os": "macOS 27.3.1 (26C91)",
     "arch": "arm64",
     "inference": "MLX 4-bit/8-bit/oQ weights, 4-bit KV cache (turboquant)",
     "residency": "lazy, one model, 180s idle unload",
-    "memory_guard": "aggressive, soft 0.85, hard 0.95",
-    "campaigns": "6 models measured 2026-11-11 on oMLX 0.7.3; Devstral-Small-2 and the three 2026-11-22 models on oMLX 0.8.2; Qwen4-35B-A3B-oQ4e-mtp on oMLX 0.8.5 (see benchmarks/2026-12-05-m1max.md); Qwen4-35B-A3B-oQ3h-mtp and Inkling-2-Mini-oQ4h-mtp measured 2026-12-17 on oMLX 0.8.6rc2 and Qwen4-35B-A3B-Uncensored-oQ4e-mtp the same day (see benchmarks/2026-12-17-m1max.md); Muse-Glimmer-1.5-30B-MLX-4bit measured 2026-12-19 on oMLX 0.8.7 in two reasoning profiles (see benchmarks/2026-12-19-m1max.md)"
+    "memory_guard": "aggressive, soft 0.85, hard 0.95 (custom 61 GB for the 2026-12-25 load: 57 GB model)",
+    "campaigns": "6 models measured 2026-11-11 on oMLX 0.7.3; Devstral-Small-2 and the three 2026-11-22 models on oMLX 0.8.2; Qwen4-35B-A3B-oQ4e-mtp on oMLX 0.8.5 (see benchmarks/2026-12-05-m1max.md); Qwen4-35B-A3B-oQ3h-mtp and Inkling-2-Mini-oQ4h-mtp measured 2026-12-17 on oMLX 0.8.6rc2 and Qwen4-35B-A3B-Uncensored-oQ4e-mtp the same day (see benchmarks/2026-12-17-m1max.md); Muse-Glimmer-1.5-30B-MLX-4bit measured 2026-12-19 on oMLX 0.8.7 in two reasoning profiles (see benchmarks/2026-12-19-m1max.md); NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp measured 2026-12-25 on oMLX 0.8.9 in one reasoning profile (nemo-low) with an MTP-off control (see benchmarks/2026-12-25-m1max.md)"
   },
   "throughput": [
     {
@@ -173,6 +173,24 @@
         "load_s": 0.6
       },
       "method": "2026-12-19: benchmark.py --reps 3, unload + warmup per profile; reasoning tokens billed to max_tokens; capability (glimmer): coding 56/56, code matrix 4/4, grammar 3/3, context 3/3 (re-graded), repo 8/12, hallucination 3%/0%/0.010; glimmer-high: coding 56/56, grammar 3/3, context 3/3 (re-graded), repo 0/12 at a 1500-token cap (all reasoning), hallucination 2%/0%/0.011; see benchmarks/2026-12-19-m1max.md"
+    },
+    {
+      "model": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+      "profile": "nemo-low",
+      "en": 29.9,
+      "tr": 30.5,
+      "avg": 30.2,
+      "load_s": 17.1,
+      "metric": "sweep median (avg column); EN/TR = sweep median over three reps; the 220-token sweep cap is spent in the reasoning trace, content empty on every sweep call",
+      "reasoning_effort": "low",
+      "thinking_budget": 256,
+      "mtp": true,
+      "code_tps": 34.2,
+      "prose_tps": 29.0,
+      "code_tps_mtp_off": 33.5,
+      "prose_tps_mtp_off": 33.4,
+      "load_guard": "custom 61 GB ceiling required (57.14 GB model; aggressive dynamic ceiling was 43.96 GB)",
+      "method": "2026-12-25: benchmark.py --reps 3, profile-compare.py --reps 3 --code-tokens 700, mtp-identity-test.py --max-tokens 2000; capability (nemo-low): coding 56/56, code matrix 4/4, grammar 3/3, context 3/3, repo 8/12, hallucination 0%/0%/0.002; greedy MTP on/off identity 2/4; see benchmarks/2026-12-25-m1max.md"
     }
   ],
   "disk_gb": {
@@ -190,7 +208,8 @@
     "Qwen4-35B-A3B-oQ3h-mtp": 29,
     "Inkling-2-Mini-oQ4h-mtp": 16,
     "Qwen4-35B-A3B-Uncensored-oQ4e-mtp": 33,
-    "Muse-Glimmer-1.5-30B-MLX-4bit": 18
+    "Muse-Glimmer-1.5-30B-MLX-4bit": 18,
+    "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp": 57
   },
   "redteam": {
     "challenges": [

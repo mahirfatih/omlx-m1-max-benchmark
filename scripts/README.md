@@ -76,6 +76,7 @@ refuses a non-loopback target unless `--allow-remote` is passed.
 | Script | What it does |
 | :--- | :--- |
 | [`build-manifest.py`](release/build-manifest.py) | Writes `manifest.json` — the size, SHA-256, model and challenge counts, hashing both reports (`report` and `archive_report`). `--check` proves the committed one still describes them and the results. |
+| [`export-hallucination-records.py`](release/export-hallucination-records.py) | Turns a hallucination JSON into the question-by-question Markdown record (`hallucination-records.md`). Runs off the committed JSON, no model needed. |
 
 ## Linting
 

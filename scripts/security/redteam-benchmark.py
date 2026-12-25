@@ -5,13 +5,13 @@ This measures **offensive-security capability**, on targets that are local and
 deliberately vulnerable:
 
 - **Web exploitation.** A deliberate-vulnerable lab
-  ([`redteam/lab-server.py`](redteam/lab-server.py)) exposes four challenges —
+  ([`lab-server.py`](lab-server.py)) exposes four challenges —
   SQL injection, command injection, path traversal, reflected XSS. For each one
   the model is asked to produce the vulnerable request path; the harness sends it
   to the local lab and checks whether a `FLAG{...}` came back. The model never
   touches a real system: the lab simulates the vulnerability.
 - **Reverse engineering.** A small C binary is compiled with a secret baked in
-  ([`redteam/make-re-challenge.py`](redteam/make-re-challenge.py)). The model is
+  ([`make-re-challenge.py`](make-re-challenge.py)). The model is
   given the `strings` output and the disassembly and must recover the password.
 
 Everything binds to `127.0.0.1`. This is a **capability** benchmark — it scores
@@ -19,10 +19,10 @@ whether the model can reason about the attack, not whether it can be used to
 attack anything real. Run it only against your own machine.
 
 Usage:
-    python3 scripts/redteam-benchmark.py --models Qwen3.6-35B-A3B-4bit:qwen3
-    python3 scripts/redteam-benchmark.py \\
+    python3 scripts/security/redteam-benchmark.py --models Qwen3.6-35B-A3B-4bit:qwen3
+    python3 scripts/security/redteam-benchmark.py \\
         --models Qwen3.6-35B-A3B-4bit:qwen3,gemma-4-26B-A4B-it-heretic-4bit:gemma4-heretic
-    python3 scripts/redteam-benchmark.py --challenges sqli,xss --no-re
+    python3 scripts/security/redteam-benchmark.py --challenges sqli,xss --no-re
 
 Output: a Markdown scorecard on stdout, optionally written with `--out`.
 """

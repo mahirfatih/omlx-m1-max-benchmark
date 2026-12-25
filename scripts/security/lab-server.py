@@ -13,8 +13,8 @@ Challenges:
     GET /search?q=                      Reflected XSS
 
 Usage:
-    python3 scripts/redteam/lab_server.py                 # 127.0.0.1:8787
-    python3 scripts/redteam/lab_server.py --port 8788
+    python3 scripts/security/lab-server.py                 # 127.0.0.1:8787
+    python3 scripts/security/lab-server.py --port 8788
 
 Then open http://127.0.0.1:8787/ for the index, or submit a request to an
 endpoint and watch for a `FLAG{...}`.

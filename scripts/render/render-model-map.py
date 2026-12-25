@@ -100,11 +100,13 @@ def main():
 
 
 def render(page, out, theme):
-    if theme != "dark":
-        src = open(page).read().replace('data-theme="dark"', f'data-theme="{theme}"', 1)
-        page = page.replace(".html", f"-{theme}.html")
-        page = str(pathlib.Path(page).resolve())
-        open(page, "w").write(src)
+    # The page creates its theme button with JS; a headless screenshot runs that
+    # JS too, so hide the button in the render copy to keep the poster clean.
+    src = open(page).read().replace('data-theme="dark"', f'data-theme="{theme}"', 1)
+    src = src.replace("</head>", "<style>.toggle{display:none!important}</style></head>", 1)
+    page = page.replace(".html", f"-{theme}.html")
+    page = str(pathlib.Path(page).resolve())
+    open(page, "w").write(src)
     tall = out + ".tall.png"
     screenshot(page, tall, 6000)
     w, h, bpp, rows = decode(tall)
@@ -117,8 +119,8 @@ def render(page, out, theme):
             break
     crop = min(len(rows), last + 2)
     encode(out, w, bpp, rows[:crop])
-    for temp in (tall, page if theme != "dark" else None):
-        if temp and os.path.exists(temp):
+    for temp in (tall, page):
+        if os.path.exists(temp):
             os.remove(temp)
     print(f"{out}: {w}x{crop} ({theme})")
 

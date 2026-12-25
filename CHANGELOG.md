@@ -8,6 +8,47 @@ and no version number, because nothing is published or installed from here. The
 earlier entries were added after their campaign had already been recorded; their
 dates are unchanged.
 
+## [2026-12-25] — NemoChonk-Nano-95B: a 57 GB reasoning VLM that needs the memory guard raised
+
+### Measured — one checkpoint, one reasoning profile and an MTP-off control, on oMLX 0.8.9
+
+- **NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp** (`mlx-community`, oQ4e mixed,
+  54.4 GiB / 57.14 GB on disk, `mistral_large5` VLM of
+  `mistralai/NemoChonk-Nano-95B-A7B-Preview`, 95.2B total / 6.7B active, 512
+  routed experts with 10 active + 1 shared, MTP head, no Trust Remote Code):
+  the **sixteenth model**, in `nemo-low` (reasoning_effort low, thinking_budget
+  256, MTP on) with `nemo-nomtp` (MTP off) as the control.
+- The first request fails under the live `aggressive` guard (HTTP 507: 57.14 GB
+  against a 43.96 GB dynamic ceiling); it loads at `custom` 61 GB, and sits at
+  56.2 GB of that ceiling while loaded. The only model here that needed the
+  guard changed.
+- The chat template cannot stop reasoning (`enable_thinking false` is
+  `effort low`), so every 220-token sweep call is 219 reasoning tokens with an
+  empty content. The sweep is 29.9 / 30.5 tok/s (EN / TR, median of three),
+  average **30.2**, load 17.1 s. The real rate is 700-token code generation:
+  **34.2 tok/s** with MTP on against 33.5 off (+2.1%, a tie) — and greedy
+  identity is **2/4** (hash-table and tr-hash differ), so the draft head is not
+  output-neutral on this checkpoint.
+- Coding **56/56**, code matrix 4/4, grammar 3/3, long context 3/3, repository
+  analysis 8/12, hallucination **0% / 0%**, Brier 0.002, TTFT
+  0.05 / 0.19 / 0.40 / 0.57 s. Vision input, red-team and a second effort
+  profile were not run.
+- New profiles `nemo-low` (active) and `nemo-nomtp` in
+  `profiles/omlx-profiles.json`; report `benchmarks/2026-12-25-m1max.md`, raw
+  files under `reference/2026-12-25/`.
+
+### Changed — the record
+
+- **Sixteen models** in the canonical snapshot (`reference/models.json`, disk
+  total ~330 → ~387 GB); `reference/results.json` gains the NemoChonk row,
+  `huggingface.json` and `config/sources.json` the upstream.
+- The capability results stay in `reference/2026-12-25/` (coding, grammar,
+  context, repo, hallucination, TTFT, profile compare, MTP identity) — like the
+  2026-12-19 campaign, the canonical `code-benchmark.json`, `grammar.json`,
+  `context-memory.json`, `repo-analysis.json` and `hallucination.json` files are
+  not re-opened for a new campaign.
+- `manifest.json` pins the 2026-12-25 report as `latest_report`.
+
 ## [2026-12-19] — Muse-Glimmer-1.5-30B: a hybrid-reasoning VLM, and the reasoning budget is the story
 
 ### Measured — one checkpoint, two reasoning profiles, on oMLX 0.8.7

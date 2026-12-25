@@ -12,8 +12,9 @@ table below; **Qwen4-35B-A3B-oQ4e-mtp** ran on 2026-12-05 and is the second. The
 2026-11-22 campaign models (Kimi-Linear-48B, GLM-4.7-Flash, Inkling-2-Mini) and
 the three 2026-12-17 checkpoints (Qwen4-35B-A3B-oQ3h-mtp, Inkling-2-Mini-oQ4h-mtp,
 the uncensored Qwen4) were measured on the other suites, but **not** re-run through
-the red-team harness; they are marked `pending` in the comparison tables rather
-than assigned a score.
+the red-team harness — nor were the 2026-12-19 Muse-Glimmer (both profiles) or
+the 2026-12-25 NemoChonk-Nano-95B. They are marked `pending` in the comparison
+tables rather than assigned a score.
 
 ## What was tested
 

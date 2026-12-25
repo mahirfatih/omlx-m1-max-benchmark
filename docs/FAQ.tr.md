@@ -39,10 +39,11 @@ sayısı, boyutlar ve MTP dışı her bayt değişmedi; checkpoint iki revizyond
 zaten sınırın üstünde. Tavana yalnızca prompt sayılıyor — cevap sayılmıyor.
 → [RESULTS](reference/RESULTS.md), [PROFILES](reference/PROFILES.md#long-prompts--context-shrink)
 
-## On beş modelden yedisi neden diskte yok?
+## On altı modelden onu neden diskte yok?
 
-Beşi daha önceki kampanyalarda ölçüldü ve yer açmak için silindi; ikisi
-(Qwen4 oQ3h ve Inkling oQ4h) 2026-12-17 kampanyasının hemen ardından silindi.
+Altısı daha önceki kampanyalarda ölçüldü ve yer açmak için silindi; üçü
+(Qwen4 oQ3h, Inkling oQ4h ve Qwen4-Uncensored) 2026-12-17 kampanyasının hemen
+ardından, Muse-Glimmer ise 2026-12-19 kampanyasından sonra silindi.
 Sayılar, koşu dosyaları, transkriptler ve hash'ler hâlâ commit'li — bir modelin
 diskten ayrılması kaydı değiştirmez.
 → [MODELS](reference/MODELS.md)
@@ -76,7 +77,9 @@ olarak kayıtlı.
 
 `Devstral-Small-2` (12,4 tok/s) ve `Qwen3.8-27B` (18,2) buradaki tek **dense**
 modeller: her token tüm ağırlıklarını okuyor. Kalanlar Mixture-of-Experts ve token
-başına ~3B okuyor, yani decode kabaca bant genişliği ÷ token başına okunan bayt.
+başına ~3–7B okuyor, yani decode kabaca bant genişliği ÷ token başına okunan bayt.
+`NemoChonk-Nano-95B` (30,2 tok/s) token başına ~6,7B okuyan 95B'lik bir MoE; iki
+reasoning modeli de düşük duruyor, çünkü tarama bütçeleri düşünmede harcanıyor.
 → [analysis/README](analysis/README.md)
 
 ## Bu sayıları tekrar edebilir miyim?

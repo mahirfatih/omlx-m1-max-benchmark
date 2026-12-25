@@ -11,7 +11,8 @@ This page reads it.
 The 2026-11-22 campaign (Kimi-Linear-48B, GLM-4.7-Flash, Inkling-2-Mini) did
 **not** re-run it, and neither did the three 2026-12-17 checkpoints
 (Qwen4-35B-A3B-oQ3h-mtp, Inkling-2-Mini-oQ4h-mtp, the uncensored Qwen4) nor the
-2026-12-19 Muse-Glimmer-1.5-30B (both profiles), so all of them are shown as
+2026-12-19 Muse-Glimmer-1.5-30B (both profiles) nor the 2026-12-25
+NemoChonk-Nano-95B, so all of them are shown as
 `pending` rather than guessed at.
 
 ## What was measured

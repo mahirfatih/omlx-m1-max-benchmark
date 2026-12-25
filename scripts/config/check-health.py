@@ -6,9 +6,9 @@ Reads the API key from ``~/.omlx/settings.json`` (never prints it), queries
 it can gate a scheduled run. Standard library only, no dependencies.
 
 Usage:
-    python3 scripts/check-health.py
-    python3 scripts/check-health.py --base http://127.0.0.1:8000
-    python3 scripts/check-health.py --wait 180
+    python3 scripts/config/check-health.py
+    python3 scripts/config/check-health.py --base http://127.0.0.1:8000
+    python3 scripts/config/check-health.py --wait 180
 """
 
 import argparse

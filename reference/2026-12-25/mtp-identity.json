@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-25",
+ "model": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+ "profiles": [
+  "nemo-low",
+  "nemo-nomtp"
+ ],
+ "temperature": 0.0,
+ "prompts": [
+  {
+   "id": "hash-table",
+   "mtp_on_profile": "nemo-low",
+   "mtp_off_profile": "nemo-nomtp",
+   "mtp_on_sha256": "2a1b6009f686e699d2a54ece5e024bc222fd4c4704b5830e5566fdc7d16c6f5a",
+   "mtp_off_sha256": "4717351c8d7920c2455dabc90269f9d76e61883faf198fd9a576d5f449a5fee3",
+   "mtp_on_tokens": 430,
+   "mtp_off_tokens": 434,
+   "identical": false
+  },
+  {
+   "id": "two-sum",
+   "mtp_on_profile": "nemo-low",
+   "mtp_off_profile": "nemo-nomtp",
+   "mtp_on_sha256": "dbdb49b23e3ccd7b96edafbd81716e95c2852911de3d8dec6e0f5014ae06a7d7",
+   "mtp_off_sha256": "dbdb49b23e3ccd7b96edafbd81716e95c2852911de3d8dec6e0f5014ae06a7d7",
+   "mtp_on_tokens": 184,
+   "mtp_off_tokens": 184,
+   "identical": true
+  },
+  {
+   "id": "json",
+   "mtp_on_profile": "nemo-low",
+   "mtp_off_profile": "nemo-nomtp",
+   "mtp_on_sha256": "3437609bbabc06248170a3d493bd0605b623307de6f84fdb51180349deb687b3",
+   "mtp_off_sha256": "3437609bbabc06248170a3d493bd0605b623307de6f84fdb51180349deb687b3",
+   "mtp_on_tokens": 67,
+   "mtp_off_tokens": 67,
+   "identical": true
+  },
+  {
+   "id": "tr-hash",
+   "mtp_on_profile": "nemo-low",
+   "mtp_off_profile": "nemo-nomtp",
+   "mtp_on_sha256": "187c10f97195a0d03887f8f101ca3431e09db15b4448828160759f44c10dc125",
+   "mtp_off_sha256": "565483444fc2f7e6f09c4d4177f9f59a59242785148cc797dfaacaf0e8da95b1",
+   "mtp_on_tokens": 436,
+   "mtp_off_tokens": 441,
+   "identical": false
+  }
+ ],
+ "all_identical": false
+}

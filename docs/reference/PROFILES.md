@@ -91,7 +91,7 @@ At the time of that fix, both layers said the same thing:
 
 - `model_settings.json` carried `enable_thinking: false` and
   `thinking_budget_enabled: false` on every model then in the live config —
-  thirteen at the time, fifteen today — including Devstral, GLM, Inkling,
+  thirteen at the time, sixteen today — including Devstral, GLM, Inkling,
   Qwen3-Coder and Qwen3.8, which
   were missing it.
 - All eighteen profiles then in the snapshot carried
@@ -99,6 +99,14 @@ At the time of that fix, both layers said the same thing:
   `thinking_budget_enabled` (`glm47`, `glm47-hot`, `kimi-linear`,
   `kimi-linear-hot`, `inkling`, `inkling-hot`, `inkling-mtp`,
   `inkling-mtp-hot`) gained it too.
+
+**NemoChonk-Nano-95B (2026-12-25) is the reasoning exception that runs.** Its chat
+template maps `enable_thinking: false` to `reasoning_effort = 'low'` and nothing
+to 'none' (oMLX's `mistral_large5` path remaps the lower efforts to `low`), so
+reasoning cannot be switched off. The two profiles carry `chat_template_kwargs:
+{"reasoning_effort": "low"}` plus `thinking_budget_enabled: true`,
+`thinking_budget_tokens: 256`: the budget, not the effort name, is what stops the
+trace (254 reasoning tokens, then the answer).
 
 Profiles and settings for checkpoints deleted since then (see
 [`MODELS.md`](MODELS.md)) have been removed from the live config and from
@@ -143,6 +151,7 @@ template but capped at 2048 tokens rather than the template's 4096.
 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-mtp` | temp 0.2 | **Lightning MTP on** (bundled DSpark draft), turboquant KV on (2026-12-17; deleted with the checkpoint) |
 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-nomtp` | temp 0.2 | MTP off — and faster here: pooled code 42.4 off vs 40.1 on |
 | `Muse-Glimmer-1.5-30B-MLX-4bit` | `glimmer` / `glimmer-high` | temp 0.2 | **Hybrid reasoning** (2026-12-19, oMLX 0.8.7): `glimmer` is `reasoning_effort low` with `thinking_budget 192` (active); `glimmer-high` is `xhigh` with `thinking_budget 1024`. `enable_thinking` is accepted but ignored by the template; no Trust Remote Code, KV 4-bit, 64K context |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | `nemo-low` / `nemo-nomtp` | temp 0.2 | **Reasoning VLM** (2026-12-25, oMLX 0.8.9): `reasoning_effort low`, `thinking_budget 256`, KV 4-bit, 64K context, no Trust Remote Code; `nemo-low` is MTP on (active), `nemo-nomtp` is the MTP-off control. 57 GB model — loads only with the memory guard at `custom` 61 GB |
 
 ## Model → profile
 
@@ -167,6 +176,7 @@ the snapshot.
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `qwen4u-mtp` |
 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-mtp` |
 | `Muse-Glimmer-1.5-30B-MLX-4bit` | `glimmer` (active), `glimmer-high` |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | `nemo-low` (active), `nemo-nomtp` |
 
 ## Global settings (not per-profile)
 
@@ -174,7 +184,7 @@ the snapshot.
 | :--- | :--- | :--- |
 | Host / port | `127.0.0.1:8000` | `settings.json` → `server` |
 | Idle unload | 180 s | `settings.json` → `idle_timeout` |
-| Memory guard | enabled, tier `aggressive`, soft 0.85, hard 0.95 | `settings.json` → `memory` |
+| Memory guard | enabled, tier `aggressive`, soft 0.85, hard 0.95; `custom` 61 GB for the 2026-12-25 NemoChonk load (57 GB model — the `aggressive` dynamic ceiling was 43.96 GB) | `settings.json` → `memory` |
 | Model residency | lazy, `is_pinned = false` for all models | `model_settings.json` |
 | Max concurrent requests | 1 | `scheduler` |
 
@@ -188,10 +198,11 @@ are never included**; the example uses the placeholder `REPLACE_WITH_YOUR_KEY`.
   context. Quantizing it to 4-bit (turboquant) keeps the runtime footprint around
   ~17–37 GB per model (Qwen4 at 37 GB and the 8-bit GLM sit at the top of that range), which is what lets
   the memory guard accept a load on a
-  64 GB machine instead of rejecting it.
+  64 GB machine instead of rejecting it. NemoChonk (57 GB) is the exception: it
+  needs the guard at `custom` 61 GB (its ~56 GB is the largest footprint here).
 - **`trust_remote_code` is per model, and only Qwen4 sets it.** The switch lets
   the loaders execute Python that ships inside the model repository. Qwen4 needs it
-  for its tokenizer and chat rendering; the other eleven models keep it off. The
+  for its tokenizer and chat rendering; the other fifteen models keep it off. The
   measured effect on cold load was zero (9.0 s with it off, 9.0 s with it on).
 - **`is_pinned = false` everywhere.** Pinning would load models at startup and
   spike RAM before any request arrives. Lazy loading plus a 180 s idle unload

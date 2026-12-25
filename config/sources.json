@@ -135,6 +135,15 @@
       "type": "standard",
       "uncensored": false,
       "heretic": false
+    },
+    {
+      "id": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+      "hf": "mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+      "base": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "quant": "oQ4e mixed",
+      "type": "standard",
+      "uncensored": false,
+      "heretic": false
     }
   ]
 }

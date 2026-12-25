@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-25",
+  "metric": "time_to_first_token",
+  "note": "one untimed warmup per length; median of --reps timed runs",
+  "results": [
+    {
+      "model": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+      "profile": "nemo-low",
+      "lengths": [
+        {
+          "target_tokens": 8192,
+          "prompt_tokens": 7059,
+          "ttft_s": 0.05,
+          "runs": [
+            0.31,
+            0.04,
+            0.05
+          ],
+          "prefill_tok_s": 141180.0
+        },
+        {
+          "target_tokens": 16384,
+          "prompt_tokens": 14096,
+          "ttft_s": 0.19,
+          "runs": [
+            0.52,
+            0.19,
+            0.1
+          ],
+          "prefill_tok_s": 74189.5
+        },
+        {
+          "target_tokens": 32768,
+          "prompt_tokens": 28108,
+          "ttft_s": 0.4,
+          "runs": [
+            1.14,
+            0.4,
+            0.34
+          ],
+          "prefill_tok_s": 70270.0
+        },
+        {
+          "target_tokens": 60000,
+          "prompt_tokens": 51824,
+          "ttft_s": 0.57,
+          "runs": [
+            1.6,
+            0.44,
+            0.57
+          ],
+          "prefill_tok_s": 90919.3
+        }
+      ]
+    }
+  ]
+}

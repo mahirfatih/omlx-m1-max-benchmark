@@ -5,19 +5,19 @@ it actually ran on this machine.
 
 - [`model-map-light.png`](model-map-light.png) — the poster, light theme, 2000 px wide (default)
 - [`model-map-dark.png`](model-map-dark.png) — the same poster, dark theme
-- Size: 2000×4230 px (~0.66 MB), 15 rows sorted by speed (tok/s descending)
+- Size: 2000×4378 px (~0.69 MB), 16 rows sorted by speed (tok/s descending)
 - [`model-map.html`](model-map.html) — the interactive original; the theme button switches
   between the two without a reload
 
 ## What it shows
 
-The fifteen LLMs this repository benchmarks, **ordered by measured speed** (tok/s,
+The sixteen LLMs this repository benchmarks, **ordered by measured speed** (tok/s,
 descending): Qwen4 oQ4e 91.9 -> Devstral 12.4. The left column says which job the model
 takes (default, second opinion, uncensored, fast coding, long context, and the one that
 is not worth loading); the bar is decode throughput in tokens per second, linear from 0
 to the fastest model (91.9 tok/s, Qwen4 code generation, re-measured 2026-12-09). Dated
-badges mark the 2026-12-17 and 2026-12-19 checkpoints; three cards underneath summarise
-the measurement (coding 9/15, hallucination 11/13, long context 8/15). Each row is colour-striped by job (legend under the header); the Hugging Face links are hidden anchors kept for the test that checks every README link appears in the poster.
+badges mark the 2026-12-17, 2026-12-19 and 2026-12-25 checkpoints; three cards underneath summarise
+the measurement (coding 9/16, hallucination 12/14, long context 10/16). Each row is colour-striped by job (legend under the header); the Hugging Face links are hidden anchors kept for the test that checks every README link appears in the poster.
 
 Every number comes from the tables in this repository; none of it is new measurement.
 

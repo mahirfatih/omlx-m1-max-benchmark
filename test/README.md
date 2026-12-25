@@ -79,5 +79,5 @@ an old date is a correct date and no age rule applies.
 ## [YYYY-MM-DD] — the campaign in one phrase
 ```
 
-The gate reports the range it found — today `[2026-12-05]` down to
+The gate reports the range it found — today `[2026-12-25]` down to
 `[2026-11-11]` — so the span is visible without reading the file.

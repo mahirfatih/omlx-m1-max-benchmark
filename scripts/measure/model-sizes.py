@@ -7,9 +7,9 @@ sums the ``.safetensors`` weights and the whole folder, and prints a Markdown
 table sorted biggest-first. Standard library only, no dependencies.
 
 Usage:
-    python3 scripts/model-sizes.py            # Markdown table to stdout
-    python3 scripts/model-sizes.py --json     # JSON to stdout
-    python3 scripts/model-sizes.py --dir ~/models
+    python3 scripts/measure/model-sizes.py            # Markdown table to stdout
+    python3 scripts/measure/model-sizes.py --json     # JSON to stdout
+    python3 scripts/measure/model-sizes.py --dir ~/models
 """
 
 import argparse

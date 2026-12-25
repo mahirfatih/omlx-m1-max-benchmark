@@ -5,8 +5,8 @@ Prints a Markdown block (machine, OS, oMLX version, API endpoint) that can be
 pasted straight into a report. Standard library only, no dependencies.
 
 Usage:
-    python3 scripts/collect-system-info.py          # Markdown to stdout
-    python3 scripts/collect-system-info.py --json    # JSON to stdout
+    python3 scripts/measure/collect-system-info.py          # Markdown to stdout
+    python3 scripts/measure/collect-system-info.py --json    # JSON to stdout
 """
 
 import argparse

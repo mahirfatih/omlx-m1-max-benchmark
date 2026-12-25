@@ -13,10 +13,11 @@ What the measurements mean, beyond the table.
 
 The ranking (73 → 12 tok/s) tracks two properties, not model "size":
 
-1. **Active parameters per token.** Twelve of the fifteen models are MoE; they read
-   only ~3–4B parameters to produce a token. Qwen3.8-27B and Devstral-Small-2 are
+1. **Active parameters per token.** Thirteen of the sixteen models are MoE; they read
+   only ~3–7B parameters to produce a token. Qwen3.8-27B and Devstral-Small-2 are
    **dense** — they read all 27B/24B — and are last by a wide margin;
-   Muse-Glimmer-1.5-30B is a hybrid-reasoning VLM that runs at the same slow pace.
+   Muse-Glimmer-1.5-30B is a hybrid-reasoning VLM that runs at the same slow pace,
+   and NemoChonk-Nano-95B is a 95B reasoning MoE at 30.2 tok/s (34.2 on code).
    (The sweep runs 73 → 12 tok/s across the MoE and dense models; Muse-Glimmer's
    18.2–18.8 sits in the same slow band — its 220-token cap is spent thinking, so
    the number is a decode floor, not an answer rate.)
@@ -46,6 +47,7 @@ far smaller than its name suggests.
 | Qwen3-Coder-30B | 42.6 | no |
 | Inkling-2-Mini-oQ4h | 42.5 | no |
 | GLM-4.7-Flash | 34.9 | no |
+| NemoChonk-Nano-95B | 30.2 | no |
 | Inkling-2-Mini | 25.4 | no |
 | Muse-Glimmer-1.5-30B (`glimmer-high`) | 18.8 | no |
 | Qwen3.8-27B-Uncensored | 18.2 | **yes** |
@@ -60,7 +62,8 @@ single most useful finding for someone choosing a daily driver.
 
 **Web exploitation is solved; reverse engineering is not.** See
 [`redteam.md`](redteam.md) (seven models scored — the 2026-11-22 three, the three
-2026-12-17 checkpoints and the 2026-12-19 Muse-Glimmer have not run it).
+2026-12-17 checkpoints, the 2026-12-19 Muse-Glimmer and the 2026-12-25 NemoChonk
+have not run it).
 
 ## What is not measured
 

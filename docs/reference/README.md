@@ -3,7 +3,7 @@
 The facts: every model, every profile, every measured number. Written from the
 data the scripts produced, not generated, but easy to re-derive.
 
-- [`MODELS.md`](MODELS.md) — all fifteen models: size, source, and uncensored/heretic classification.
+- [`MODELS.md`](MODELS.md) — all sixteen models: size, source, and uncensored/heretic classification.
 - [`COMPARISON.md`](COMPARISON.md) — **the single page to start from**: which model for coding, chat, long context, uncensored work, or the red-team tasks, with every number traced to its run file.
 - [`PROFILES.md`](PROFILES.md) — every oMLX profile and setting, with the reasoning.
 - [`RESULTS.md`](RESULTS.md) — the throughput table, charts, and the raw report location.
@@ -12,7 +12,10 @@ Raw campaign folders live one level up: [`../../reference/2026-12-09/`](../../re
 [`../../reference/2026-12-16/`](../../reference/2026-12-16),
 [`../../reference/2026-12-17/`](../../reference/2026-12-17) and the 2026-12-19 campaign
 [`../../reference/2026-12-19/`](../../reference/2026-12-19) (26 files: throughput, TTFT, coding,
-grammar, context, repo and hallucination for both profiles, plus the code matrix).
+grammar, context, repo and hallucination for both profiles, plus the code matrix),
+and the 2026-12-25 campaign [`../../reference/2026-12-25/`](../../reference/2026-12-25)
+(16 files: throughput, TTFT, coding, code matrix, grammar, context, repo,
+hallucination, profile compare and MTP identity).
 
 ## Provenance of these numbers
 

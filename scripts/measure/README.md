@@ -15,6 +15,8 @@ here — oMLX cannot run either, so they live in the
 | [`hallucination-test.py`](hallucination-test.py) | Hallucination & error risk over the [`../../data/languages.json`](../../data/languages.json) corpus (102 languages): does the model call a fabricated API real? `--selftest` is offline. | yes |
 | [`repo-analysis-test.py`](repo-analysis-test.py) | How each model analyses a real repository: answer time, tok/s, and how many of the repo's own facts it recovers. Default target: [`net-traffic-control-catalog`](https://github.com/mahirfatih/net-traffic-control-catalog). | yes |
 | [`ttft-test.py`](ttft-test.py) | **Time to first token** across 8k/16k/32k/60k prompts, one warmup per length then three timed runs. `--selftest` is offline. | no* |
+| [`profile-compare.py`](profile-compare.py) | One model's profiles side by side — prose EN/TR and a code generation — with medians per profile. `--selftest` is offline. | yes |
+| [`mtp-identity-test.py`](mtp-identity-test.py) | Greedy output identity with an MTP draft head on and off: the same prompts through both profiles, text hashed; exits non-zero if any differs. | yes |
 | [`merge-code-benchmark.py`](merge-code-benchmark.py) | Merge two coding-benchmark JSON runs (a re-run overrides a model's earlier row). | no |
 | [`collect-system-info.py`](collect-system-info.py) | The environment header: chip, RAM, OS, oMLX version, API endpoint. | no |
 | [`model-sizes.py`](model-sizes.py) | Weights-vs-folder size per model on disk. | no |

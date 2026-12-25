@@ -25,6 +25,11 @@ server, and what needs the network (nothing does, except a live run).
 | Memory self-test | `python3 scripts/measure/context-memory-test.py --selftest` | no | no |
 | Hallucination & error risk | `python3 scripts/measure/hallucination-test.py` | **yes** | **yes** |
 | Hallucination self-test | `python3 scripts/measure/hallucination-test.py --selftest` | no | no |
+| Time to first token | `python3 scripts/measure/ttft-test.py` | **yes** | **yes** |
+| TTFT self-test | `python3 scripts/measure/ttft-test.py --selftest` | no | no |
+| Profile comparison | `python3 scripts/measure/profile-compare.py --model …` | **yes** | **yes** |
+| Profile-compare self-test | `python3 scripts/measure/profile-compare.py --selftest` | no | no |
+| MTP identity | `python3 scripts/measure/mtp-identity-test.py --models … --profiles …` | **yes** | **yes** |
 | Red-team | `python3 scripts/security/redteam-benchmark.py --models …` | **yes** | **yes** |
 
 ## The offline gate

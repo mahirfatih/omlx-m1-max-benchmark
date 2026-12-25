@@ -14,7 +14,7 @@ and summarised at the end of this file.
 
 This is a reading of the published terms on Hugging Face, retrieved **2026-12-05**
 (the original six models on 2026-11-12; the 2026-11-22 campaign models then; Qwen4
-on 2026-12-05; the three 2026-12-17 checkpoints on 2026-12-17).
+on 2026-12-05; the three 2026-12-17 checkpoints on 2026-12-17; NemoChonk on 2026-12-25).
 It is a summary, not legal advice; the licence text on each page is the authority.
 
 ## Text models (served by oMLX)
@@ -35,6 +35,7 @@ It is a summary, not legal advice; the licence text on each page is the authorit
 | `Qwen4-35B-A3B-oQ3h-mtp` | `Qwen/Qwen4-35B-A3B` | **Apache-2.0** | yes | Jundot oQ3h quant of the official Qwen base; card declares `license: apache-2.0`. Needs **Trust Remote Code**. |
 | `Inkling-2-Mini-oQ4h-mtp` | `thinkingmachines/Inkling-2-Mini` | **Apache-2.0** | yes | Jundot oQ4h quant of the official Thinking Machines model; card declares `license: apache-2.0`. |
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | `OpenUncensored/Qwen4-35B-A3B-Uncensored` -> `Qwen/Qwen4-35B-A3B` | **Apache-2.0** | yes | dsif2012 oQ4e quant of a **refusal-ablated** edit of the Qwen base. HF tags `uncensored`, `abliterated`; `license_link` points at the Qwen licence. Inherited licence, removed safety behaviour. |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | `mistralai/NemoChonk-Nano-95B-A7B-Preview`; card `license: other` → `LICENSE.md`: **Mistral 5 Ecosystem Open-Weight License** | **Mistral 5 Ecosystem Open-Weight License** (modified MIT) | **conditional** | Permits use, modification and distribution, but **§2 requires a separate commercial licence** if the licensee runs a Model-as-a-Service business or has aggregate revenue over **US$1B** in 12 months; §3 exempts internal evaluation/benchmarking. `mlx-community` oQ4e quant; no uncensored/heretic tags. |
 
 ## Image and video models (separate tools)
 
@@ -67,6 +68,11 @@ alongside the models themselves. The one-line version:
   evaluation until the author states otherwise.
 - **A licence tag can contradict its own link.** The gemma variant is tagged
   `apache-2.0` yet cites the Gemma licence. When the two disagree, follow the link.
+- **A conditional licence is not Apache-2.0.** NemoChonk's `LICENSE.md` is the
+  **Mistral 5 Ecosystem Open-Weight License** — a modified MIT that adds a
+  commercial-licence trigger (Model-as-a-Service, or >US$1B revenue) in §2, with
+  a benchmarking exemption in §3. Fine for this repository's evaluation use;
+  read §2 before shipping it in a product.
 - **Abliterated / "heretic" / "uncensored" builds are modified models.** They inherit
   the base licence, but the uploader removed refusal behaviour; the consequences of
   what they generate are the user's, and upstream offers no warranty.

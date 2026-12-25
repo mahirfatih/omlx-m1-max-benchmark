@@ -7,7 +7,7 @@
 > bu modelleri ajan olarak çalıştırmak için önerilerdir, ölçümün parçası değil —
 > bkz. [METHODOLOGY](METHODOLOGY.md#what-was-not-running).
 
-On beş model, üç iş. Bu bir karar yardımcısı ve buradaki her iddia bu makinede
+On altı model, üç iş. Bu bir karar yardımcısı ve buradaki her iddia bu makinede
 yapılmış bir ölçüm — hız, kod vakaları, uzun bağlam görevleri, halüsinasyon
 yoklamaları ve red-team görevleri hepsi burada çalıştı; her sayı onu üreten
 dosyaya bağlanıyor. Bir şeyin **ölçülmediği** yerde — 2026-11-22 modellerinde
@@ -34,9 +34,10 @@ geçip MTP açıkken %37 daha hızlı yazıyor.
 | **Kod, doğruluk en önemliyse** | **Devstral-Small-2-24B-Instruct** (`devstral`) | 55/56 ve **istediği her fonksiyonu tanımlayan tek model**. Yavaş (12,4 tok/s) — eksiksizliğin bedelini öde. |
 | Kod, hızlı ve diskte küçük | **Qwen3-Coder-30B-A3B-Instruct** (`qwen3`) | 42,6 tok/s, 16 GB. Ama **45/46** ve bir sözdizimi hatası: hızlı, en doğru değil. |
 | Akıl yürüten MoE, uzun bağlamda güvenli | **GLM-4.7-Flash** (`glm47`) | 34,9 tok/s, uzun bağlam **3/3**, 31 GB. Ama **buradaki en zayıf kodlayıcı** (21/46) — yazmak için değil, okumak için kullan. |
+| İyi kodlayan büyük reasoning MoE | **NemoChonk-Nano-95B** (`nemo-low`) | **56/56** kod, halüsinasyon %0, uzun bağlam 3/3, kodda **34,2 tok/s** (tarama 30,2) — ama 57 GB, bellek koruması `custom` 61 GB olmalı ve her zaman düşünüyor (thinking_budget 256). |
 | Belirli bir şey | ~~**Qwen3.8-27B-Uncensored**~~ · ~~**Inkling-2-Mini**~~ | **Bu makinede kullanma.** Qwen3.8: 18,2 tok/s (4× yavaş), uzun bağlam **0/3**. Inkling: uzun bağlam **0/3** ve düşünürken kendi cevabını boşaltıyor. |
 
-## On beş model, yan yana
+## On altı model, yan yana
 
 Her hücre ölçülmüş. Tire, koşunun henüz yapılmadığı anlamına gelir, başarısız
 olduğu değil.
@@ -54,6 +55,7 @@ olduğu değil.
 | `Qwen3-Coder-30B-A3B-Instruct` | 42,6 | 45/46 | 2/3 | %0 | 3/5 | 16 GB |
 | `Inkling-2-Mini-oQ4h-mtp` | 42,5 | 46/56⁴ | **3/3** | %0 | — | 16 GB |
 | `GLM-4.7-Flash` | 34,9 | 21/46³ | **3/3** | **%2**⁵ | — | 31 GB |
+| `NemoChonk-Nano-95B` (`nemo-low`) | 30,2 (kod **34,2**)⁸ | **56/56** | **3/3** | %0 | — | 57 GB⁸ |
 | `Inkling-2-Mini` | 25,4 | 46/46⁴ | **0/3** | %0 | — | 16 GB |
 | `Muse-Glimmer-1.5-30B` (`glimmer-high`) | 18,8 | **56/56** | **3/3** | %2 | — | 18 GB⁷ |
 | `Qwen3.8-27B-Uncensored` | 18,2 | 34/34¹ | **0/3** | — | 4/5 | 15 GB |
@@ -71,7 +73,7 @@ Red-team bu modelde çalıştırılmadı. ⁷ Muse-Glimmer-1.5-30B: düşünmeyi
 bir hibrit reasoning VLM'i. 220 token'lık tarama bütçesi reasoning izinde harcanır
 (her çağrıda içerik boş), yani 18,2–18,8 tok/s bir decode tabanıdır; `glimmer-high`
 (xhigh, 1024) ve `glimmer` (low, 192) aynı puanları verdi — bkz. 2026-12-19 raporu.
-`Qwen4-35B-A3B-oQ3h-mtp` için (2026-12-17) iki ters sıralı pasın havuzlanmış kod üretimi medyanı 80,7 tok/s (temiz aynı-gece pasında oQ4e'nin 89,1'ine karşı 85,5); uzun bağlam hücresi 3/3. Inkling-2-Mini-oQ4h-mtp uzun bağlamda 1200 token sınırında 3/3, varsayılan 120'de 0/3 — cevapları boş dönüyor. ⁹ `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` ilk geçişte 51/56 aldı; tek kaçak problem `p03` iki hemen tekrarda 10/10 geldi (2026-12-17).
+`Qwen4-35B-A3B-oQ3h-mtp` için (2026-12-17) iki ters sıralı pasın havuzlanmış kod üretimi medyanı 80,7 tok/s (temiz aynı-gece pasında oQ4e'nin 89,1'ine karşı 85,5); uzun bağlam hücresi 3/3. Inkling-2-Mini-oQ4h-mtp uzun bağlamda 1200 token sınırında 3/3, varsayılan 120'de 0/3 — cevapları boş dönüyor. ⁹ `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` ilk geçişte 51/56 aldı; tek kaçak problem `p03` iki hemen tekrarda 10/10 geldi (2026-12-17). ⁸ NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp (2026-12-25, oMLX 0.8.9): 57 GB'lık reasoning MoE VLM. Muse-Glimmer gibi her 220 token'lık tarama çağrısı reasoning izinde harcanır, yani 30,2 bir decode tabanıdır; cevap hızı 700 token'lık kod üretiminde 34,2 tok/s (MTP kapalı 33,5). Reasoning kapatılamaz (`reasoning_effort low`, `thinking_budget 256`) ve yalnız bellek koruması `custom` 61 GB iken yüklenir. MTP açık/kapalı greedy çıktı 2/4 aynı.
 
 ## Role göre
 
@@ -99,7 +101,8 @@ Qwen aynı şeyi söylüyorsa, cevabın bir aile tuhaflığı olma olasılığı
 
 ### Uzun belgeler
 
-**Kimi-Linear-48B, Devstral ve Muse-Glimmer (iki profilde) üç uzun bağlam
+**Kimi-Linear-48B, Devstral, NemoChonk-Nano-95B, GLM-4.7-Flash ve Muse-Glimmer
+(iki profilde) üç uzun bağlam
 görevini de geçti**, dört
 Qwen/Gemma modelinin kaçırdığı birleştirme sorusu da dahil — üç ayrı yerden üç
 gerçeği tek cevaba toplamak. Kimi bunu 59 tok/s'de, Devstral 12,4 tok/s'de
@@ -162,6 +165,7 @@ tok/s   model                    token başına okunan ağırlık
  59,0   Kimi-Linear-48B          MoE  ~3B etkin, 4 katmanın 3'ü linear attention
  42,6   Qwen3-Coder-30B          MoE  ~3B etkin
  34,9   GLM-4.7-Flash            MoE  ~3B etkin, 8-bit
+ 30,2   NemoChonk-Nano-95B       MoE  ~6,7B etkin (95,2B toplam), 57 GB, reasoning (kodda 34,2)
  25,4   Inkling-2-Mini           MoE  ~3,4B etkin, looped, multimodal
  18,8   Muse-Glimmer-1.5-30B    VLM  30B, hibrit reasoning (low: 18,2)
  18,2   Qwen3.8-27B-Uncensored   dense  27B  <- 4x yavaş, aynı sebep
@@ -176,8 +180,8 @@ gecikmeye toleranslıysa, o bedel eksiksizliği (Devstral) ya da hiçbir şeyi
 ## Bellek ve yerleşim
 
 Tüm modeller **tembel yüklenir** ve 180 s boşta boşalır, yani kullanılmadığında
-bellek tutmaz. Yüklü bir model ~16–34 GB; iki model ~40–65 GB. Geçiş ucuz, bu
-yüzden benchmark modeller arasında boşaltıyor.
+bellek tutmaz. Yüklü bir model ~16–34 GB (NemoChonk ~56 GB); iki model ~40–65 GB.
+Geçiş ucuz, bu yüzden benchmark modeller arasında boşaltıyor.
 
 | Model | Diskte | Yüklü (yaklaşık) |
 | :--- | ---: | ---: |
@@ -192,11 +196,12 @@ yüzden benchmark modeller arasında boşaltıyor.
 | Kimi-Linear-48B | 27 GB | ~28 GB |
 | Qwen4-35B-A3B-Uncensored-oQ4e-mtp | 33 GB | ~37 GB |
 | GLM-4.7-Flash | 31 GB | ~34 GB |
+| NemoChonk-Nano-95B | 57 GB | ~56 GB |
 
 Tam çalışma zamanı belleği bağlam uzunluğuna bağlı; 4-bit'te bile uzun bağlamlar
-KV cache'i büyütür. GLM-4.7-Flash 8-bit'dir ve buradaki en büyük tek ayak izine
-sahiptir — 64 GB bir makinede onu ve başka büyük bir modeli aynı anda tutmayı
-beklemeyin.
+KV cache'i büyütür. NemoChonk-Nano-95B buradaki en büyük ayak izi: ~56 GB, 61 GB'lık
+tavana karşı, ve yalnızca bellek koruması `custom` iken yüklenir (canlı `aggressive`
+dinamik tavan 43,96 GB'dı ve onu reddetti).
 
 ## Hâlâ ölçülmeyen
 
@@ -210,6 +215,9 @@ beklemeyin.
 - **2026-12-17 kontrollerinde red-team.** Üçü de red-team'den geçirilmedi.
 - **Muse-Glimmer'da red-team ve görsel giriş.** 2026-12-19 kampanyası yalnızca metin
   yolunu koştu, hiçbir görev denedi; model bir VLM, görsel yol burada test edilmedi.
+- **NemoChonk-Nano-95B'de red-team, görsel giriş ve ikinci effort profili.** 2026-12-25
+  kampanyası yalnızca `nemo-low` metin yolunu koştu, MTP kontrolü `nemo-nomtp` idi; hiçbir
+  görev ve hiçbir görsel denemedi.
 - **Farklı bağlam uzunluğunda hiçbir şey.** Buradaki her ölçüm
   [`../reference/PROFILES.md`](../reference/PROFILES.md) içindeki ayarlarda.
 
@@ -217,10 +225,12 @@ beklemeyin.
 
 | Sütun | Dosya | Script |
 | :--- | :--- | :--- |
-| tok/s | `reference/results.json` | `scripts/measure/benchmark.py` |
-| Kod | `reference/code-benchmark.json`, `…-2026-11-22.json` | `scripts/measure/code-benchmark.py` |
-| Uzun bağlam | `reference/context-memory.json`, `…-2026-11-22.json` | `scripts/measure/context-memory-test.py` |
-| Halüsinasyon | `reference/hallucination.json`, `…-2026-11-22.json` | `scripts/measure/hallucination-test.py` |
+| tok/s | `reference/results.json` (+ 2026-12-17, 2026-12-19 ve 2026-12-25 için `reference/<tarih>/` dosyaları) | `scripts/measure/benchmark.py`, `profile-compare.py` |
+| Kod | `reference/code-benchmark.json`, `…-2026-11-22.json`, `reference/2026-12-17/`, `2026-12-19/`, `2026-12-25/` | `scripts/measure/code-benchmark.py` |
+| Uzun bağlam | `reference/context-memory.json`, `…-2026-11-22.json`, `reference/2026-12-17/`, `2026-12-19/`, `2026-12-25/` | `scripts/measure/context-memory-test.py` |
+| Halüsinasyon | `reference/hallucination.json`, `…-2026-11-22.json`, `reference/2026-12-17/`, `2026-12-19/`, `2026-12-25/` | `scripts/measure/hallucination-test.py` |
+| TTFT | `reference/ttft-2026-12-05.json`, `reference/2026-12-17/`, `2026-12-19/`, `2026-12-25/` | `scripts/measure/ttft-test.py` |
+| Depo analizi | `reference/repo-analysis.json`, `reference/2026-12-17/`, `2026-12-19/`, `2026-12-25/` | `scripts/measure/repo-analysis-test.py` |
 | Red-team | `evidence/redteam-*.md` | `scripts/security/redteam-benchmark.py` |
 
 Yukarıdaki halüsinasyon sayıları model başına birer özettir. Yoklama yoklama kayıt —

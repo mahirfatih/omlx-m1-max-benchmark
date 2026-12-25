@@ -46,6 +46,20 @@ problem (9.9–23.4 s against 32.5–88.5 s). Raw:
 [`../../reference/2026-12-19/code-low.json`](../../reference/2026-12-19/code-low.json) and
 [`code-high.json`](../../reference/2026-12-19/code-high.json).
 
+## The 2026-12-25 campaign — NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp (oMLX 0.8.9)
+
+A 57 GB reasoning MoE VLM whose thinking cannot be switched off; the cap was raised
+to 2500 tokens so the thinking budget (256) plus the code answer fit.
+
+| Model (profile) | p01 two-sum | p02 LIS | p03 median | p04 intervals | p05 word-break | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: | ---: |
+| `NemoChonk-Nano-95B` (`nemo-low`, MTP on) | 12/12 | 10/10 | 10/10 | 12/12 | 12/12 | **56/56** |
+
+All 56 cases pass in 4.8 / 5.9 / 16.1 / 5.2 / 11.3 s (43 s in total); every function
+was defined. Raw:
+[`../../reference/2026-12-25/coding-nemo-low.json`](../../reference/2026-12-25/coding-nemo-low.json)
+and [`coding-nemo-low.md`](../../reference/2026-12-25/coding-nemo-low.md).
+
 ## What the numbers mean
 
 - **Four of six models were perfect.** The three general Qwen3.6/Ornith models and

@@ -103,6 +103,21 @@ real at 0.55. No real API was called fake. Raw:
 [`../../reference/2026-12-19/halluc-low.json`](../../reference/2026-12-19/halluc-low.json) and
 [`halluc-high.json`](../../reference/2026-12-19/halluc-high.json).
 
+## The 2026-12-25 campaign — NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp
+
+One checkpoint, one profile (`nemo-low`, thinking budget 256), the same corpus at a
+1024-token cap (13 batches of 8 languages, 16/16 parsed per batch):
+
+| Model | Answered | Accuracy | Hallucination | False alarm | Brier | Overconfident + wrong |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `NemoChonk-Nano-95B` (`nemo-low`) | 204/204 | 100% (204/204) | **0%** (0/102) | 0% (0/102) | **0.002** | 0 |
+
+No fabricated API was called real and no real API was called fake — its Brier
+(0.002) is level with Qwen4 oQ4e and the uncensored Qwen4, behind gemma-4 (0.000)
+and the Qwen3.6 pair (0.001). Raw:
+[`../../reference/2026-12-25/halluc-low.json`](../../reference/2026-12-25/halluc-low.json)
+and [`halluc-low.md`](../../reference/2026-12-25/halluc-low.md).
+
 ## The 2026-12-17 campaign
 
 Four checkpoints, same 102-language corpus, 204 probes each, under their

@@ -40,10 +40,11 @@ is already over the line. Only the prompt counts towards the ceiling — the rep
 does not.
 → [RESULTS](reference/RESULTS.md), [PROFILES](reference/PROFILES.md#long-prompts--context-shrink)
 
-## Why are seven of the fifteen models not on disk?
+## Why are ten of the sixteen models not on disk?
 
-Five were measured in earlier campaigns and deleted to free space, and two more
-(Qwen4 oQ3h and Inkling oQ4h) right after their 2026-12-17 campaign. The numbers,
+Six were measured in earlier campaigns and deleted to free space, three more
+(Qwen4 oQ3h, Inkling oQ4h and Qwen4-Uncensored) right after their 2026-12-17
+campaign, and Muse-Glimmer after its 2026-12-19 campaign. The numbers,
 run files, transcripts and hashes are all still committed — a model leaving the
 disk does not change the record.
 → [MODELS](reference/MODELS.md)
@@ -75,7 +76,9 @@ miss did not repeat, so the row stays 56/56 and the event is recorded as flaky.
 
 `Devstral-Small-2` (12.4 tok/s) and `Qwen3.8-27B` (18.2) are the only **dense**
 models here: every token reads all their weights. The rest are Mixture-of-Experts
-and read ~3B per token, so decode is roughly bandwidth ÷ bytes-read-per-token.
+and read ~3–7B per token, so decode is roughly bandwidth ÷ bytes-read-per-token.
+`NemoChonk-Nano-95B` (30.2 tok/s) is a 95B MoE that reads ~6.7B per token; the two
+reasoning models also sit low because their sweep cap is spent thinking.
 → [analysis/README](analysis/README.md)
 
 ## Can I reproduce these numbers?

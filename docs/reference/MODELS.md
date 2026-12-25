@@ -1,8 +1,9 @@
 # Models
 
-All fifteen models are MLX builds served locally by oMLX. Eight are 4-bit, two
-are 8-bit, and five use oQ mixed precision (`Inkling-2-Mini-oQ4e-mtp`, `Qwen4-35B-A3B-oQ4e-mtp`,
-`Qwen4-35B-A3B-oQ3h-mtp`, `Inkling-2-Mini-oQ4h-mtp`, `Qwen4-35B-A3B-Uncensored-oQ4e-mtp`). Twelve
+All sixteen models are MLX builds served locally by oMLX. Eight are 4-bit, two
+are 8-bit, and six use oQ mixed precision (`Inkling-2-Mini-oQ4e-mtp`, `Qwen4-35B-A3B-oQ4e-mtp`,
+`Qwen4-35B-A3B-oQ3h-mtp`, `Inkling-2-Mini-oQ4h-mtp`, `Qwen4-35B-A3B-Uncensored-oQ4e-mtp`,
+`NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`). Thirteen
 are mixture-of-experts (MoE); two are dense; one is a 30B hybrid-reasoning VLM.
 
 ## Inventory
@@ -24,9 +25,11 @@ are mixture-of-experts (MoE); two are dense; one is a 30B hybrid-reasoning VLM.
 | `Inkling-2-Mini-oQ4h-mtp` | 26.4B (~3.4B active) | MoE, looped, multimodal, MTP | 16 GB | oQ4h mixed (~5.0-bit) | Apache-2.0 | [HF](https://huggingface.co/Jundot/Inkling-2-Mini-oQ4h-mtp) |
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 35B (~3B active) + 20B n-gram + 2B MTP | MoE, multimodal, Gated DeltaNet + QSA, MTP, abliterated | 33 GB | oQ4e mixed | Apache-2.0 | [HF](https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp) |
 | `Muse-Glimmer-1.5-30B-MLX-4bit` | 30B VLM (52 layers, 32 heads / 2 KV, vocab 202k, 1M pos) | VLM, hybrid reasoning (cannot be turned off) | 18 GB | 4-bit | Apache-2.0 | [HF](https://huggingface.co/mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit) |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | 95B MoE (95.2B total, ~6.7B active: 10 of 512 routed experts + 1 shared) VLM, MTP head | MoE, VLM, reasoning (cannot be turned off) | 57 GB | oQ4e mixed | **Mistral 5 Open-Weight (conditional)** | [HF](https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp) |
 
-**Total on disk:** ~330 GB. **Runtime:** ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
-is the largest single footprint).
+**Total on disk:** ~387 GB. **Runtime:** ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
+is the largest single footprint), except NemoChonk at ~56 GB, which needs the
+memory guard raised (`custom` 61 GB).
 
 `Devstral-Small-2` is the second code model, and like `Qwen3-Coder` it is scored on
 the coding suite rather than only on throughput. It is a **mistral3** architecture;
@@ -84,11 +87,13 @@ so the oMLX per-model **Trust Remote Code** switch has to be on.
 
 The **2026-12-19 campaign** added `Muse-Glimmer-1.5-30B-MLX-4bit`, a 4-bit MLX conversion of `meta-models/Muse-Glimmer-1.5-30B` (Apache-2.0) measured on oMLX 0.8.7. It is a **VLM** (`image-text-to-text`, `muse_glimmer`) whose chat template cannot switch reasoning off: reasoning effort runs from `low` (8) to `xhigh` (512) and reasoning tokens are billed to `max_tokens`. Result: coding 56/56, code matrix 4/4, grammar 3/3, long context 3/3, repository analysis 8/12, hallucination 3% (low) / 2% (high), ~18–19 tok/s, cold load 2.1 s; in the 220-token sweep every answer is empty because the budget is spent thinking. See [`../../benchmarks/2026-12-19-m1max.md`](../../benchmarks/2026-12-19-m1max.md).
 
+The **2026-12-25 campaign** added `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`, an oQ4e mixed-precision quant (`mlx-community`, 54.4 GiB, 12 shards, 57.14 GB reported by oMLX), a `mistral_large5` reasoning **VLM** (Pixtral vision tower; 40 text layers with hybrid attention; 512 routed experts, 10 active + 1 shared; hidden 3072; vocab 262,144; 1M positions; bundled MTP head). No Trust Remote Code (its chat template is `chat_template.jinja`). Measured on oMLX 0.8.9 in one reasoning profile (`nemo-low`) and an MTP-off control (`nemo-nomtp`): the chat template cannot switch reasoning off (`enable_thinking false` is `effort low`), so the 220-token sweep is spent in the reasoning trace and the answer rate is the 700-token code generation — **34.2 tok/s** MTP on, 33.5 off; coding 56/56, code matrix 4/4, grammar 3/3, long context 3/3, repository analysis 8/12, hallucination **0%** (Brier 0.002), TTFT 0.05/0.19/0.40/0.57 s, greedy MTP identity 2/4 (the draft head is not output-neutral here). At 57 GB it is the first model that needs the memory guard raised (`custom` 61 GB; the `aggressive` dynamic ceiling was 43.96 GB). See [`../../benchmarks/2026-12-25-m1max.md`](../../benchmarks/2026-12-25-m1max.md).
+
 The **2026-12-17 campaign** added two oQh checkpoints, measured against their oQe/oQ4e baselines on oMLX 0.8.6rc2: `Qwen4-35B-A3B-oQ3h-mtp` (Jundot build, KL 0.106, 28.84 GiB) — clean pass 85.5 tok/s code generation against oQ4e 89.1, pooled 80.7 MTP on / 62.9 off (+28.3%), greedy identity 4/4, coding 56/56 — and `Inkling-2-Mini-oQ4h-mtp` (15.61 GiB), where MTP does not pay: pooled code 40.1 tok/s MTP on against 42.4 off, identity 4/4 at a 1024-token cap, coding 46/56. The same night added `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` (dsif2012 oQ4e quant of a refusal-ablated Qwen4 edit, native MTP head kept): standard sweep 71.8 tok/s, code generation 76.7 with MTP on against the stock build same-hour 83.4, coding 51/56 on the first pass and 56/56 with the one flaky problem retried, greedy identity 4/4. See [`../../benchmarks/2026-12-17-m1max.md`](../../benchmarks/2026-12-17-m1max.md).
 
-**Seven of the fifteen are no longer on this machine.** Five of the original eleven were deleted once their
-campaigns were recorded, to free disk: Qwen3-Coder-30B, Devstral-Small-2,
-GLM-4.7-Flash, Inkling-2-Mini and Qwen3.8-27B. Two further checkpoints were deleted right after their 2026-12-17 campaign, for the same reason: **Qwen4-35B-A3B-oQ3h-mtp** (the slower of the two Qwen4 checkpoints, ~4% behind oQ4e on the clean pass) and **Inkling-2-Mini-oQ4h-mtp** (the slowest checkpoint still on disk at the time, 42.5 tok/s with coding 46/56). Their numbers and run files remain in the record below.
+**Ten of the sixteen are no longer on this machine.** Six of the original eleven were deleted once their
+campaigns were recorded, to free disk: Qwen3-Coder-30B, gemma-4-26B-heretic, Devstral-Small-2,
+GLM-4.7-Flash, Inkling-2-Mini and Qwen3.8-27B. Three further checkpoints were deleted right after their 2026-12-17 campaign, for the same reason: **Qwen4-35B-A3B-oQ3h-mtp** (the slower of the two Qwen4 checkpoints, ~4% behind oQ4e on the clean pass), **Inkling-2-Mini-oQ4h-mtp** (42.5 tok/s with coding 46/56) and **Qwen4-35B-A3B-Uncensored-oQ4e-mtp**. Muse-Glimmer-1.5-30B was removed after its 2026-12-19 campaign. The six on disk today (2026-12-25) are Qwen4-35B-A3B-oQ4e-mtp, Qwen3.6-35B-A3B-4bit, Qwen3.6-35B-A3B-Uncensored-Heretic, Ornith-1.5-35B-A3B, Kimi-Linear-48B and NemoChonk-Nano-95B. Their numbers and run files remain in the record below.
 
 Two of them had already been written off here before they went. GLM-4.7-Flash is
 the weakest coder in the record (21/46 at best) and the only model that called a

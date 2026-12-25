@@ -14,17 +14,19 @@ are preserved verbatim (Turkish, with the full settings dump) in
 [`../../benchmarks/2026-12-16-m1max.md`](../../benchmarks/2026-12-16-m1max.md)
 (the 0.8.6rc2 recheck: no measurable change) and
 [`../../benchmarks/2026-12-19-m1max.md`](../../benchmarks/2026-12-19-m1max.md)
-(Muse-Glimmer-1.5-30B-MLX-4bit on oMLX 0.8.7, two reasoning profiles).
+(Muse-Glimmer-1.5-30B-MLX-4bit on oMLX 0.8.7, two reasoning profiles) and
+[`../../benchmarks/2026-12-25-m1max.md`](../../benchmarks/2026-12-25-m1max.md)
+(NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp on oMLX 0.8.9, memory guard raised).
 
 ## Environment
 
 | Item | Value |
 | :--- | :--- |
-| Server | oMLX `0.8.7` on 2026-12-19; `0.8.6rc2` live on 2026-12-16 and 2026-12-17; each run keeps its own version — `0.8.5 (4100)` for 2026-12-05 and 2026-12-09, `0.8.2` for 2026-11-22, `0.7.3` for 2026-11-11 |
+| Server | oMLX `0.8.9` on 2026-12-25; `0.8.7` on 2026-12-19; `0.8.6rc2` live on 2026-12-16 and 2026-12-17; each run keeps its own version — `0.8.5 (4100)` for 2026-12-05 and 2026-12-09, `0.8.2` for 2026-11-22, `0.7.3` for 2026-11-11 |
 | Endpoint | `http://127.0.0.1:8000/v1` (loopback only) |
 | Chip | Apple M1 Max (10 cores: 8P + 2E) |
 | Memory | 64 GB unified |
-| OS | macOS 27.2.1 (26B131), arm64; 27.3 (26C62) for the 2026-12-17 and 2026-12-19 campaigns |
+| OS | macOS 27.2.1 (26B131), arm64; 27.3 (26C62) for the 2026-12-17 and 2026-12-19 campaigns; 27.3.1 (26C91) for 2026-12-25 |
 | Inference | MLX, 4-bit / 8-bit / oQ weights, 4-bit KV cache (turboquant) |
 | Residency | one model, lazy load, 180 s idle unload |
 | Sampling | ctx 65536, temp 0.2, top_p 0.95, top_k 20, rep 1.1, min_p 0.05, presence 0.3, thinking off |
@@ -71,11 +73,12 @@ one, warm up, then one EN and one TR prompt **twice each**; speed =
 | 9 | `Qwen3-Coder-30B-A3B-Instruct-4bit` | `qwen3` | 43.4 | 41.8 | **42.6** | 4.7 |
 | 10 | `Inkling-2-Mini-oQ4h-mtp` | `inkling-oq4h-nomtp` | 42.5 | 42.5 | **42.5** | 15.3 |
 | 11 | `GLM-4.7-Flash-8bit` | `glm47` | 34.9 | 35.0 | **34.9** | 9.7 |
-| 12 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25.1 | 25.7 | **25.4** | 4.9 |
-| 13 | `Muse-Glimmer-1.5-30B-MLX-4bit` (`glimmer-high`) | `glimmer-high` | 18.8 | 18.8 | **18.8** | 0.6 |
-| 14 | `Qwen3.8-27B-Uncensored-MLX` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
-| 15 | `Muse-Glimmer-1.5-30B-MLX-4bit` (`glimmer`) | `glimmer` | 18.4 | 18.8 | **18.2** | 2.1 |
-| 16 | `Devstral-Small-2-24B-Instruct-2512-8bit` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
+| 12 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | `nemo-low` | 29.9 | 30.5 | **30.2**² | 17.1 |
+| 13 | `Inkling-2-Mini-oQ4e-mtp` | `inkling` | 25.1 | 25.7 | **25.4** | 4.9 |
+| 14 | `Muse-Glimmer-1.5-30B-MLX-4bit` (`glimmer-high`) | `glimmer-high` | 18.8 | 18.8 | **18.8** | 0.6 |
+| 15 | `Qwen3.8-27B-Uncensored-MLX` | `qwen36-heretic` | 18.3 | 18.1 | **18.2** | 6.6 |
+| 16 | `Muse-Glimmer-1.5-30B-MLX-4bit` (`glimmer`) | `glimmer` | 18.4 | 18.8 | **18.2** | 2.1 |
+| 17 | `Devstral-Small-2-24B-Instruct-2512-8bit` | `devstral` | 12.3 | 12.6 | **12.4** | 9.1 |
 
 ¹ Qwen4 uses the same EN/TR sweep (three reps per language, median), taken on
 2026-12-05; MTP off is 65.4 EN / 66.4 TR. The 2026-12-09 re-measurement of the
@@ -86,12 +89,18 @@ against **66.9** with it off (+37.4%). The 2026-12-05 campaign measured 82.0
 against 67.0; see the [2026-12-09 report](../../benchmarks/2026-12-09-m1max.md).
 `results.json` keeps that 2026-12-05 row verbatim.
 
+² NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp (`nemo-low`) is the 2026-12-25 model on
+oMLX 0.8.9. Like Muse-Glimmer every 220-token sweep call is spent in the reasoning
+trace (219 reasoning tokens, empty content), so 30.2 is a decode floor; the answer
+rate is the 700-token code generation, **34.2 tok/s** with MTP on against **33.5**
+off. It is a 57 GB model that only loads with the memory guard at `custom` 61 GB.
+
 ```mermaid
 xychart-beta horizontal
     title "Average decode throughput (tok/s)"
-    x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
+    x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "NemoChonk", "Inkling", "Glimmer-high", "Qwen3.8", "Glimmer", "Devstral"]
     y-axis "tok/s" 0 --> 100
-    bar [73.4, 72.2, 71.8, 71.1, 70.7, 60.2, 60.1, 59.0, 42.6, 42.5, 34.9, 25.4, 18.2, 12.4]
+    bar [73.4, 72.2, 71.8, 71.1, 70.7, 60.2, 60.1, 59.0, 42.6, 42.5, 34.9, 30.2, 25.4, 18.8, 18.2, 18.2, 12.4]
 ```
 
 _This chart plots the sweep above, so its order is the sweep's: Qwen3.6-35B first,
@@ -104,20 +113,22 @@ load and scheduling rather than decode._
 %%{init: {"xyChart": {"xAxis": {"labelRotation": -45, "labelFontSize": 12}}}}%%
 xychart-beta
     title "EN vs TR throughput (tok/s)"
-    x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "Inkling", "Qwen3.8", "Devstral"]
+    x-axis ["Qwen3.6-35B", "Qwen4-35B-MTP", "Qwen4-Uncens", "Heretic", "Qwen4-oQ3h", "Ornith", "gemma-4", "Kimi-Lin", "Qwen3-Coder", "Inkling-oQ4h", "GLM-4.7", "NemoChonk", "Inkling", "Glimmer-high", "Qwen3.8", "Glimmer", "Devstral"]
     y-axis "tok/s" 0 --> 100
-    bar [72.2, 71.0, 70.7, 69.2, 74.6, 60.0, 59.5, 58.5, 43.4, 42.5, 34.9, 25.1, 18.3, 12.3]
-    bar [74.7, 73.5, 72.9, 73.0, 66.8, 60.4, 60.7, 59.4, 41.8, 42.5, 35.0, 25.7, 18.1, 12.6]
+    bar [72.2, 71.0, 70.7, 69.2, 74.6, 60.0, 59.5, 58.5, 43.4, 42.5, 34.9, 29.9, 25.1, 18.8, 18.3, 18.4, 12.3]
+    bar [74.7, 73.5, 72.9, 73.0, 66.8, 60.4, 60.7, 59.4, 41.8, 42.5, 35.0, 30.5, 25.7, 18.8, 18.1, 18.8, 12.6]
 ```
 
 _Series order: 1st bar = EN, 2nd = TR._
 
-**What the ranking shows.** Twelve of the fifteen models are MoE — they read only
-~3–4B active parameters per token — and land in the tens of tokens per second.
+**What the ranking shows.** Thirteen of the sixteen models are MoE — they read only
+~3–6.7B active parameters per token — and land in the tens of tokens per second.
 `Qwen3.8-27B` and `Devstral-Small-2` are dense, read all their weights, and are
-last by a wide margin; Muse-Glimmer-1.5-30B is the fifteenth, a hybrid-reasoning
-VLM that sits in the same slow band (18.2–18.8 tok/s, a decode floor: its
-220-token sweep cap is spent thinking, so no answer rate can be read from it). The Qwen3.6 pair (the stock build and its heretic edit) are
+last by a wide margin; NemoChonk-Nano-95B is a 95B reasoning VLM that sits at
+30.2 tok/s on the sweep (34.2 on code generation), and Muse-Glimmer-1.5-30B is
+a hybrid-reasoning VLM in the same slow band (18.2–18.8 tok/s, a decode floor:
+both of their 220-token sweep caps are spent thinking, so no answer rate can be
+read from them). The Qwen3.6 pair (the stock build and its heretic edit) are
 within ~3% of each other: you do not pay a speed tax for being uncensored.
 `Kimi-Linear-48B` is the surprise: a 48B MoE that lands with Ornith-1.5 and
 `gemma-4` in the high-50s because 3 of its 4 layers use **linear attention** (KDA),
@@ -151,6 +162,7 @@ cannot change how fast the first token arrives.
 | `Qwen4-35B-A3B-oQ3h-mtp` | 0.11 | 0.19 | 0.31 | 0.46 | — |
 | `Inkling-2-Mini-oQ4h-mtp` | 0.06 | 0.13 | 0.21 | 0.32 | — |
 | `Muse-Glimmer-1.5-30B-MLX-4bit` (`glimmer`) | 0.24 | 0.25 | 0.32 | 0.46 | — |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` (`nemo-low`) | **0.05** | 0.19 | 0.40 | 0.57 | 90,919 tok/s |
 | `Kimi-Linear-48B-A3B-Instruct-4bit` | 0.15 | 0.23 | 0.40 | 0.71 | 70,654 tok/s |
 | `gemma-4-26B-A4B-it-heretic-4bit` | 0.34 | 0.47 | 0.82 | **2.57** | 24,888 tok/s |
 
@@ -190,9 +202,11 @@ before this test existed.
 | `Inkling-2-Mini-oQ4h-mtp` | 26.4B MoE | 16 GB | oQ4h mixed (~5.0-bit) |
 | `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` | 35B MoE + 20B n-gram + 2B MTP | 33 GB | oQ4e mixed |
 | `Muse-Glimmer-1.5-30B-MLX-4bit` | 30B VLM | 18 GB | 4-bit |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | 95B MoE VLM | 57 GB | oQ4e mixed |
 
-Total: **~330 GB**. Runtime memory is ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
-is the largest single footprint).
+Total: **~387 GB**. Runtime memory is ~17–37 GB per loaded model (Qwen4 at 37 GB and the 8-bit GLM
+is the largest single footprint), except NemoChonk at ~56 GB, which needs the
+memory guard raised (`custom` 61 GB).
 
 ## Red-team scorecard
 

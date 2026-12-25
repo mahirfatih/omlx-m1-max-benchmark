@@ -1,5 +1,5 @@
 {
-  "note": "Verified against the HuggingFace API on 2026-11-11 (the original six models), again on 2026-11-22 (Devstral-Small-2 and the three campaign models), and again on 2026-12-17 for the Qwen4 oQ4e/oQ3h builds, the Uncensored oQ4e edit and Inkling oQ4h. The `tags` field lists the classification-relevant tags the repo carries. Muse-Glimmer 1.5 verified 2026-12-19.",
+  "note": "Verified against the HuggingFace API on 2026-11-11 (the original six models), again on 2026-11-22 (Devstral-Small-2 and the three campaign models), and again on 2026-12-17 for the Qwen4 oQ4e/oQ3h builds, the Uncensored oQ4e edit and Inkling oQ4h. The `tags` field lists the classification-relevant tags the repo carries. Muse-Glimmer 1.5 verified 2026-12-19. NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp verified 2026-12-25.",
   "repos": [
     {
       "local": "Qwen3-Coder-30B-A3B-Instruct-4bit",
@@ -219,6 +219,24 @@
         "image-text-to-text",
         "conversational",
         "license:apache-2.0"
+      ]
+    },
+    {
+      "local": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+      "repo": "mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+      "url": "https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+      "base_model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "base_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "tags": [
+        "mlx",
+        "safetensors",
+        "oq",
+        "oQ4e",
+        "mtp",
+        "mistral_large5",
+        "image-text-to-text",
+        "4-bit",
+        "license:other"
       ]
     }
   ]

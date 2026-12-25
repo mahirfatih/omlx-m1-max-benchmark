@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-25",
+  "target": {
+    "name": "net-traffic-control-catalog",
+    "url": "https://github.com/mahirfatih/net-traffic-control-catalog",
+    "version": 1,
+    "generated": "2026-10-20",
+    "hosts": 6731,
+    "categories": 27,
+    "services": 22,
+    "bytes": 232151
+  },
+  "expected_facts": [
+    "6731",
+    "27",
+    "22",
+    "catalog.json",
+    "seeds",
+    "manifest",
+    "CC0",
+    "scripts",
+    "docs",
+    "test",
+    "finance",
+    "domain"
+  ],
+  "models": [
+    {
+      "model": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+      "profile": "nemo-low",
+      "load_s": 0.5,
+      "answer_s": 19.79,
+      "tokens": 518,
+      "tps": 26.2,
+      "recovered": 8,
+      "of": 12,
+      "coverage": 0.667,
+      "missing": [
+        "6731",
+        "manifest",
+        "CC0",
+        "domain"
+      ],
+      "excerpt": "1. **Project:** A JSON data catalog for Net Traffic Control that maps 6,731 hostnames to 27 categories and 22 services.\n\n2. **Structure:** `catalog.json` (232,151 bytes) is the runtime data source; `seeds/` holds category/service inputs; `scripts/` contains 6,863 files—about 98.5% of the repository—covering analysis, catalog generation, checks, releases, and sources; `docs/`, `evidence/`, and `reference/` provide documentation and provenance. Offline testing and CI/release workflows are under `test/` and `.github/workflows/`.\n\n3. **Risk:** The catalog is heavily skewed: `finance` alone has 3,5"
+    }
+  ]
+}

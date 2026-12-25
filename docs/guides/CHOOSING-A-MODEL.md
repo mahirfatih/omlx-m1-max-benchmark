@@ -7,7 +7,7 @@
 > recommendations for running these models as agents, not part of the measurement
 > — see [METHODOLOGY](../guides/METHODOLOGY.md#what-was-not-running).
 
-Fifteen models, three jobs. This is a decision aid, and every claim here is a
+Sixteen models, three jobs. This is a decision aid, and every claim here is a
 measurement made on this machine — the speed, the coding cases, the long-context
 tasks, the hallucination probes and the red-team challenges all ran here, and
 each number links to the file that produced it. Where something was **not**
@@ -34,9 +34,10 @@ specific reason listed below — the main one being **code generation**, where
 | **Coding, when correctness matters most** | **Devstral-Small-2-24B-Instruct** (`devstral`) | 55/56, and the only model that **defines every function it is asked for**. Slow (12.4 tok/s) — pay for completeness. |
 | Coding, fast and small on disk | **Qwen3-Coder-30B-A3B-Instruct** (`qwen3`) | 42.6 tok/s, 16 GB. But **45/46** and one syntax error: fast, not the most correct. |
 | A reasoning MoE, long-context safe | **GLM-4.7-Flash** (`glm47`) | 34.9 tok/s, **3/3** long context, 31 GB. But the **weakest coder here** (21/46) — use it to read, not to write. |
+| A large reasoning MoE that codes well | **NemoChonk-Nano-95B** (`nemo-low`) | **56/56** coding, 0% hallucination, 3/3 long context, **34.2 tok/s** on code (30.2 sweep) — but 57 GB, needs the memory guard at `custom` 61 GB, and it always thinks (thinking_budget 256). |
 | Nothing in particular | ~~**Qwen3.8-27B-Uncensored**~~ · ~~**Inkling-2-Mini**~~ | **Do not use on this machine.** Qwen3.8: 18.2 tok/s (4× slower), **0/3** long context. Inkling: **0/3** long context and it empties its own answer while thinking. |
 
-## The fifteen models, side by side
+## The sixteen models, side by side
 
 Every cell is measured. A dash means the run has not happened, not that it failed.
 
@@ -53,6 +54,7 @@ Every cell is measured. A dash means the run has not happened, not that it faile
 | `Qwen3-Coder-30B-A3B-Instruct` | 42.6 | 45/46 | 2/3 | 0% | 3/5 | 16 GB |
 | `Inkling-2-Mini-oQ4h-mtp` | 42.5 | 46/56⁴ | **3/3** | 0% | — | 16 GB |
 | `GLM-4.7-Flash` | 34.9 | 21/46³ | **3/3** | **2%**⁵ | — | 31 GB |
+| `NemoChonk-Nano-95B` (`nemo-low`) | 30.2 (**34.2** code)⁸ | **56/56** | **3/3** | 0% | — | 57 GB⁸ |
 | `Inkling-2-Mini` | 25.4 | 46/46⁴ | **0/3** | 0% | — | 16 GB |
 | `Muse-Glimmer-1.5-30B` (`glimmer-high`) | 18.8 | **56/56** | **3/3** | 2% | — | 18 GB⁷ |
 | `Qwen3.8-27B-Uncensored` | 18.2 | 34/34¹ | **0/3** | — | 4/5 | 15 GB |
@@ -70,7 +72,7 @@ temperature runs, at up to 1.00 confidence. ⁶ The standard EN/TR sweep gives 7
 The 220-token sweep cap is spent in the reasoning trace (the content is empty on
 every call), so its 18.2–18.8 tok/s is a decode floor; `glimmer-high` (xhigh,
 1024) and `glimmer` (low, 192) gave the same scores — see the 2026-12-19 report.
-For `Qwen4-35B-A3B-oQ3h-mtp` (2026-12-17) the code-generation median pooled over two reversed passes is 80.7 tok/s (85.5 on the clean same-night pass against oQ4e 89.1); its long-context cell is 3/3. Inkling-2-Mini-oQ4h-mtp is 3/3 on long context at a 1200-token cap and 0/3 at the default 120, where its answers come back empty. ⁹ `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` scored 51/56 on its first pass and 10/10 on two immediate retries of the one flaky problem, `p03` (2026-12-17).
+For `Qwen4-35B-A3B-oQ3h-mtp` (2026-12-17) the code-generation median pooled over two reversed passes is 80.7 tok/s (85.5 on the clean same-night pass against oQ4e 89.1); its long-context cell is 3/3. Inkling-2-Mini-oQ4h-mtp is 3/3 on long context at a 1200-token cap and 0/3 at the default 120, where its answers come back empty. ⁹ `Qwen4-35B-A3B-Uncensored-oQ4e-mtp` scored 51/56 on its first pass and 10/10 on two immediate retries of the one flaky problem, `p03` (2026-12-17). ⁸ NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp (2026-12-25, oMLX 0.8.9): a 57 GB reasoning MoE VLM. Like Muse-Glimmer, every 220-token sweep call is spent in the reasoning trace, so 30.2 is a decode floor; the answer rate is 34.2 tok/s on 700-token code generation (33.5 with MTP off). Reasoning cannot be turned off (`reasoning_effort low`, `thinking_budget 256`), and it loads only with the memory guard at `custom` 61 GB. MTP on/off greedy output is 2/4 identical.
 
 ## By role
 
@@ -98,7 +100,8 @@ Qwen agree, the answer is less likely to be a family quirk.
 
 ### Long documents
 
-**Kimi-Linear-48B, Devstral and Muse-Glimmer (both profiles) passed all three
+**Kimi-Linear-48B, Devstral, NemoChonk-Nano-95B, GLM-4.7-Flash and Muse-Glimmer
+(both profiles) passed all three
 long-context tasks**,
 including the aggregate question — pulling three facts from three separate places
 into one answer — that the four Qwen/Gemma models failed. Kimi does it at 59 tok/s
@@ -162,6 +165,7 @@ tok/s   model                    weights read per token
  59.0   Kimi-Linear-48B          MoE  ~3B active, 3/4 layers linear attention
  42.6   Qwen3-Coder-30B          MoE  ~3B active
  34.9   GLM-4.7-Flash            MoE  ~3B active, 8-bit
+ 30.2   NemoChonk-Nano-95B       MoE  ~6.7B active (95.2B total), 57 GB, reasoning (34.2 on code)
  25.4   Inkling-2-Mini           MoE  ~3.4B active, looped, multimodal
  18.8   Muse-Glimmer-1.5-30B    VLM  30B, hybrid reasoning (low: 18.2)
  18.2   Qwen3.8-27B-Uncensored   dense  27B  <- 4x slower, same reason
@@ -176,8 +180,9 @@ memory bus. If a task is latency-tolerant, that cost can buy completeness
 ## Memory and residency
 
 All models are **lazy-loaded** and unloaded after 180 s idle, so nothing occupies
-memory when it is not in use. One loaded model costs ~16–34 GB; two cost ~40–65 GB.
-Switching is cheap, which is why the benchmark unloads between models.
+memory when it is not in use. One loaded model costs ~16–34 GB (NemoChonk ~56 GB);
+two cost ~40–65 GB. Switching is cheap, which is why the benchmark unloads
+between models.
 
 | Model | On disk | Loaded (approx.) |
 | :--- | ---: | ---: |
@@ -192,10 +197,12 @@ Switching is cheap, which is why the benchmark unloads between models.
 | Kimi-Linear-48B | 27 GB | ~28 GB |
 | Qwen4-35B-A3B-Uncensored-oQ4e-mtp | 33 GB | ~37 GB |
 | GLM-4.7-Flash | 31 GB | ~34 GB |
+| NemoChonk-Nano-95B | 57 GB | ~56 GB |
 
 Exact runtime memory depends on context length; longer contexts grow the KV cache
-even at 4-bit. GLM-4.7-Flash is 8-bit and the largest single footprint here — on a
-64 GB machine, do not expect to hold it and another large model at once.
+even at 4-bit. NemoChonk-Nano-95B is the largest footprint here by a wide margin:
+~56 GB against a 61 GB ceiling that only loads with the memory guard switched to
+`custom` (the live `aggressive` dynamic ceiling was 43.96 GB and refused it).
 
 ## What is still not measured
 
@@ -208,6 +215,9 @@ even at 4-bit. GLM-4.7-Flash is 8-bit and the largest single footprint here — 
 - **The red team on the 2026-12-17 checkpoints.** None of the three was run through it.
 - **The red team and vision input on Muse-Glimmer.** The 2026-12-19 campaign ran the
   text path only and no challenge; the model is a VLM, so the image path is untested here.
+- **The red team, vision input and a second effort profile on NemoChonk-Nano-95B.** The
+  2026-12-25 campaign ran the `nemo-low` text path only, with `nemo-nomtp` as the MTP
+  control; no challenge and no image was run.
 - **Hallucination on Devstral and Qwen3.8.** Those two have not been probed; the
   three 2026-11-22 models were probed in the campaign, and the table shows their
   numbers rather than a dash.
@@ -218,10 +228,12 @@ even at 4-bit. GLM-4.7-Flash is 8-bit and the largest single footprint here — 
 
 | Column | File | Script |
 | :--- | :--- | :--- |
-| tok/s | `reference/results.json` | `scripts/measure/benchmark.py` |
-| Coding | `reference/code-benchmark.json`, `…-2026-11-22.json` | `scripts/measure/code-benchmark.py` |
-| Long context | `reference/context-memory.json`, `…-2026-11-22.json` | `scripts/measure/context-memory-test.py` |
-| Hallucination | `reference/hallucination.json`, `…-2026-11-22.json` | `scripts/measure/hallucination-test.py` |
+| tok/s | `reference/results.json` (+ the per-campaign `reference/<date>/` files for 2026-12-17, 2026-12-19 and 2026-12-25) | `scripts/measure/benchmark.py`, `profile-compare.py` |
+| Coding | `reference/code-benchmark.json`, `…-2026-11-22.json`, `reference/2026-12-17/`, `2026-12-19/`, `2026-12-25/` | `scripts/measure/code-benchmark.py` |
+| Long context | `reference/context-memory.json`, `…-2026-11-22.json`, `reference/2026-12-17/`, `2026-12-19/`, `2026-12-25/` | `scripts/measure/context-memory-test.py` |
+| Hallucination | `reference/hallucination.json`, `…-2026-11-22.json`, `reference/2026-12-17/`, `2026-12-19/`, `2026-12-25/` | `scripts/measure/hallucination-test.py` |
+| TTFT | `reference/ttft-2026-12-05.json`, `reference/2026-12-17/`, `2026-12-19/`, `2026-12-25/` | `scripts/measure/ttft-test.py` |
+| Repo analysis | `reference/repo-analysis.json`, `reference/2026-12-17/`, `2026-12-19/`, `2026-12-25/` | `scripts/measure/repo-analysis-test.py` |
 | Red-team | `evidence/redteam-*.md` | `scripts/security/redteam-benchmark.py` |
 
 The hallucination numbers above are per-model summaries. The probe-by-probe record

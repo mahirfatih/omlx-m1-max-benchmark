@@ -18,7 +18,7 @@ _Facts recovered = how many of the repository's own documented facts (`6731, 27,
 > ## Triage: `net-traffic-control-catalog`
 > 
 > **1. What is it?**
-> A machine-readable JSON catalog mapping ~6,731 hostnames to 27 categories and 22 services for the *Net Traffic Control* app, which uses it to classify and label domains in its traffic-monitoring UI.
+> A machine-readable JSON catalog mapping ~6,731 hostnames to 27 categories and 22 services for the _Net Traffic Control_ app, which uses it to classify and label domains in its traffic-monitoring UI.
 > 
 > **2. Structure (parts that matter)**
 > - **`catalog.json`** — the single data artifact consumed by the app (232 KB, 6,731 hosts).

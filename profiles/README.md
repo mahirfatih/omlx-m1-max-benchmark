@@ -16,13 +16,16 @@ server that cannot use it.
 
 ## Shape
 
-Two sections, matching oMLX's own two layers:
+Five top-level keys: `generated_at` (the campaign date the snapshot was taken),
+`note`, and three sections that follow oMLX's own layers:
 
-- **`global_templates`** — the named setting bundles (`qwen3`,
-  `qwen36-heretic`, `gemma4-heretic`), each with its sampling parameters and
-  memory-guard settings.
-- **`model_settings`** — which profile each model uses, as
-  `active_profile_name`.
+- **`global_profiles`** — the named setting bundles (`qwen3`, `qwen36-heretic`,
+  `gemma4-heretic`, `glm47`, `kimi-linear`, `inkling`, `glimmer`), each with its
+  sampling parameters.
+- **`model_to_profile`** — which profile each model uses, as the short name.
+- **`model_profiles`** — the per-model profile records (including the exposed
+  sampling/MTP variants such as `qwen4-mtp`, `glimmer`, `nemo-low`), each with its
+  `settings` and `api_name`.
 
 ## Applying
 

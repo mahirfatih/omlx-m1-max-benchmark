@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yerel LLM Haritam · 15 model, oMLX, M1 Max — mockup</title>
+<title>Yerel LLM Haritam · 16 model, oMLX, M1 Max — mockup</title>
 <style>
   :root{
     --bg:#08080a; --panel:#0d0d0f; --ink:#f3f1ea; --muted:#8b8b8f;
@@ -181,22 +181,22 @@
     <span class="right">M1 Max · 64 GB · oMLX · MLX · Bulut yok</span></div>
 
   <h1>Yerelde hangi LLM?</h1>
-  <p class="sub">15 yerel model, oMLX üzerinde, ölçüldü.</p>
+  <p class="sub">16 yerel model, oMLX üzerinde, ölçüldü.</p>
   <p class="lede">Yıldızsız tüm barlar EN/TR taramasıdır; Qwen4 satırı (91,9) MTP açık <b>kod üretimi</b> medyanıdır.
-    On beş yerel LLM, tek Mac'te, <strong>oMLX</strong> üzerinde <strong>Apple MLX</strong> ile
+    On altı yerel LLM, tek Mac'te, <strong>oMLX</strong> üzerinde <strong>Apple MLX</strong> ile
     çalışıyor — buluta çıkmadan. Satırlar ölçülen hıza göre sıralıdır; sol sütun o modelin hangi işi taşıdığını söyler.
     Barlar saniyedeki token sayısını gösterir, sağdaki kartlar ölçümün ne dediğidir. Bu sayfada
-    yalnızca oMLX'in servis ettiği 15 model var — görsel ve video oMLX'te çalışmadığı için yok.</p>
+    yalnızca oMLX'in servis ettiği 16 model var — görsel ve video oMLX'te çalışmadığı için yok.</p>
   <span class="badge">v4 · sıkı poster · rakamların hepsi bu makinede ölçüldü</span>
 
   <div class="runtime">
     <span class="rlabel">Çalışma ortamı</span>
-    <span class="chip"><span class="dot"></span><b>oMLX</b> 0.8.7</span>
+    <span class="chip"><span class="dot"></span><b>oMLX</b> 0.8.9</span>
     <span class="chip"><span class="dot"></span>Apple <b>MLX</b></span>
     <span class="chip"><span class="dot"></span>Metal · Apple Silicon</span>
     <span class="chip"><span class="dot"></span><b>MacBookPro18,2</b> · M1 Max</span>
     <span class="chip"><span class="dot"></span>KV <b>4-bit</b> · 400 GB/s</span>
-    <span class="chip"><span class="dot"></span><b>330 GB</b> diskte</span>
+    <span class="chip"><span class="dot"></span><b>387 GB</b> diskte</span>
     <span class="chip"><span class="dot"></span>tamamı yerel, API yok</span></div>
 
   <div class="source">
@@ -261,6 +261,11 @@
         <div class="bar"><div class="track"><div class="fill" style="width:38%"></div></div><span class="val">34,9</span></div></div>
     </div>
     <div class="row">
+      <div class="task cat-other"><div class="k">Düşünen 95B MoE VLM <span class="flag">2026-12-25</span></div><div class="d">Reasoning kapatılamaz (low · budget 256) · 220 tok taraması cevap vermez · <b>56/56</b> kod · <b>3/3</b> bağlam · halüsinasyon %0 · 57 GB, bellek tavanı 61 GB</div></div>
+      <div class="pick"><div class="m">NemoChonk-Nano-95B <span class="tiny">95B MoE ~6.7B · nemo-low</span> <a class="hf" aria-hidden="true" tabindex="-1" style="display:none" href="https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp"></a></div>
+        <div class="bar"><div class="track"><div class="fill" style="width:33%"></div></div><span class="val">30,2</span></div></div>
+    </div>
+    <div class="row">
       <div class="task cat-other"><div class="k">Çok kipli, döngülü MoE</div><div class="d"><b>46/56</b> kod · <b>0/3</b> uzun bağlam · düşünmeyi kapatamaz · 16 GB</div></div>
       <div class="pick"><div class="m">Inkling-2-Mini <span class="tiny">MoE ~3.4B · inkling</span> <a class="hf" aria-hidden="true" tabindex="-1" style="display:none" href="https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp"></a></div>
         <div class="bar"><div class="track"><div class="fill" style="width:28%"></div></div><span class="val">25,4</span></div></div>
@@ -285,17 +290,28 @@
     <div class="cards">
     <div class="cap">Ölçüm ne diyor?</div>
     <div class="grid">
-      <div class="card"><div class="big">9/15</div><div class="lbl">model kod benchmark'ında tam puan (56/56)</div></div>
-      <div class="card"><div class="big">11/13</div><div class="lbl">test edilen 13 modelde halüsinasyon %0 — GLM %2, Muse-Glimmer %2–3 istisna; Qwen3.8 ve Devstral yoklanmadı</div></div>
-      <div class="card"><div class="big">8/15</div><div class="lbl">model uzun bağlamı geçti (3/3)</div></div>
+      <div class="card"><div class="big">9/16</div><div class="lbl">model kod benchmark'ında tam puan (56/56)</div></div>
+      <div class="card"><div class="big">12/14</div><div class="lbl">test edilen 14 modelde halüsinasyon %0 — GLM %2, Muse-Glimmer %2–3 istisna; Qwen3.8 ve Devstral yoklanmadı</div></div>
+      <div class="card"><div class="big">10/16</div><div class="lbl">model uzun bağlamı geçti (3/3)</div></div>
     </div>
   </div>
 
-  <footer><footer></footer></main>
+  <footer></footer></main>
 
 <script>
-  const btn = document.getElementById('themeBtn');
-  const root = document.documentElement;
-  btn.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  });</script></body></html>
+  // The theme button is created by the page itself, so the PNG render (which
+  // takes a headless screenshot, no JS interaction) never draws it.
+  (function () {
+    const root = document.documentElement;
+    const btn = document.createElement('button');
+    btn.className = 'toggle';
+    btn.id = 'themeBtn';
+    btn.type = 'button';
+    btn.textContent = 'tema';
+    btn.setAttribute('aria-label', 'Tema değiştir');
+    btn.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+    const top = document.querySelector('.top');
+    if (top) top.appendChild(btn); else document.body.appendChild(btn);
+  })();</script></body></html>

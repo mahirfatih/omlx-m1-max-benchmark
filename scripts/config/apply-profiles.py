@@ -2,8 +2,9 @@
 """Apply (or diff) the oMLX profiles recorded in this repository.
 
 The committed [`profiles/omlx-profiles.json`](../profiles/omlx-profiles.json) is a
-**sanitized snapshot** of a working oMLX configuration: three global profiles
-(`qwen3`, `qwen36-heretic`, `gemma4-heretic`), the model → profile mapping, and
+**sanitized snapshot** of a working oMLX configuration: the global profiles
+(`qwen3`, `qwen36-heretic`, `gemma4-heretic`, `glm47`, `kimi-linear`, `inkling`,
+`glimmer`), the model → profile mapping, and
 the per-model resolved profile settings. This tool reconciles that snapshot with
 the live files under ``~/.omlx/``.
 
@@ -19,9 +20,9 @@ Touched live files (only with ``--apply``):
 Standard library only, no dependencies.
 
 Usage:
-    python3 scripts/apply-profiles.py            # show the diff
-    python3 scripts/apply-profiles.py --check    # non-zero if it differs
-    python3 scripts/apply-profiles.py --apply    # write the settings
+    python3 scripts/config/apply-profiles.py            # show the diff
+    python3 scripts/config/apply-profiles.py --check    # non-zero if it differs
+    python3 scripts/config/apply-profiles.py --apply    # write the settings
 """
 
 import argparse

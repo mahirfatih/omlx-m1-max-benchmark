@@ -183,7 +183,7 @@ is kept verbatim rather than overwritten.
 | Symptom | Likely cause | Fix |
 | :--- | :--- | :--- |
 | `check-health.py` says UNHEALTHY | server not started | start the oMLX app; retry with `--wait` |
-| A model errors on load | not enough memory | unload other models; reduce model count |
+| A model errors on load | not enough memory | unload other models; reduce model count. A **57 GB model (NemoChonk-Nano-95B)** fails with HTTP 507 under the `aggressive` guard (a ~44 GB dynamic ceiling) until the guard is raised to `custom` 61 GB — the report and `reference/2026-12-25/` show what the live ceiling was |
 | `KeyError` on `settings.json` | oMLX never run | launch oMLX once so it writes `~/.omlx/` |
 | Numbers far below the table | background load / throttling | close GPU-heavy apps; keep runs short |
 | `load (s)` looks huge | cold cache | expected on the first request of a session |

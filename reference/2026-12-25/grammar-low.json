@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-25",
+  "tasks": [
+    "person",
+    "verdict",
+    "matrix"
+  ],
+  "models": [
+    {
+      "model": "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
+      "profile": "nemo-low",
+      "tasks": {
+        "person": {
+          "valid": true,
+          "reason": "valid",
+          "answer_s": 2.4,
+          "raw": "{\"name\":\"Alex Rivera\",\"age\":32,\"skills\":[\"Python\",\"JavaScript\",\"Distributed Systems\"]}"
+        },
+        "verdict": {
+          "valid": true,
+          "reason": "valid",
+          "answer_s": 2.3,
+          "raw": "{\"verdict\":\"pass\",\"confidence\":0.99}"
+        },
+        "matrix": {
+          "valid": true,
+          "reason": "valid",
+          "answer_s": 2.8,
+          "raw": "[[1, 2], [3, 4]]"
+        }
+      }
+    }
+  ]
+}
